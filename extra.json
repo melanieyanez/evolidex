@@ -229,5 +229,14 @@
 "VEND1-s.n.-133",
 "sm1-101a",
 "sm2-92a"
-]
+],
+"sorties": {
+"Flowing Fists": {
+"nom": "Méga-Évolution – Poings Fluides",
+"avant": "2027-01-23"
+},
+"Special Mega Evolution set (name TBA)": {
+"nom": "Extension spéciale Méga-Évolution"
+}
+}
 }

@@ -1,7 +1,11 @@
 [
 {"maj":"2027-01-01"},
-{"id":"me07","nom":"Méga-Évolution – Poings Fluides","date":"2027-02-06","avant":"2027-01-23","zone":"France","statut":"officiel","source":"https://www.pokemon-france.com/jcc/calendrier-des-sorties/"},
-{"id":"mega-mega-parade","nom":"MEGA x MEGA Parade","date":"2027-02-19","zone":"Japon","statut":"annoncé","source":"https://billsarchive.com/calendar.html"},
-{"id":"speciale-avril-2027","nom":"Extension spéciale Méga-Évolution (nom français inconnu)","date":"2027-04-03","zone":"France","statut":"à confirmer","source":"https://www.palais-des-goodies.fr/blog/pokemon/jcc-pokemon-calendrier-des-sorties.html"},
-{"id":"magma-heartbeat","nom":"Magma Heartbeat","date":"2027-05-21","zone":"Japon","statut":"à confirmer","source":"https://billsarchive.com/calendar.html"}
+{"id":"ch-gempackvol8","nom":"Gem Pack Vol. 8","date":"2027-01-15","zone":"Chine","statut":"annoncé"},
+{"id":"ch-soaringabovetherest","nom":"Soaring Above the Rest","date":"2027-01-15","zone":"Chine","statut":"annoncé"},
+{"id":"en-flowingfists","nom":"Méga-Évolution – Poings Fluides","date":"2027-02-06","zone":"International","statut":"annoncé","avant":"2027-01-23"},
+{"id":"ja-megaxmegaparade","nom":"MEGA x MEGA Parade","date":"2027-02-19","zone":"Japon","statut":"annoncé"},
+{"id":"en-specialmegaevolutionsetnametba","nom":"Extension spéciale Méga-Évolution","date":"2027-04-03","zone":"International","statut":"à confirmer"},
+{"id":"ja-magmaheartbeat","nom":"Magma Heartbeat","date":"2027-05-21","zone":"Japon","statut":"à confirmer"},
+{"id":"ja-lightningimpact","nom":"Lightning Impact","date":"2027-05-21","zone":"Japon","statut":"à confirmer"},
+{"id":"ja-auroraripples","nom":"Aurora Ripples","date":"2027-05-21","zone":"Japon","statut":"à confirmer"}
 ]

@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "43 17 * * 1"
+    - cron: "43 4 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,8 +29,9 @@ jobs:
           git clone -q --depth 1 https://github.com/PokemonTCG/pokemon-tcg-data.git /tmp/en || true
           git clone -q --depth 1 https://github.com/zsjy947/PTCG-card-data.git /tmp/cn || true
           bun build.js /tmp/tcgdex /tmp/ptcg . "$(date +%F)" /tmp/en /tmp/cn
+          bun sorties.js . "$(date +%F)"
           git config user.name evolidex && git config user.email evolidex@users.noreply.github.com
-          git add cards.json sets.json
+          git add cards.json sets.json news.json
           git diff --cached --quiet || { git commit -qm "Mise à jour du catalogue" && git push; }
       - uses: actions/upload-pages-artifact@v3
         with:
