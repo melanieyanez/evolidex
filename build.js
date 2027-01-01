@@ -98,7 +98,7 @@ if (old) for (const c of cards) if (!c.e) { const e = old.get(c.id)?.e; if (e) c
 if (old) for (const c of cards) { const p = old.get(c.id), a = p ? p.add : TODAY; if (a) c.add = a; }
 for (const c of cards) if (!c.r && /-P$|^(svp|mep|smp|swshp|xyp|bwp|basep|PLAY|T|P|PROMO-JA)$/.test(c.set)) c.r = "Promo";
 if (new Set(cards.map(c => c.id)).size !== cards.length) throw Error("identifiants en double : " + cards.map(c => c.id).filter((x, i, a) => a.indexOf(x) !== i));
-const gone = old ? [...old.keys()].filter(i => !cards.some(c => c.id === i)) : [];
+const gone = old ? [...old.keys()].filter(i => !cards.some(c => c.id === i) && !(extra.retirer || []).includes(i)) : [];
 for (const i of gone) cards.push(old.get(i));           // ne jamais perdre une carte déjà cochée
 const cut = new Date(Date.parse(TODAY) - 150 * 864e5).toISOString().slice(0, 10), used = new Set(cards.map(c => c.set));
 const keep = [...sets.values()].filter(s => used.has(s.id) || Object.values(s.dates).some(d => d >= cut)).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);

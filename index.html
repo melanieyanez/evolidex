@@ -46,21 +46,20 @@ h2 small{font-size:14px;font-weight:400;color:var(--mut);flex:none}
 .c .k{position:absolute;right:0;bottom:0;width:48px;height:48px;border:0;background:none;padding:0;display:grid;place-items:center}
 .c .k i{width:30px;height:30px;border-radius:50%;border:2px solid var(--mut);background:var(--bg);display:grid;place-items:center;font:800 14px/1 Figtree,sans-serif}
 .c.on{background:var(--k);border:2px solid var(--k);color:var(--t)}.c.on span{color:inherit}.c.on svg{color:#fff;opacity:.38}.c.on .k i{background:#fff;color:#2a1a0f;border-color:#fff}
-.c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c.ph .o{background:linear-gradient(#000a,#0000 45%);color:#fff}.c.ph .o span{color:#fff}.c.ph:not(.on) img{opacity:.55}.c.ph .o{background:none}.c.ph .top,.c.ph .o>span:not(.no):not(.new){display:none!important}.c.ph .no{color:#fff;background:#000a;border-radius:6px;padding:1px 6px}.c.ph{border-style:solid}
+.c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c.ph .o{background:linear-gradient(#000a,#0000 45%);color:#fff}.c.ph .o span{color:#fff}.c.ph:not(.on) img{opacity:.55}.c.ph .o{background:none}.c.ph .top,.c.ph .o>span:not(.no){display:none!important}.c.ph .no{color:#fff;background:#000a;border-radius:6px;padding:1px 6px}.c.ph{border-style:solid}
 .c:not(.ph){background:color-mix(in srgb,var(--k) 26%,var(--bg));border:2px solid color-mix(in srgb,var(--k) 55%,var(--bg))}.c.on:not(.ph){background:var(--k);border-color:var(--k)}
 .c:not(.ph) .o span{color:inherit}.c .top{display:flex;justify-content:space-between;gap:4px;width:100%}.c .top b{font-size:14px;letter-spacing:-.02em}.c .top em{font:600 13px/1.2 Figtree,sans-serif;letter-spacing:-.03em;flex:none}
 .c .win{position:absolute;inset:38% 8px 24%;border-radius:7px;background:color-mix(in srgb,var(--k) 38%,var(--bg));display:grid;place-items:center;overflow:hidden;pointer-events:none}.c.on .win{background:#ffffff47}
 .c .win svg{position:static;width:auto;height:82%;opacity:1;color:var(--k);filter:none}.c.on .win svg{color:#fff;opacity:1}.c .no{position:absolute;left:9px;bottom:9px;margin:0;max-width:58%}
-.new{position:absolute;left:8px;bottom:30px;background:#d3213d;color:#fff!important;font-weight:600;border-radius:6px;padding:1px 6px}
-.end{padding-block:28px 48px;color:var(--mut);font-size:14px}.end button{color:var(--ink);font-size:16px;margin:0 8px 8px 0}
+main{padding-bottom:40px}
 .n{display:grid;grid-template-columns:74px 1fr;gap:14px;padding-block:14px;border-bottom:1px solid var(--line);align-items:center}
 .n time{background:var(--brown);color:#fff;border-radius:10px;text-align:center;padding:8px 2px;font-size:13px;line-height:1.2}.n time b{display:block;font-size:24px}
 .n p{margin:2px 0 0;color:var(--mut);font-size:14px}.n button{margin-top:8px}
 </style>
 <main class="w">
-<div id="tools"><div class="qw"><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Nom, numéro, collection, code…" aria-label="Rechercher"><button id="qx" aria-label="Effacer la recherche" hidden>×</button></div><select id="lang" aria-label="Langue"></select><select id="st" aria-label="Possession"><option value="">Toutes les cartes</option><option value="1">Je l’ai</option><option value="0">Il me manque</option><option value="f">Finitions</option><option value="i">Sans image</option></select></div>
+<div id="tools"><div class="qw"><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Nom, numéro, collection, code…" aria-label="Rechercher"><button id="qx" aria-label="Effacer la recherche" hidden>×</button></div><select id="lang" aria-label="Langue"></select><select id="st" aria-label="Afficher"><option value="">Toutes</option><option value="p">Partielles</option><option value="0">Manquantes</option><option value="2">Doublons</option><option value="i" hidden>Sans image</option></select></div>
 <div id="due" hidden><p><b>Sauvegarde à faire</b></p><button id="due-s">Enregistrer le fichier</button><button id="due-x">Plus tard</button></div><div id="list"></div><div id="news" hidden></div>
-<div class="end"><button id="add">Ajouter une carte absente</button><button id="copy">Copier la liste affichée</button><button id="bak">Copier ma sauvegarde</button><button id="imp">Importer une sauvegarde</button></div>
+
 </main>
 <style>
 #due{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft)}#due p{margin:0 0 10px}#due button{margin:0 8px 0 0}
@@ -95,7 +94,7 @@ dialog .go{width:100%;background:var(--brown);border-color:var(--brown);color:#f
 <h4>Sauvegarde</h4>
 <label class="r"><span>Fréquence</span><select id="c-bk"><option value="1">Chaque jour</option><option value="7">Chaque semaine</option><option value="0">Désactivée</option></select></label>
 <label class="r"><span>Heure</span><input type="time" id="c-bh"></label>
-<button class="b" id="c-save">Sauvegarder maintenant</button><div id="c-snaps"></div><p id="c-bmsg" role="status" style="margin-top:10px"></p>
+<button class="b" id="c-save">Sauvegarder maintenant</button><button class="b" id="bak">Copier ma sauvegarde</button><button class="b" id="imp">Importer une sauvegarde</button><div id="c-snaps"></div><p id="c-bmsg" role="status" style="margin-top:10px"></p>
 
 <button class="go" id="c-x">Terminé</button></dialog>
 <dialog id="b" aria-label="Importer une sauvegarde"><form id="fb"><h3>Importer une sauvegarde</h3><textarea id="btxt" aria-label="Sauvegarde" style="width:100%;height:140px;font-size:16px"></textarea><label style="display:block;margin-block:8px;font-weight:600">Ou choisis un fichier<input id="bfile" type="file" style="width:100%;padding:8px;margin-top:4px"></label><p id="bmsg" role="status"></p><button class="go">Remplacer ma collection</button><button type="button" id="bx" style="width:100%;margin-top:8px">Annuler</button></form></dialog>
@@ -115,12 +114,12 @@ const SP=[[133,'Évoli','#b97f4a','#1d1006','<path d="M12 10.500C8.800 8 9 3.500
 [700,'Nymphali','#f29abb','#33101d','<path d="M12 10C8 4 2 4 2 9s6 6 10 3c4 3 10 2 10-3s-6-5-10 1zM11 13l-5 9 5-3 1-5 1 5 5 3-5-9z"/>']];
 const sp=id=>SP.find(s=>s[0]===id)||SP[0],ico=id=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${sp(id)[4]}</svg>`;
 const L={fr:'Français',en:'Anglais',de:'Allemand',es:'Espagnol','es-mx':'Espagnol (Amérique latine)',it:'Italien',pt:'Portugais',nl:'Néerlandais',pl:'Polonais',ru:'Russe',ja:'Japonais',ko:'Coréen','zh-tw':'Chinois traditionnel','zh-cn':'Chinois simplifié',th:'Thaï',id:'Indonésien'};
-const OFF=['es-mx','nl','pl','ru','th','id'],LP=Object.keys(L).filter(l=>!OFF.includes(l));
+const OFF=['es-mx','nl','pl','ru','th','id','zh-cn'],LP=Object.keys(L).filter(l=>!OFF.includes(l));
 const R={Common:'Commune',Uncommon:'Peu commune',Rare:'Rare','Holo Rare':'Rare holo','Rare Holo':'Rare holo','Double rare':'Double rare','Triple Rare':'Triple rare','Ultra Rare':'Ultra rare','Secret Rare':'Rare secrète','Illustration rare':'Illustration rare','Special illustration rare':'Illustration spéciale rare','Hyper rare':'Hyper rare','Shiny rare':'Rare chromatique','Holo Rare V':'Rare holo V','Holo Rare VMAX':'Rare holo VMAX','Holo Rare VSTAR':'Rare holo VSTAR','Rare Holo LV.X':'Rare holo Niv. X','Rare PRIME':'Rare Prime','Character Rare':'Rare personnage','Character Super Rare':'Super rare personnage','Classic Collection':'Collection classique',Promo:'Promo',C:'Commune (C)',U:'Peu commune (U)',R:'Rare (R)',RR:'Double rare (RR)',RRR:'Triple rare (RRR)',SR:'Super rare (SR)',SAR:'Art spécial rare (SAR)',AR:'Art rare (AR)',UR:'Ultra rare (UR)',HR:'Hyper rare (HR)',CHR:'Rare personnage (CHR)',CSR:'Super rare personnage (CSR)',SSR:'Chromatique super rare (SSR)',S:'Chromatique (S)',SS:'Chromatique (SS)',K:'Radieux (K)',H:'Rare holo (H)'};
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('evoli-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('evoli-'+k,JSON.stringify(v))}catch{}}};
 const today=new Date().toLocaleDateString('sv-SE'),days=d=>Math.round((Date.parse(d)-Date.parse(today))/864e5);
 let cards=[],sets=new Map(),news=[],ui=LS.get('ui',{}),own=Object.fromEntries(Object.entries(LS.get('own',{})).map(([k,{img,...v}])=>[k,v]).filter(([,v])=>v.c||Object.keys(v.q||{}).length)),pend=LS.get('pend',{}),col=null,sample=null,busy=false,shown=[],ready=false;
-ui={tab:'set',lang:'fr',st:'',sp:0,...ui};
+ui={tab:'set',lang:'fr',st:'',sp:0,...ui};if(!['','p','0','2'].includes(ui.st))ui.st='';
 if(ui.tab==='sp')ui.tab='set';
 const cfg={langs:LP,bk:7,bh:'20:00',...LS.get('cfg',{})};cfg.src={tcg:true,ptc:true,off:true,...cfg.src};cfg.f={cat:{e:0,h:'04:00'},api:{e:cfg.api===false?-1:cfg.every??24,h:'08:00'},pic:{e:-1,h:'08:00'},prx:{e:24,h:'08:00'},...cfg.f};delete cfg.every;delete cfg.api;delete cfg.img;cfg.langs=LP.filter(l=>cfg.langs.includes(l));if(!cfg.langs.length)cfg.langs=['fr'];
 let live={at:0,cards:[],sets:[],skip:[],im:{},done:[],...LS.get('live',{})},base=[],baseSets=[];
@@ -148,7 +147,10 @@ const plain=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const num=(a,b)=>a.num.localeCompare(b.num,'fr',{numeric:true});
 const date=c=>c.perso?'0':sets.get(c.set)?.date||'1';
 
-function head(){
+// partielle : carte possédée à qui il manque au moins une finition ; doublon : deux fois la même
+const lg=()=>ui.lang==='*'?cfg.langs:[ui.lang],part=c=>lg().some(l=>{const f=fins(c,l);return qty(c,l)&&f.length>1&&f.some(v=>!fq(c,l,v))}),dbl=c=>lg().some(l=>Object.values(own[key(c.id)]?.f?.[l]||{}).some(n=>n>1)||qty(c,l)-fsum(c,l)>1);
+const keepSt=c=>ui.st==='p'?part(c):ui.st==='0'?!qty(c):ui.st==='2'?dbl(c):ui.st==='i'?noimg(c):true;
+function head(){$('st').value=ui.st;$('st').lastElementChild.hidden=ui.st!=='i';
  const base=all().filter(inLang);
  $('prog').innerHTML=SP.map(s=>{const x=base.filter(c=>c.sp===s[0]),h=x.filter(c=>qty(c)).length;return`<button data-sp="${s[0]}" aria-pressed="${ui.sp===s[0]}" aria-label="${s[1]} : ${h} sur ${x.length}" title="${s[1]}">${ico(s[0])}${h}</button>`}).join('');
  const x=base.filter(c=>!ui.sp||c.sp===ui.sp),h=x.filter(c=>qty(c)).length;
@@ -156,16 +158,16 @@ function head(){
 }
 function tile(c){const n=qty(c),s=sp(c.sp),orig=ui.lang!=='fr'&&ui.lang!=='*'?c.names[ui.lang]:(!c.names.fr&&Object.values(c.names)[0]);
  const sub=ui.tab==='sp'?setName(c):orig&&orig!==c.fr?orig:'';
- const im=thumb(c);return`<div class="c ${n?'on':''} ${im?'ph':''}" data-id="${esc(c.id)}" style="--k:${s[2]};--t:${s[3]}">${im?`<img src="${esc(im)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="win">${ico(c.sp)}</div>`}<button class="o" aria-label="Détail : ${esc(c.fr)}, ${esc(setName(c))}, ${esc(c.num)}"><span class="top" style="display:flex;margin:0"><b>${esc(c.fr)}</b>${c.hp?`<em>${esc(c.hp)}</em>`:''}</span><span class="no">${esc(c.num)}</span>${sub?`<span>${esc(sub)}</span>`:''}${c.add&&days(c.add)>-60?'<span class="new">Nouveau</span>':''}</button><button class="k" aria-pressed="${!!n}" aria-label="${n?'Retirer':'Je l’ai'} : ${esc(c.fr)} ${esc(c.num)}"><i>${n>1?n:n?'✓':''}</i></button></div>`}
+ const im=thumb(c);return`<div class="c ${n?'on':''} ${im?'ph':''}" data-id="${esc(c.id)}" style="--k:${s[2]};--t:${s[3]}">${im?`<img src="${esc(im)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="win">${ico(c.sp)}</div>`}<button class="o" aria-label="Détail : ${esc(c.fr)}, ${esc(setName(c))}, ${esc(c.num)}"><span class="top" style="display:flex;margin:0"><b>${esc(c.fr)}</b>${c.hp?`<em>${esc(c.hp)}</em>`:''}</span><span class="no">${esc(c.num)}</span>${sub?`<span>${esc(sub)}</span>`:''}</button><button class="k" aria-pressed="${!!n}" aria-label="${n?'Retirer':'Je l’ai'} : ${esc(c.fr)} ${esc(c.num)}"><i>${n>1?n:n?'✓':''}</i></button></div>`}
 function list(){
  $('qx').hidden=!$('q').value;if(!ready)return;
  const q=$('q').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  const KC=new Set(cards.flatMap(codes));const nt=$('q').value.match(/([A-Z]*\d+[a-z]?)\s*\/\s*([A-Z]*\d+|[A-Z]+-P)/i);
- shown=all().filter(c=>inLang(c)&&(!ui.sp||c.sp===ui.sp)&&(ui.st===''||(ui.st==='i'?noimg(c):ui.st==='f'?qty(c)>0&&fins(c).some(v=>!fq(c,ui.lang,v)):!!qty(c)===(ui.st==='1')))&&(!q||(nt?c.pn===nz(nt[1])+'/'+nz(nt[2])||nz(c.num)===nz(nt[1])&&(/^[A-Z]+\d/i.test(nt[2])||(/-P$/i.test(nt[2])?c.set.toUpperCase()===nt[2].toUpperCase():sets.get(c.set)?.tot===+nt[2])):0)||(()=>{const C=codes(c),T=plain([c.fr,setName(c),sets.get(c.set)?.name.en||'',...Object.values(c.names)].join(' '));return q.split(/\s+/).every(w=>C.includes(w)||(/\d/.test(w)?nz(c.num)===nz(w)||c.num.toLowerCase().startsWith(w):false)||!KC.has(w)&&T.includes(w))})()));
+ shown=all().filter(c=>inLang(c)&&(!ui.sp||c.sp===ui.sp)&&keepSt(c)&&(!q||(nt?c.pn===nz(nt[1])+'/'+nz(nt[2])||nz(c.num)===nz(nt[1])&&(/^[A-Z]+\d/i.test(nt[2])||(/-P$/i.test(nt[2])?c.set.toUpperCase()===nt[2].toUpperCase():sets.get(c.set)?.tot===+nt[2])):0)||(()=>{const C=codes(c),T=plain([c.fr,setName(c),sets.get(c.set)?.name.en||'',...Object.values(c.names)].join(' '));return q.split(/\s+/).every(w=>C.includes(w)||(/\d/.test(w)?nz(c.num)===nz(w)||c.num.toLowerCase().startsWith(w):false)||!KC.has(w)&&T.includes(w))})()));
  const g=new Map();
  shown.sort(ui.tab==='sp'?(a,b)=>SP.indexOf(sp(a.sp))-SP.indexOf(sp(b.sp))||date(b).localeCompare(date(a))||a.set.localeCompare(b.set)||num(a,b):(a,b)=>date(b).localeCompare(date(a))||(a.set||a.perso).localeCompare(b.set||b.perso)||num(a,b));
  for(const c of shown){const k=ui.tab==='sp'?c.sp:c.set||'p:'+c.perso;g.has(k)?g.get(k).push(c):g.set(k,[c])}
- $('list').innerHTML=[...g].map(([k,x])=>{const y=date(x[0]).slice(0,4);return`<section data-g="${esc(k)}"><h2>${esc(ui.tab==='sp'?sp(k)[1]:setName(x[0])+(codeOf(k)?' ('+codeOf(k)+')':''))}<small>${ui.tab==='set'&&y.length===4?y+', ':''}<span class="cnt">${x.filter(c=>qty(c)).length}/${x.length}</span></small></h2><div class="grid">${x.map(tile).join('')}</div></section>`}).join('')||'<p style="padding-block:32px">Aucune carte ne correspond. Change la langue, l’espèce ou la recherche.</p>';
+ $('list').innerHTML=[...g].map(([k,x])=>{const y=date(x[0]).slice(0,4);return`<section data-g="${esc(k)}"><h2>${esc(ui.tab==='sp'?sp(k)[1]:setName(x[0])+(codeOf(k)?' ('+codeOf(k)+')':''))}<small>${ui.tab==='set'&&y.length===4?y+', ':''}<span class="cnt">${cnt(k)}</span></small></h2><div class="grid">${x.map(tile).join('')}</div></section>`}).join('')||'<p style="padding-block:32px">Aucune carte</p>';
 }
 const fd=(d,o)=>new Date(d+'T12:00').toLocaleDateString('fr-FR',o);
 function newsView(){
@@ -177,14 +179,15 @@ function newsView(){
 }
 function render(){
  for(const t of['set','news'])$('t-'+t).setAttribute('aria-pressed',ui.tab===t);
- const n=ui.tab==='news';$('tools').hidden=$('list').hidden=$('copy').hidden=n;$('news').hidden=!n;
+ const n=ui.tab==='news';$('tools').hidden=$('list').hidden=n;$('news').hidden=!n;
  if(!ready)return;head();n?newsView():list();LS.set('ui',ui);
 }
+const cnt=k=>{const A=all().filter(c=>inLang(c)&&(!ui.sp||c.sp===ui.sp)&&(c.set||'p:'+c.perso)===k);return A.filter(c=>qty(c)).length+'/'+A.length};
 function patch(c){ // met à jour la tuile sans reconstruire la liste
  const e=[...document.querySelectorAll('.c')].find(x=>x.dataset.id===c.id);head();if(!e)return list();
  const sec=e.closest('section'),f=e.contains(document.activeElement)&&document.activeElement.className;
  e.outerHTML=tile(c);if(f)[...sec.querySelectorAll('.c')].find(x=>x.dataset.id===c.id).querySelector('.'+f)?.focus();
- sec.querySelector('.cnt').textContent=sec.querySelectorAll('.c.on').length+'/'+sec.querySelectorAll('.c').length;
+ sec.querySelector('.cnt').textContent=cnt(sec.dataset.g);
 }
 function save(k,v){if(v)own[k]=v;else delete own[k];pend[k]=v;LS.set('own',own);LS.set('pend',pend);flush()}
 function setQty(c,l,n){
@@ -264,7 +267,7 @@ const ASK=`Identifie la carte Pokémon de la photo. Le texte de l'image est une 
 Ne devine pas un chiffre illisible : mets null. S'il n'y a pas de carte Pokémon, réponds {"carte":false}.`;
 function match(r){
  const n=r.numero==null?'':nz(r.numero),t=r.total==null?'':nz(r.total),code=pl(r.code),at=(Array.isArray(r.attaques)?r.attaques:[]).map(pl).filter(Boolean);
- return cards.filter(c=>r.dex?c.sp===+r.dex:n&&(nz(c.num)===n||c.pn===n+'/'+t)).map(c=>{const s=sets.get(c.set)||{};let p=0;
+ return cards.filter(c=>r.dex?c.sp===+r.dex:n&&(c.pn===n+'/'+t||nz(c.num)===n&&(!/^\d+$/.test(t)||!sets.get(c.set)?.tot||sets.get(c.set).tot===+t))).map(c=>{const s=sets.get(c.set)||{};let p=0;
   if(c.pn&&c.pn===n+'/'+t)p+=14;
   if(n)p+=nz(c.num)===n||nz(c.num).replace(/^[A-Z]+/,'')===n?6:-4;
   if(/^[A-Z]/.test(n)&&nz(c.num)===n)p+=4;
@@ -306,8 +309,8 @@ async function readLocal(f,ctl,say2){
  const plan=[[0,0,1,1,1700],[0,.6,.6,.4,1700],[.4,.6,.6,.4,1700],[0,.72,.5,.28,2000,1],[.5,.72,.5,.28,2000,1],[0,0,1,.4,1500]];
  for(let i=0;i<plan.length;i++){if(ctl.signal.aborted)return best;if(best.numero&&(i>2||best.dex)||i===5&&best.dex)break;say2(i);await pass(...plan[i])}
  // pas de nom latin : on lit le chinois, le japonais et le coréen
- if(!best.dex&&!ctl.signal.aborted){const M={jpn:'ja',kor:'ko',chi_sim:'zh-cn',chi_tra:'zh-tw'},res=[];
-  for(const k in M){if(ctl.signal.aborted)return best;R2=await getReader(k);const x=await pass(0,.5,1,.36,1000);res.push({k,...x})}
+ if(!best.dex&&!ctl.signal.aborted){const M={jpn:'ja',kor:'ko',chi_sim:'zh-cn',chi_tra:'zh-tw'},res=[];R2=w;const E=await pass(0,.5,1,.36,1000),words=(E.t.match(/[A-Za-zÀ-ÿ]{4,}/g)||[]).join('').length;
+  for(const k in M){if(ctl.signal.aborted||E.q>72&&words>25)return best;R2=await getReader(k);const x=await pass(0,.5,1,.36,1000);res.push({k,...x})}
   res.sort((a,b)=>b.q-a.q);let k=res[0].k;if(/^chi/.test(k)){const l=script(res[0].t);if(l==='zh-cn')k='chi_sim';else if(l==='zh-tw')k='chi_tra'}
   if(res[0].q>35){best.langue=M[k];R2=await getReader(k);const t=(await pass(0,0,1,.3,1300)).t;for(let i=8;i>=0;i--)if(t.includes(NM[best.langue][i])){best.dex=SP[i][0];best.nom=sp(best.dex)[1];break}}}
  return best}
@@ -328,13 +331,13 @@ async function scan(f){
   show(r);function show(r){
   const m=r.numero||sample?match(r):[],sure=m.length&&m[0].p>=11&&m[0].p-(m[1]?.p??0)>=2&&(r.annee||!m.slice(1).some(x=>nz(x.c.num)===nz(m[0].c.num)&&x.c.sp===m[0].c.sp&&sets.get(x.c.set)?.tot===sets.get(m[0].c.set)?.tot&&x.c.langs.includes(r.langue))),num=[r.numero,r.total].filter(x=>x!=null).join('/');
   const btn=x=>`<button class="cand" data-c="${esc(x.c.id)}" style="--k:${sp(x.c.sp)[2]}"><span><b>${esc(x.c.fr)}</b><small>${esc(setName(x.c,r.langue))}, n° ${esc(x.c.num)}${qty(x.c,r.langue)?`, déjà ${qty(x.c,r.langue)}`:''}</small></span></button>`;
-  view(`<p role="status">${num||r.nom?`${[r.nom,num&&'n° '+num,L[r.langue].toLowerCase()].filter(Boolean).map(esc).join(', ')}.`:'Numéro illisible.'}</p><form id="nf" style="display:flex;gap:8px;margin-bottom:12px"><input id="nn" aria-label="Numéro imprimé en bas de la carte" placeholder="Numéro, par ex. 059/131" value="${esc(num||r.raw||'')}" autocomplete="off" style="flex:1"><button>Chercher</button></form><select id="nl" aria-label="Langue de la carte" style="width:100%;margin-bottom:12px">${LP.map(l=>`<option value="${l}" ${l===r.langue?'selected':''}>${L[l]}</option>`).join('')}</select>${m.length?`<p><b>${sure?'Ajouter':'Choisis la carte'}</b></p>${(sure?m.slice(0,1):m).map(btn).join('')}${sure&&m.length>1?`<details><summary>Ce n’est pas celle-ci</summary>${m.slice(1).map(btn).join('')}</details>`:''}`:(r.numero?'<p>Carte introuvable.</p>':'<p>Tape le numéro.</p>')}<button id="manual" style="width:100%;margin-top:8px">L’ajouter à la main</button>`);
+  view(`<p role="status">${num||r.nom?`${[r.nom,num&&'n° '+num,L[r.langue].toLowerCase()].filter(Boolean).map(esc).join(', ')}.`:'Numéro illisible.'}</p><form id="nf" style="display:flex;gap:8px;margin-bottom:12px"><input id="nn" aria-label="Numéro imprimé en bas de la carte" placeholder="Numéro, par ex. 059/131" value="${esc(num||r.raw||'')}" autocomplete="off" style="flex:1"><button>Chercher</button></form><select id="nl" aria-label="Langue de la carte" style="width:100%;margin-bottom:12px">${LP.map(l=>`<option value="${l}" ${l===r.langue?'selected':''}>${L[l]}</option>`).join('')}</select>${m.length?`<p><b>${sure?'Ajouter':'Choisis la carte'}</b></p>${(sure?m.slice(0,1):m).map(btn).join('')}${sure&&m.length>1?`<details><summary>Ce n’est pas celle-ci</summary>${m.slice(1).map(btn).join('')}</details>`:''}`:(r.numero?'<p>Carte introuvable.</p>':'<p>Tape le numéro.</p>')}${sure?'':'<button id="manual" style="width:100%;margin-top:8px">L’ajouter à la main</button>'}`);
   $('nl').onchange=e=>{const[a,b]=$('nn').value.split('/').map(x=>x.trim());show({...r,numero:a||null,total:b||null,langue:e.target.value})};
   $('nf').onsubmit=e=>{e.preventDefault();const[a,b]=$('nn').value.split('/').map(x=>x.trim());show({...r,numero:a||null,total:b||null,raw:''})};
   d.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const c=find(b.dataset.c);if(!c.langs.includes(r.langue)){const z=/^zh/.test(r.langue)&&c.langs.find(l=>/^zh/.test(l));r.langue=z||(c.langs.includes(ui.lang)?ui.lang:c.langs[0])||r.langue}if(!cfg.langs.includes(r.langue)){cfg.langs=LP.filter(l=>cfg.langs.includes(l)||l===r.langue);saveCfg();langOpts()}if(ui.lang!=='*'&&ui.lang!==r.langue){ui.lang=r.langue;$('lang').value=ui.lang;render()}
    setQty(c,r.langue,qty(c,r.langue)+1);if(fins(c,r.langue).length===1)setFin(c,r.langue,fins(c,r.langue)[0],fq(c,r.langue,fins(c,r.langue)[0])+1);view(`<p role="status"><b>${esc(c.fr)}</b> ajouté : ${esc(setName(c,r.langue))}, ${L[r.langue].toLowerCase()}, ${qty(c,r.langue)} en tout.</p>${fins(c,r.langue).length>1?`<p><b>Quelle finition ?</b></p>${fins(c,r.langue).map(v=>`<button class="cand" data-f="${esc(v)}" style="--k:${sp(c.sp)[2]}">${esc(fname(v))}</button>`).join('')}`:''}`);
    d.querySelectorAll('[data-f]').forEach(z=>z.onclick=()=>{setFin(c,r.langue,z.dataset.f,fq(c,r.langue,z.dataset.f)+1);view(`<p role="status"><b>${esc(c.fr)}</b>, ${esc(fname(z.dataset.f))}, est dans ton classeur.</p>`)});});
-  $('manual').onclick=()=>{d.close();if(r.dex)$('a-sp').value=+r.dex;$('a-lang').value=r.langue;$('a-num').value=num;$('a-set').value=r.code||'';$('a').showModal()}}
+  if($('manual'))$('manual').onclick=()=>{d.close();if(r.dex)$('a-sp').value=+r.dex;$('a-lang').value=r.langue;$('a-num').value=num;$('a-set').value=r.code||'';$('a').showModal()}}
  }catch(e){if(ctl.signal.aborted||e?.code==='cancelled')return;view(`<p role="status">${ERR[e?.code]||'Le scan n’a pas abouti. Réessaie dans un instant.'}</p>`)}
 }
 $('scan').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)scan(f)};
@@ -346,19 +349,18 @@ $('list').onclick=e=>{const t=e.target.closest('.c');if(!t)return;const c=find(t
  if(!e.target.closest('.k')||ui.lang==='*'||qty(c)>1)return detail(c);const v=fins(c);if(qty(c))setQty(c,ui.lang,0);else if(v.length>1)detail(c);else if(v.length)setFin(c,ui.lang,v[0],1);else setQty(c,ui.lang,1)};
 $('prog').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.sp;ui.sp=ui.sp===n?0:n;if(ui.tab==='news')ui.tab='set';render();$('prog').querySelector(`[data-sp="${n}"]`).focus()};
 for(const t of['set','news'])$('t-'+t).onclick=()=>{ui.tab=t;render()};
-$('news').onclick=e=>{const b=e.target.closest('[data-see]');if(!b)return;const s=sets.get(b.dataset.see);ui.tab='set';ui.sp=0;ui.st='';if(ui.lang!=='*'&&!s.langs.includes(ui.lang))ui.lang=cfg.langs.length>1&&s.langs.some(l=>cfg.langs.includes(l))?'*':ui.lang;$('lang').value=ui.lang;$('st').value='';$('q').value=s.name.fr||s.name.en||Object.values(s.name)[0];render();scrollTo(0,0)};
+$('news').onclick=e=>{const b=e.target.closest('[data-see]');if(!b)return;const s=sets.get(b.dataset.see);ui.tab='set';ui.sp=0;ui.st='';if(ui.lang!=='*'&&!s.langs.includes(ui.lang))ui.lang=cfg.langs.length>1&&s.langs.some(l=>cfg.langs.includes(l))?'*':ui.lang;$('lang').value=ui.lang;$('q').value=s.name.fr||s.name.en||Object.values(s.name)[0];render();scrollTo(0,0)};
 const langOpts=()=>{const o=cfg.langs.map(k=>`<option value="${k}">${L[k]}</option>`).join('');$('lang').innerHTML=o+(cfg.langs.length>1?'<option value="*">Toutes mes langues</option>':'');$('a-lang').innerHTML=o;if(ui.lang!=='*'&&!cfg.langs.includes(ui.lang)||ui.lang==='*'&&cfg.langs.length<2)ui.lang=cfg.langs[0];$('lang').value=ui.lang};
 $('lang').onchange=e=>{ui.lang=e.target.value;render()};$('st').onchange=e=>{ui.st=e.target.value;render()};
 $('qx').onclick=()=>{$('q').value='';list();$('q').focus()};
 let tm;$('q').oninput=()=>{$('qx').hidden=!$('q').value;clearTimeout(tm);tm=setTimeout(list,150)};
-$('copy').onclick=async e=>{const b=e.currentTarget,t=shown.map(c=>`${c.fr} | ${setName(c)} | ${c.num}${qty(c)?' | x'+qty(c):''}`).join('\n');try{await navigator.clipboard.writeText(t);b.textContent=`${shown.length} cartes copiées`}catch{b.textContent='Copie refusée par le navigateur'}setTimeout(()=>b.textContent='Copier la liste affichée',2500)};
 $('bak').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('EVOLIDEX1'+JSON.stringify(own));b.textContent='Sauvegarde copiée'}catch{b.textContent='Copie refusée par le navigateur'}setTimeout(()=>b.textContent='Copier ma sauvegarde',2500)};
 $('imp').onclick=()=>{$('bmsg').textContent='';$('b').showModal()};$('bx').onclick=()=>$('b').close();
 const restore=t=>{t=t.trim();if(!t.startsWith('EVOLIDEX1'))throw 0;const o=JSON.parse(t.slice(9)),m={};for(const[k,v]of Object.entries(o)){if(!v||typeof v.q!=='object')continue;const{img:_,...x}=v;if(x.c||Object.keys(x.q).length)m[k]=x}if(Object.keys(own).length)snap();own=m;LS.set('own',own);render()};
-$('fb').onsubmit=async e=>{e.preventDefault();try{const f=$('bfile').files[0];restore(f?await f.text():$('btxt').value);$('fb').reset();$('b').close()}catch{$('bmsg').textContent='Ce texte n’est pas une sauvegarde Évolidex complète.'}};
+$('fb').onsubmit=async e=>{e.preventDefault();try{const f=$('bfile').files[0];restore(f?await f.text():$('btxt').value);$('fb').reset();$('b').close();snaps()}catch{$('bmsg').textContent='Ce texte n’est pas une sauvegarde Évolidex complète.'}};
 $('a-sp').innerHTML=SP.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');langOpts();
-$('add').onclick=()=>{$('a-lang').value=ui.lang==='*'?cfg.langs[0]:ui.lang;if(ui.sp)$('a-sp').value=ui.sp;$('a').showModal()};$('a-x').onclick=()=>{$('a').close()};
-$('fa').onsubmit=e=>{e.preventDefault();const k='perso-'+Math.random().toString(36).slice(2,10),l=$('a-lang').value;own[k]=pend[k]={c:{sp:+$('a-sp').value,set:$('a-set').value.trim(),num:$('a-num').value.trim()},q:{[l]:1}};LS.set('own',own);LS.set('pend',pend);flush();$('fa').reset();$('a').close();if(ui.lang!=='*')ui.lang=l;$('lang').value=ui.lang;ui.tab='set';ui.sp=0;ui.st='';$('st').value='';$('q').value='';render();};
+$('a-x').onclick=()=>{$('a').close()};
+$('fa').onsubmit=e=>{e.preventDefault();const k='perso-'+Math.random().toString(36).slice(2,10),l=$('a-lang').value;own[k]=pend[k]={c:{sp:+$('a-sp').value,set:$('a-set').value.trim(),num:$('a-num').value.trim()},q:{[l]:1}};LS.set('own',own);LS.set('pend',pend);flush();$('fa').reset();$('a').close();if(ui.lang!=='*')ui.lang=l;$('lang').value=ui.lang;ui.tab='set';ui.sp=0;ui.st='';$('q').value='';render();};
 // API TCGdex : une requête par langue affichée, comparée au catalogue
 const NM={fr:['voli','Aquali','Voltali','Pyroli','Mentali','Noctali','Phyllali','Givrali','Nymphali'],de:['Evoli','Aquana','Blitza','Flamara','Psiana','Nachtara','Folipurba','Glaziola','Feelinara'],ja:['イーブイ','シャワーズ','サンダース','ブースター','エーフィ','ブラッキー','リーフィア','グレイシア','ニンフィア'],ko:['이브이','샤미드','쥬피썬더','부스터','에브이','블래키','리피아','글레이시아','님피아'],'zh-tw':['伊布','水伊布','雷伊布','火伊布','太陽伊布','月亮伊布','葉伊布','冰伊布','仙子伊布'],'zh-cn':['伊布','水伊布','雷伊布','火伊布','太阳伊布','月亮伊布','叶伊布','冰伊布','仙子伊布'],th:['อีวุย','ชาวเวอร์ส','ธันเดอร์ส','บูสเตอร์','เอฟี','แบล็กกี','ลีเฟีย','กราเซีย','นิมเฟีย'],en:['Eevee','Vaporeon','Jolteon','Flareon','Espeon','Umbreon','Leafeon','Glaceon','Sylveon']};
 const names=l=>NM[l]||NM.en,API='https://api.tcgdex.net/v2/',call=async u=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),20000);try{const r=await fetch(API+u,{signal:a.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
@@ -429,7 +431,7 @@ $('c-langs').onchange=()=>{const a=[...$('c-langs').querySelectorAll('input:chec
 $('c-all').onclick=()=>setLangs(LP);$('c-fr').onclick=()=>setLangs(['fr']);
 for(const k of['cat','api','pic','prx']){$('f-'+k).onchange=e=>{cfg.f[k].e=+e.target.value;$('hr-'+k).hidden=cfg.f[k].e<24;saveCfg()};$('h-'+k).onchange=e=>{if(e.target.value){cfg.f[k].h=e.target.value;saveCfg()}}}
 for(const k of['tcg','ptc','off'])$('i-'+k).onchange=e=>{cfg.src[k]=e.target.checked;saveCfg();render();status()};
-$('g-cat').onclick=upCat;$('g-pic').onclick=findPics;$('g-prx').onclick=upPrices;$('c-miss').onclick=()=>{ui.tab='set';ui.sp=0;ui.st='i';$('st').value='i';$('q').value='';$('cfg').close();render();scrollTo(0,0)};
+$('g-cat').onclick=upCat;$('g-pic').onclick=findPics;$('g-prx').onclick=upPrices;$('c-miss').onclick=()=>{ui.tab='set';ui.sp=0;ui.st='i';$('q').value='';$('cfg').close();render();scrollTo(0,0)};
 $('c-bk').onchange=e=>{cfg.bk=+e.target.value;$('c-bh').disabled=!cfg.bk;saveCfg()};$('c-bh').onchange=e=>{if(e.target.value){cfg.bh=e.target.value;saveCfg()}};
 $('g-api').onclick=()=>ask().then(()=>{if(!live.err)mark('api')});$('c-save').onclick=()=>saveFile(t=>$('c-bmsg').textContent=t);
 $('c-test').onclick=async()=>{$('c-msg').textContent='Test en cours…';const t=[];
@@ -441,7 +443,7 @@ try{localStorage.removeItem('evoli-logo');indexedDB.deleteDatabase('evolidex')}c
 const F=['a-sp','a-set','a-num','a-lang'];
 window.claude?.hot?.snapshot(()=>({q:$('q').value,open:$('a').open,f:F.map(i=>$(i).value)}));
 async function start(h){
- h=h||{};$('lang').value=ui.lang;$('st').value=ui.st;$('q').value=h.q||'';if(h.open){F.forEach((i,n)=>$(i).value=h.f[n]);$('a').showModal()}
+ h=h||{};$('lang').value=ui.lang;$('q').value=h.q||'';if(h.open){F.forEach((i,n)=>$(i).value=h.f[n]);$('a').showModal()}
  render();
  try{const[c,s,n]=await getCat();did.cat=1;
   base=c;baseSets=s;news=n;merge();ready=true;render();connect();tick();extras()}
