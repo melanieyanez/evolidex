@@ -89,7 +89,7 @@ dialog .go{width:100%;background:var(--brown);border-color:var(--brown);color:#f
 <label class="r"><span>Fréquence</span><select id="f-prx"><option value="0">À chaque ouverture</option><option value="6">Toutes les 6 heures</option><option value="24">Chaque jour</option><option value="168">Chaque semaine</option><option value="720">Chaque mois</option><option value="-1">À la main</option></select></label><label class="r" id="hr-prx"><span>À partir de</span><input type="time" id="h-prx"></label>
 <label class="r"><span>Cardmarket (€)</span><input type="checkbox" id="i-cm"></label><label class="r"><span>TCGplayer ($)</span><input type="checkbox" id="i-tp"></label><button class="b" id="g-prx">Actualiser</button><p id="m-prx" role="status"></p></section><section class="src"><b>Images</b><small id="s-pic"></small>
 <label class="r"><span>Fréquence</span><select id="f-pic"><option value="0">À chaque ouverture</option><option value="6">Toutes les 6 heures</option><option value="24">Chaque jour</option><option value="168">Chaque semaine</option><option value="720">Chaque mois</option><option value="-1">À la main</option></select></label><label class="r" id="hr-pic"><span>À partir de</span><input type="time" id="h-pic"></label>
-<label class="r"><span>TCGdex</span><input type="checkbox" id="i-tcg"></label><label class="r"><span>Pokémon TCG API</span><input type="checkbox" id="i-ptc"></label><label class="r"><span>Sites officiels</span><input type="checkbox" id="i-off"></label><label class="r"><span>mik.moe (Chine)</span><input type="checkbox" id="i-mik"></label><button class="b" id="g-pic">Actualiser</button><p id="m-pic" role="status"></p></section><button class="b" id="c-test">Tester</button><p id="c-msg" role="status" style="margin-top:10px"></p>
+<label class="r"><span>TCGdex</span><input type="checkbox" id="i-tcg"></label><label class="r"><span>Pokémon TCG API</span><input type="checkbox" id="i-ptc"></label><label class="r"><span>Sites officiels</span><input type="checkbox" id="i-off"></label><label class="r"><span>mik.moe (Chine)</span><input type="checkbox" id="i-mik"></label><button class="b" id="g-pic">Actualiser</button><p id="m-pic" role="status"></p></section>
 <h4>Sauvegarde</h4>
 <label class="r"><span>Fréquence</span><select id="c-bk"><option value="1">Chaque jour</option><option value="7">Chaque semaine</option><option value="0">Désactivée</option></select></label>
 <label class="r"><span>Heure</span><input type="time" id="c-bh"></label>
@@ -425,23 +425,25 @@ async function upPrices(){if(IN)return $('m-prx').textContent=NOAP;if(pricing){p
  const work=async()=>{while(pricing&&i<A.length){const c=A[i++];try{const before=LS.get('prix',{})[c.id]?.t,x=await price(c,true);if(!x||!x.p&&!Object.keys(x.v||{}).length)nul++;else if(x.t!==before)ok++;else ko++}catch{ko++}m(`${ok+nul+ko} sur ${A.length}`)}};
  await Promise.all([1,2,3].map(work));const end=pricing;pricing=0;b.textContent='Actualiser';if(end&&ok+nul>=ko)mark('prx');m(!A.length?'Aucune carte à actualiser':ko&&!ok&&!nul?'Pas de réponse':!ok&&!ko?(nul>1?`Aucun prix connu pour tes ${nul} cartes.`:'Aucun prix connu pour ta carte.'):[`${ok} prix trouvé${ok>1?'s':''}`,nul&&`${nul} carte${nul>1?'s':''} sans prix connu`,ko&&`${ko} sans réponse`].filter(Boolean).join(', ')+'.');status()}
 let looking=0;
-async function findPics(){if(IN)return $('m-pic').textContent=NOAP;if(looking){looking=0;return}looking=1;const b=$('g-pic'),m=t=>$('m-pic').textContent=t,L0=all().filter(c=>inLang(c)&&(noimg(c)||urls(c,'low').some(u=>bad.has(u))));b.textContent='Arrêter';let i=0,ok=0,ko=0;
- const test=u=>new Promise(z=>{const x=new Image();x.referrerPolicy='no-referrer';const t=setTimeout(()=>z(null),15000);x.onload=()=>{clearTimeout(t);z(true)};x.onerror=()=>{clearTimeout(t);z(false)};x.src=u});
+async function findPics(){if(IN)return $('m-pic').textContent=NOAP;if(looking){looking=0;return}looking=1;const b=$('g-pic'),m=t=>$('m-pic').textContent=t,L0=all().filter(c=>inLang(c)&&(noimg(c)||urls(c,'low').some(u=>bad.has(u))));b.textContent='Arrêter';mark('pic');status();let i=0,ok=0,ko=0;
+ const test=u=>new Promise(z=>{const x=new Image();x.referrerPolicy='no-referrer';const t=setTimeout(()=>z(null),6000);x.onload=()=>{clearTimeout(t);z(true)};x.onerror=()=>{clearTimeout(t);z(false)};x.src=u});
  const work=async()=>{while(looking&&i<L0.length){const c=L0[i++];let f=0;for(const u of urls(c,'low')){const v=await test(u);if(v){bad.delete(u);f=1;break}if(v===false)bad.add(u)}f?ok++:ko++;m(`${ok+ko} sur ${L0.length}`)}};
- await Promise.all([1,2,3,4,5].map(work));const end=looking;looking=0;b.textContent='Actualiser';saveBad();if(end)mark('pic');m(!L0.length?'À jour.':`${ok} image${ok>1?'s':''} trouvée${ok>1?'s':''}, ${ko} carte${ko>1?'s':''} sans image${end?'':' (recherche arrêtée)'}.`);render();status()}
+ await Promise.all([1,2,3,4,5].map(work));const end=looking;looking=0;b.textContent='Actualiser';saveBad();m(!L0.length?'À jour.':`${ok} image${ok>1?'s':''} trouvée${ok>1?'s':''}, ${ko} carte${ko>1?'s':''} sans image${end?'':' (recherche arrêtée)'}.`);render();status()}
 function tick(){
  if(!ready)return;
  if(cfg.bk&&Object.keys(own).length&&(LS.get('bkAt',0)<dueAt())){snap();LS.set('bkAt',Date.now());LS.set('bkDue',1)}
  $('due').hidden=!LS.get('bkDue',0);
  const now=Date.now(),go=(k,f)=>{if(due(k)&&now-(go[k]||0)>6e5&&now-(tick[k]||0)>6e5){tick[k]=now;did[k]=1;f()}};
  if(!asking)go('cat',upCards);go('news',upNews);if(!looking&&navigator.onLine)go('pic',findPics);if(!pricing&&navigator.onLine&&Object.keys(own).length)go('prx',upPrices)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const k in did)delete did[k];opened=Infinity}else{opened=Date.now();tick()}});setInterval(tick,60000);
+// nouvelle version en ligne : on recharge tout seul, sauf si une fiche est ouverte
+async function fresh(){if(IN||!navigator.onLine)return;try{const r=await fetch(location.pathname,{cache:'no-cache'}),t=Date.parse(r.headers.get('last-modified')),d=Date.parse(document.lastModified);if(r.ok&&t-d>2000&&!document.querySelector('dialog[open]')&&sessionStorage.getItem('v')!==String(t)){sessionStorage.setItem('v',t);location.reload()}}catch{}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh();if(document.hidden){for(const k in did)delete did[k];opened=Infinity}else{opened=Date.now();tick()}});setInterval(tick,60000);
 async function saveFile(m){const f=new File([pack()],`evolidex-${new Date().toLocaleDateString('sv-SE')}.txt`,{type:'text/plain'});
  try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}snap();LS.set('bkAt',Date.now());LS.set('bkDue',0);$('due').hidden=true;m('Fichier de sauvegarde créé.');snaps()}catch(e){if(e.name!=='AbortError')m('Le fichier n’a pas pu être créé. Utilise « Copier ma sauvegarde ».')}}
 function snaps(){const a=LS.get('snaps',[]);$('c-snaps').innerHTML=a.length?`<h4>Copies internes</h4>${a.map((s,i)=>{let n=0;try{n=Object.keys(JSON.parse(s.d.slice(9))).length}catch{}return`<div class="r"><span>${when(s.t)}<small>${n} carte${n>1?'s':''}</small></span><button data-i="${i}">Restaurer</button></div>`}).join('')}`:''}
 $('c-snaps').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmer';return}try{restore(LS.get('snaps',[])[b.dataset.i].d);$('c-bmsg').textContent='Collection restaurée. L’ancienne est gardée dans les copies internes.'}catch{$('c-bmsg').textContent='Cette copie est illisible.'}snaps()};
 $('due-s').onclick=()=>saveFile(say);$('due-x').onclick=()=>{LS.set('bkDue',0);$('due').hidden=true};
-function openCfg(){$('c-langs').innerHTML=LP.map(k=>[k,L[k]]).map(([k,v])=>`<label class="r"><input type="checkbox" value="${k}" ${cfg.langs.includes(k)?'checked':''}><span>${v}</span></label>`).join('');for(const k in cfg.f){$('f-'+k).value=cfg.f[k].e;$('h-'+k).value=cfg.f[k].h;$('hr-'+k).hidden=cfg.f[k].e<24}for(const k in cfg.src)$('i-'+k).checked=cfg.src[k];$('c-bk').value=cfg.bk;$('c-bh').value=cfg.bh;$('c-bh').disabled=!cfg.bk;$('c-msg').textContent='';$('c-bmsg').textContent='';status();snaps()}
+function openCfg(){$('c-langs').innerHTML=LP.map(k=>[k,L[k]]).map(([k,v])=>`<label class="r"><input type="checkbox" value="${k}" ${cfg.langs.includes(k)?'checked':''}><span>${v}</span></label>`).join('');for(const k in cfg.f){$('f-'+k).value=cfg.f[k].e;$('h-'+k).value=cfg.f[k].h;$('hr-'+k).hidden=cfg.f[k].e<24}for(const k in cfg.src)$('i-'+k).checked=cfg.src[k];$('c-bk').value=cfg.bk;$('c-bh').value=cfg.bh;$('c-bh').disabled=!cfg.bk;$('c-bmsg').textContent='';status();snaps()}
 $('gear').onclick=()=>{openCfg();$('cfg').showModal()};$('c-x').onclick=()=>$('cfg').close();$('cfg').onclick=e=>{if(e.target===$('cfg'))$('cfg').close()};
 const setLangs=a=>{const plus=a.some(l=>!cfg.langs.includes(l));cfg.langs=LP.filter(l=>a.includes(l));saveCfg();langOpts();render();openCfg();if(plus&&cfg.f.cat.e>=0){live.at=0;last.cat=0}};
 $('c-langs').onchange=()=>{const a=[...$('c-langs').querySelectorAll('input:checked')].map(x=>x.value);if(!a.length){openCfg();return}const v=document.activeElement?.value;setLangs(a);$('c-langs').querySelector(`[value="${v}"]`)?.focus()};
@@ -451,11 +453,6 @@ for(const k in cfg.src)$('i-'+k).onchange=e=>{cfg.src[k]=e.target.checked;saveCf
 $('g-cat').onclick=upCards;$('g-news').onclick=upNews;$('g-pic').onclick=findPics;$('g-prx').onclick=upPrices;
 $('c-bk').onchange=e=>{cfg.bk=+e.target.value;$('c-bh').disabled=!cfg.bk;saveCfg()};$('c-bh').onchange=e=>{if(e.target.value){cfg.bh=e.target.value;saveCfg()}};
 $('c-save').onclick=()=>saveFile(t=>$('c-bmsg').textContent=t);
-$('c-test').onclick=async()=>{if(IN)return $('c-msg').textContent=NOAP;$('c-msg').textContent='Test en cours…';const t=[];
- try{const r=await fetch('cards.json',{cache:'no-store'});if(!r.ok)throw 0;t.push('Cartes : connecté')}catch{t.push('Cartes : pas de réponse')}
- try{const r=await call('fr/cards?name=Noctali');t.push(`API TCGdex : connectée, ${r.length} cartes Noctali`)}catch{t.push('API TCGdex : pas de réponse')}
- for(const[n,u]of[['Images TCGdex','https://assets.tcgdex.net/fr/sv/sv08.5/074/low.webp'],['Images pokemon.com','https://assets.pokemon.com/static-assets/content-assets/cms2-fr-fr/img/cards/web/SV8PT5/SV8PT5_FR_161.png'],['Images Pokémon TCG API','https://images.pokemontcg.io/swsh7/95.png'],...['ja','ko','zh-tw','zh-cn'].map(l=>['Images, '+L[l].toLowerCase(),base.find(c=>c.o?.[l])?.o[l]])])if(u)t.push(await new Promise(z=>{const i=new Image(),k=setTimeout(()=>z(n+' : pas de réponse'),12000);i.referrerPolicy='no-referrer';i.onload=()=>{clearTimeout(k);z(n+' : connectées')};i.onerror=()=>{clearTimeout(k);z(n+' : pas de réponse')};i.src=u}));
- $('c-msg').innerHTML=t.map(esc).join('<br>')};
 try{localStorage.removeItem('evoli-logo');indexedDB.deleteDatabase('evolidex')}catch{}
 const F=['a-sp','a-set','a-num','a-lang'];
 window.claude?.hot?.snapshot(()=>({q:$('q').value,open:$('a').open,f:F.map(i=>$(i).value)}));
@@ -463,7 +460,7 @@ async function start(h){
  h=h||{};$('lang').value=ui.lang;$('q').value=h.q||'';if(h.open){F.forEach((i,n)=>$(i).value=h.f[n]);$('a').showModal()}
  render();
  try{const[[c,s],n]=await Promise.all([getCat(),getNews()]);did.news=1;
-  base=c;baseSets=s;news=n;merge();ready=true;render();connect();tick();extras()}
+  base=c;baseSets=s;news=n;merge();ready=true;render();connect();tick();extras();fresh()}
  catch{$('tot').textContent='Le catalogue n’a pas pu se charger. Recharge la page.'}
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
