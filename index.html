@@ -262,7 +262,8 @@ function detail(c){D=c;let pr=null;
 
  if(!$('d').open)$('d').showModal();
 }
-async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const z=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),k=document.createElement('canvas');k.width=i.naturalWidth*z;k.height=i.naturalHeight*z;k.getContext('2d').drawImage(i,0,0,k.width,k.height);return await new Promise((a,b)=>k.toBlob(x=>x?a(x):b(0),'image/jpeg',.85))}finally{URL.revokeObjectURL(u)}}
+const loadImg=u=>new Promise((a,z)=>{const i=new Image(),t=setTimeout(()=>z({code:'image_rejected'}),12000);i.onload=()=>{clearTimeout(t);a(i)};i.onerror=()=>{clearTimeout(t);z({code:'image_rejected'})};i.src=u});
+async function shrink(f){const u=URL.createObjectURL(f);try{const i=await loadImg(u).catch(()=>loadImg(u));const z=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),k=document.createElement('canvas');k.width=i.naturalWidth*z;k.height=i.naturalHeight*z;k.getContext('2d').drawImage(i,0,0,k.width,k.height);return await new Promise((a,b)=>k.toBlob(x=>{k.width=k.height=0;x?a(x):b({code:'image_rejected'})},'image/jpeg',.85))}finally{URL.revokeObjectURL(u)}}
 
 
 // Scan : Claude lit la photo, puis la page cherche la carte dans le catalogue
@@ -308,11 +309,11 @@ function parse(txt,ok){const T=txt.toUpperCase().replace(/[‘’`]/g,"'"),out={
 const langsOf=(n,t)=>{const s=new Set();if(n&&t)for(const c of cards)if(c.pn===nz(n)+'/'+nz(t)||nz(c.num)===nz(n)&&sets.get(c.set)?.tot===+t)c.langs.forEach(l=>LP.includes(l)&&s.add(l));return s};
 const fit=(n,t,l)=>{const s=langsOf(n,t);return!s.size||s.has(l)?l:[...s][0]};
 async function readLocal(f,ctl,say2){
- const ok=known(),w=await getReader(),u=URL.createObjectURL(f),im=new Image();im.src=u;try{await im.decode()}catch{throw{code:'image_rejected'}}finally{URL.revokeObjectURL(u)}
+ const ok=known(),w=await getReader(),u=URL.createObjectURL(f),im=await loadImg(u).catch(()=>loadImg(u)).finally(()=>URL.revokeObjectURL(u))
  const W=im.naturalWidth,H=im.naturalHeight,best={};let R2=null;
  const pass=async(x,y,ww,hh,width,inv)=>{const z=width/(ww*W),k=document.createElement('canvas');k.width=width;k.height=Math.round(hh*H*z);const g=k.getContext('2d',{willReadFrequently:true});g.drawImage(im,x*W,y*H,ww*W,hh*H,0,0,k.width,k.height);
   const d=g.getImageData(0,0,k.width,k.height),a=d.data;let lo=255,hi=0;for(let i=0;i<a.length;i+=4){const v=a[i]*.3+a[i+1]*.59+a[i+2]*.11;a[i]=v;if(v<lo)lo=v;if(v>hi)hi=v}const s=255/Math.max(1,hi-lo);for(let i=0;i<a.length;i+=4){let v=(a[i]-lo)*s;if(inv)v=255-v;a[i]=a[i+1]=a[i+2]=v}g.putImageData(d,0,0);
-  const D=(await (R2||w).recognize(k)).data,t=D.text;if(R2)return{t:t.replace(/\s+/g,''),q:D.confidence};const o=parse(t,ok);for(const q in o)if(best[q]==null||q==='dex'&&best.dex===133)best[q]=o[q];if(o.dex&&best.dex===o.dex){best.nom=o.nom;best.langue=o.langue}};
+  const D=(await (R2||w).recognize(k)).data,t=D.text;k.width=k.height=0;if(R2)return{t:t.replace(/\s+/g,''),q:D.confidence};const o=parse(t,ok);for(const q in o)if(best[q]==null||q==='dex'&&best.dex===133)best[q]=o[q];if(o.dex&&best.dex===o.dex){best.nom=o.nom;best.langue=o.langue}};
  // photo entière, puis le bas de la carte en gros plan, à gauche et à droite
  const plan=[[0,0,1,1,1700],[0,.6,.6,.4,1700],[.4,.6,.6,.4,1700],[0,.72,.5,.28,2000,1],[.5,.72,.5,.28,2000,1],[0,0,1,.4,1500]];
  for(let i=0;i<plan.length;i++){if(ctl.signal.aborted)return best;if(best.numero&&(i>2||best.dex)||i===5&&best.dex)break;say2(i);await pass(...plan[i])}
@@ -328,13 +329,13 @@ async function readLocal(f,ctl,say2){
 async function scan(f){
  const d=$('s'),ctl=new AbortController();let url='';
  const view=h=>{d.innerHTML=`<h3>Scanner une carte</h3>${url?`<img id="shot" src="${url}" alt="Photo à analyser">`:''}${h}<label class="scan">Autre photo<input id="scan2" type="file" accept="image/*"></label><button data-x style="width:100%;margin-top:8px">Fermer</button>`;$('scan2').onchange=e=>{const g=e.target.files[0];if(g){ctl.abort();scan(g)}}};
- d.onclose=()=>{ctl.abort();if(url)URL.revokeObjectURL(url)};
+ d.onclose=()=>{if(d.open)return;ctl.abort();if(url)URL.revokeObjectURL(url)};
  d.onclick=e=>{if(e.target.closest('[data-x]'))d.close()};
  view('<p role="status">Préparation de la photo…</p>');if(!d.open)d.showModal();
  try{
   const blob=await shrink(f);if(ctl.signal.aborted)return;url=URL.createObjectURL(blob);
   let r;if(sample){view('<p role="status">Lecture…</p>');r=await sample.json(ASK,{images:[blob],signal:ctl.signal})}
-  else{view('<p role="status" id="rd">Lecture…</p>');r={carte:true,...await readLocal(f,ctl,()=>{})};if(!r.langue){const l=ui.lang==='*'?cfg.langs[0]:ui.lang;r.flou=!r.latin;r.langue=r.flou?fit(r.numero,r.total,l):l}}
+  else{view('<p role="status" id="rd">Lecture…</p>');r={carte:true,...await readLocal(f,ctl,()=>{})};if(!r.langue){let l=ui.lang==='*'?cfg.langs[0]:ui.lang;if(r.latin&&/^(ja|ko|zh)/.test(l))l=cfg.langs.find(x=>!/^(ja|ko|zh)/.test(x))||'fr';r.flou=!r.latin;r.langue=r.flou?fit(r.numero,r.total,l):l}}
   if(ctl.signal.aborted)return;
   if(!r||!r.carte)return view('<p role="status">Aucune carte Pokémon reconnue. Cadre la carte entière, bien éclairée.</p>');
   if(sample&&!SP.some(s=>s[0]===+r.dex))return view(`<p role="status">C’est ${esc(r.nom||'un autre Pokémon')}, pas Évoli ni une de ses évolutions.</p>`);
