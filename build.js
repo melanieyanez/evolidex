@@ -76,7 +76,7 @@ for (const [dir, l] of [["jp", "ja"], ["ko", "ko"], ["tc", "zh-tw"]]) for (const
  const num = j.number ? String(j.number).replace(/\s/g, "") : "Niv. X", P_ = /-P$/.test(set), k = set + "|" + nn(num) + (P_ ? "|" + l : ""), e = idx.get(k);
  if (e && e.sp === x) { if (!e.r && rar(j.rarity)) e.r = rar(j.rarity); if (/^https:/.test(j.img || "")) (e.o ??= {})[l] ??= j.img; if (!e.names[l]) e.names[l] = name; if (!e.langs.includes(l)) e.langs.push(l); if (l === "ja" && !e.u) e.u = j.url; continue; }
  const info = { r: rar(j.rarity), u: j.url, o: /^https:/.test(j.img || "") ? { [l]: j.img } : undefined, ill: [].concat(j.author || []).join(", "), hp: +j.hp || undefined, ty: j.types?.[0], at: [...(j.abilities || []).map(a => [a.name, ""]), ...(j.attacks || []).map(a => [a.name, dmg(a.damage)])].filter(a => a[0]) };
- push(j.number ? `${set}-${num}${P_ || e ? "-" + l : ""}` : `${set}-${l}-${x}`, set, num, x, { [l]: name }, [l], info);
+ push(j.number ? `${set}-${num}${P_ || e ? "-" + l : ""}` : `${set}-${l}-${x}`, set, num, x, { [l]: name }, [l], info).b = "p";
 }
 // Chinois simplifié (PTCG-card-data, CC0) : il remplace les cartes « zh-cn » que TCGdex range dans les collections taïwanaises
 for (const c of cards) if (c.langs.includes("zh-cn") && c.langs.length > 1) { c.langs = c.langs.filter(l => l !== "zh-cn"); delete c.names["zh-cn"]; }
@@ -86,7 +86,7 @@ if (CN && fs.existsSync(CN + "/data/sets_index.json")) {
   for (const c of JSON.parse(fs.readFileSync(`${CN}/data/cards/${f}`, "utf8"))) { const x = c.cardType === "Pokemon" && byName(c.cardName); if (!x) continue;
    if (!sets.has(k)) sets.set(k, { id: k, tid: k, name: {}, langs: ["zh-cn"], date: "", dates: {}, serie: "", tot: k === "151C" ? 151 : 0, asia: true }); const S = sets.get(k); S.name["zh-cn"] = nom;
    const o = `https://tcg.mik.moe/static/img/${encodeURIComponent(c.setCode)}/${encodeURIComponent(c.cardIndex)}.png`, r = c.rarity === "无标记" ? "" : c.rarity, e = idx.get(k + "|" + nn(c.cardIndex)); if (e && e.sp === x) { if (r && !e.r) e.r = r; (e.o ??= {})["zh-cn"] ??= o; continue; }
-   push(`${k}-${c.cardIndex}`, k, c.cardIndex, x, { "zh-cn": c.cardName }, ["zh-cn"], { r, o: { "zh-cn": o } }); } } }
+   push(`${k}-${c.cardIndex}`, k, c.cardIndex, x, { "zh-cn": c.cardName }, ["zh-cn"], { r, o: { "zh-cn": o } }).b = "c"; } } }
 // Images françaises existant chez TCGdex
 for (const d of fs.readdirSync(`${P}/data_fr`)) for (const f of fs.readdirSync(`${P}/data_fr/${d}`)) { const t = fs.readFileSync(`${P}/data_fr/${d}/${f}`, "utf8"); if (!SP.some(s => s[3].test(t))) continue;
  try { const j = JSON.parse(t), e = idx.get(d + "|" + nn(j.number)); if (e && /^https:\/\/assets\.tcgdex\.net\//.test(j.img || "")) e.im = j.img; } catch {} }

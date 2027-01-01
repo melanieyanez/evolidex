@@ -57,7 +57,7 @@ main{padding-bottom:40px}
 .n p{margin:2px 0 0;color:var(--mut);font-size:14px}.n button{margin-top:8px}
 </style>
 <main class="w">
-<div id="tools"><div class="qw"><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Nom, numéro, collection, code…" aria-label="Rechercher"><button id="qx" aria-label="Effacer la recherche" hidden>×</button></div><select id="lang" aria-label="Langue"></select><select id="st" aria-label="Afficher"><option value="">Toutes</option><option value="p">Partielles</option><option value="0">Manquantes</option><option value="2">Doublons</option><option value="i" hidden>Sans image</option></select></div>
+<div id="tools"><div class="qw"><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Nom, numéro, collection, code…" aria-label="Rechercher"><button id="qx" aria-label="Effacer la recherche" hidden>×</button></div><select id="lang" aria-label="Langue"></select><select id="st" aria-label="Afficher"><option value="">Toutes</option><option value="p">Partielles</option><option value="0">Manquantes</option><option value="2">Doublons</option></select></div>
 <div id="due" hidden><p><b>Sauvegarde à faire</b></p><button id="due-s">Enregistrer le fichier</button><button id="due-x">Plus tard</button></div><div id="list"></div><div id="news" hidden></div>
 
 </main>
@@ -81,18 +81,15 @@ dialog .go{width:100%;background:var(--brown);border-color:var(--brown);color:#f
 <dialog id="a" aria-label="Ajouter une carte"><form id="fa"><h3>Ajouter une carte</h3><label>Espèce<select id="a-sp"></select></label><label>Collection<input id="a-set" required maxlength="80"></label><label>Numéro<input id="a-num" required maxlength="20"></label><label>Langue<select id="a-lang"></select></label><button class="go">Ajouter à mon classeur</button><button type="button" id="a-x" style="width:100%;margin-top:8px">Annuler</button></form></dialog>
 <dialog id="cfg" aria-label="Réglages"><h3>Réglages</h3>
 <h4>Langues affichées</h4><div id="c-langs" class="two"></div><button class="b" id="c-all">Tout afficher</button><button class="b" id="c-fr">Français seulement</button>
-<h4>API</h4><section class="src"><b>Catalogue</b><small id="s-cat"></small>
+<h4>API</h4><section class="src"><b>Cartes</b><small id="s-cat"></small>
 <label class="r"><span>Fréquence</span><select id="f-cat"><option value="0">À chaque ouverture</option><option value="6">Toutes les 6 heures</option><option value="24">Chaque jour</option><option value="168">Chaque semaine</option><option value="720">Chaque mois</option><option value="-1">À la main</option></select></label><label class="r" id="hr-cat"><span>À partir de</span><input type="time" id="h-cat"></label>
-<button class="b" id="g-cat">Actualiser</button><p id="m-cat" role="status"></p></section><section class="src"><b>TCGdex</b><small id="s-api"></small>
-<label class="r"><span>Fréquence</span><select id="f-api"><option value="0">À chaque ouverture</option><option value="6">Toutes les 6 heures</option><option value="24">Chaque jour</option><option value="168">Chaque semaine</option><option value="720">Chaque mois</option><option value="-1">À la main</option></select></label><label class="r" id="hr-api"><span>À partir de</span><input type="time" id="h-api"></label>
-<button class="b" id="g-api">Actualiser</button><p id="m-api" role="status"></p></section><section class="src"><b>Sorties</b><small id="s-news"></small>
+<label class="r"><span>TCGdex</span><input type="checkbox" id="i-kt"></label><label class="r"><span>PTCG-database (Asie)</span><input type="checkbox" id="i-kp"></label><label class="r"><span>PTCG-card-data (Chine)</span><input type="checkbox" id="i-kc"></label><button class="b" id="g-cat">Actualiser</button><p id="m-cat" role="status"></p></section><section class="src"><b>Sorties</b><small id="s-news"></small>
 <label class="r"><span>Fréquence</span><select id="f-news"><option value="0">À chaque ouverture</option><option value="6">Toutes les 6 heures</option><option value="24">Chaque jour</option><option value="168">Chaque semaine</option><option value="720">Chaque mois</option><option value="-1">À la main</option></select></label><label class="r" id="hr-news"><span>À partir de</span><input type="time" id="h-news"></label>
-<button class="b" id="g-news">Actualiser</button><p id="m-news" role="status"></p></section><section class="src"><b>Prix</b><small id="s-prx"></small>
+<label class="r"><span>Bill’s Archive</span><input type="checkbox" id="i-bill"></label><button class="b" id="g-news">Actualiser</button><p id="m-news" role="status"></p></section><section class="src"><b>Prix</b><small id="s-prx"></small>
 <label class="r"><span>Fréquence</span><select id="f-prx"><option value="0">À chaque ouverture</option><option value="6">Toutes les 6 heures</option><option value="24">Chaque jour</option><option value="168">Chaque semaine</option><option value="720">Chaque mois</option><option value="-1">À la main</option></select></label><label class="r" id="hr-prx"><span>À partir de</span><input type="time" id="h-prx"></label>
-<button class="b" id="g-prx">Actualiser</button><p id="m-prx" role="status"></p></section><section class="src"><b>Images</b><small id="s-pic"></small>
+<label class="r"><span>Cardmarket (€)</span><input type="checkbox" id="i-cm"></label><label class="r"><span>TCGplayer ($)</span><input type="checkbox" id="i-tp"></label><button class="b" id="g-prx">Actualiser</button><p id="m-prx" role="status"></p></section><section class="src"><b>Images</b><small id="s-pic"></small>
 <label class="r"><span>Fréquence</span><select id="f-pic"><option value="0">À chaque ouverture</option><option value="6">Toutes les 6 heures</option><option value="24">Chaque jour</option><option value="168">Chaque semaine</option><option value="720">Chaque mois</option><option value="-1">À la main</option></select></label><label class="r" id="hr-pic"><span>À partir de</span><input type="time" id="h-pic"></label>
-<button class="b" id="g-pic">Actualiser</button><p id="m-pic" role="status"></p></section><label class="r"><span>Images TCGdex</span><input type="checkbox" id="i-tcg"></label><label class="r"><span>Images Pokémon TCG API</span><input type="checkbox" id="i-ptc"></label><label class="r"><span>Images officielles et chinoises</span><input type="checkbox" id="i-off"></label>
-<button class="b" id="c-miss">Cartes sans image</button><button class="b" id="c-test">Tester</button><p id="c-msg" role="status" style="margin-top:10px"></p>
+<label class="r"><span>TCGdex</span><input type="checkbox" id="i-tcg"></label><label class="r"><span>Pokémon TCG API</span><input type="checkbox" id="i-ptc"></label><label class="r"><span>Sites officiels</span><input type="checkbox" id="i-off"></label><label class="r"><span>mik.moe (Chine)</span><input type="checkbox" id="i-mik"></label><button class="b" id="g-pic">Actualiser</button><p id="m-pic" role="status"></p></section><button class="b" id="c-test">Tester</button><p id="c-msg" role="status" style="margin-top:10px"></p>
 <h4>Sauvegarde</h4>
 <label class="r"><span>Fréquence</span><select id="c-bk"><option value="1">Chaque jour</option><option value="7">Chaque semaine</option><option value="0">Désactivée</option></select></label>
 <label class="r"><span>Heure</span><input type="time" id="c-bh"></label>
@@ -123,7 +120,7 @@ const today=new Date().toLocaleDateString('sv-SE'),days=d=>Math.round((Date.pars
 let cards=[],sets=new Map(),news=[],ui=LS.get('ui',{}),own=Object.fromEntries(Object.entries(LS.get('own',{})).map(([k,{img,...v}])=>[k,v]).filter(([,v])=>v.c||Object.keys(v.q||{}).length)),pend=LS.get('pend',{}),col=null,sample=null,busy=false,shown=[],ready=false;
 ui={tab:'set',lang:'fr',st:'',sp:0,...ui};if(!['','p','0','2'].includes(ui.st))ui.st='';
 if(ui.tab==='sp')ui.tab='set';
-const cfg={langs:LP,bk:7,bh:'20:00',...LS.get('cfg',{})};cfg.src={tcg:true,ptc:true,off:true,...cfg.src};cfg.f={cat:{e:0,h:'04:00'},api:{e:cfg.api===false?-1:cfg.every??24,h:'08:00'},pic:{e:-1,h:'08:00'},prx:{e:24,h:'08:00'},news:{e:24,h:'08:00'},...cfg.f};delete cfg.every;delete cfg.api;delete cfg.img;cfg.langs=LP.filter(l=>cfg.langs.includes(l));if(!cfg.langs.length)cfg.langs=['fr'];
+const cfg={langs:LP,bk:7,bh:'20:00',...LS.get('cfg',{})};cfg.src={kt:true,kp:true,kc:true,bill:true,cm:true,tp:true,tcg:true,ptc:true,off:true,mik:true,...cfg.src};cfg.f={cat:{e:0,h:'04:00'},pic:{e:-1,h:'08:00'},prx:{e:24,h:'08:00'},news:{e:24,h:'08:00'},...cfg.f};delete cfg.f.api;delete cfg.every;delete cfg.api;delete cfg.img;cfg.langs=LP.filter(l=>cfg.langs.includes(l));if(!cfg.langs.length)cfg.langs=['fr'];
 let live={at:0,cards:[],sets:[],skip:[],im:{},done:[],...LS.get('live',{})},base=[],baseSets=[];
 const saveCfg=()=>LS.set('cfg',cfg);if(ui.lang!=='*'&&!cfg.langs.includes(ui.lang))ui.lang=cfg.langs[0];
 const key=id=>id.replace(/\./g,'_');
@@ -136,7 +133,7 @@ const fq=(c,l,v)=>{const f=own[key(c.id)]?.f||{};return l==='*'?Object.values(f)
 const fsum=(c,l)=>Object.values(own[key(c.id)]?.f?.[l]||{}).reduce((a,b)=>a+b,0);
 const all=()=>cards.concat(Object.entries(own).filter(([,v])=>v.c).map(([k,v])=>({id:k,set:'',num:v.c.num,sp:v.c.sp,fr:sp(v.c.sp)[1],names:{},langs:Object.keys(v.q),perso:v.c.set})));
 const bad=new Set(LS.get('bad',[])),saveBad=()=>LS.set('bad',[...bad].slice(-3000));
-const urls=(c,q,lg)=>{const s=sets.get(c.set),S=cfg.src,out=[],tg=l=>{if(!S.tcg||!s?.tid||!s.serie)return;if(l==='fr'&&c.im)return out.push(c.im);if(c.langs.includes(l)&&(!live.done.includes(l)||live.im[c.id]?.includes(l)))out.push(`https://assets.tcgdex.net/${[l,s.serie,s.tid,c.num].map(encodeURIComponent).join('/')}/high.webp`)},of=l=>S.off&&c.o?.[l]&&out.push(c.o[l]),en=()=>S.ptc&&c.e&&out.push(/^https:/.test(c.e)?c.e:`https://images.pokemontcg.io/${c.e}_hires.png`);
+const urls=(c,q,lg)=>{const s=sets.get(c.set),S=cfg.src,out=[],tg=l=>{if(!S.tcg||!s?.tid||!s.serie)return;if(l==='fr'&&c.im)return out.push(c.im);if(c.langs.includes(l)&&(!live.done.includes(l)||live.im[c.id]?.includes(l)))out.push(`https://assets.tcgdex.net/${[l,s.serie,s.tid,c.num].map(encodeURIComponent).join('/')}/high.webp`)},of=l=>(l==='zh-cn'?S.mik:S.off)&&c.o?.[l]&&out.push(c.o[l]),en=()=>S.ptc&&c.e&&out.push(/^https:/.test(c.e)?c.e:`https://images.pokemontcg.io/${c.e}_hires.png`);
  const l=lg||(ui.lang!=='*'?ui.lang:cfg.langs.find(l=>c.langs.includes(l))||c.langs[0]);   // jamais l'image d'une autre langue
  tg(l);of(l);if(l==='en')en();if(S.off)out.push(...site(c,s,l));
  return[...new Set(out)].map(u=>q==='low'?u.replace('/high.webp','/low.webp').replace('_hires.png','.png'):u)};
@@ -156,8 +153,8 @@ const date=c=>c.perso?'0':sets.get(c.set)?.date||'1';
 
 // partielle : carte possédée à qui il manque au moins une finition ; doublon : deux fois la même
 const lg=()=>ui.lang==='*'?cfg.langs:[ui.lang],part=c=>lg().some(l=>{const f=fins(c,l);return qty(c,l)&&f.length>1&&f.some(v=>!fq(c,l,v))}),dbl=c=>lg().some(l=>Object.values(own[key(c.id)]?.f?.[l]||{}).some(n=>n>1)||qty(c,l)-fsum(c,l)>1);
-const keepSt=c=>ui.st==='p'?part(c):ui.st==='0'?!qty(c):ui.st==='2'?dbl(c):ui.st==='i'?noimg(c):true;
-function head(){$('st').value=ui.st;$('st').lastElementChild.hidden=ui.st!=='i';
+const keepSt=c=>ui.st==='p'?part(c):ui.st==='0'?!qty(c):ui.st==='2'?dbl(c):true;
+function head(){$('st').value=ui.st;
  const base=all().filter(inLang);
  $('prog').innerHTML=SP.map(s=>{const x=base.filter(c=>c.sp===s[0]),h=x.filter(c=>qty(c)).length;return`<button data-sp="${s[0]}" aria-pressed="${ui.sp===s[0]}" aria-label="${s[1]} : ${h} sur ${x.length}" title="${s[1]}">${ico(s[0])}${h}</button>`}).join('');
  const x=base.filter(c=>!ui.sp||c.sp===ui.sp),h=x.filter(c=>qty(c)).length;
@@ -180,7 +177,7 @@ const fd=(d,o)=>new Date(d+'T12:00').toLocaleDateString('fr-FR',o);
 function newsView(){
  const maj=news.find(n=>n.maj)?.maj,have=new Set(all().map(c=>c.set));
  const row=(d,t,p,b='')=>`<div class="n"><time datetime="${esc(d)}"><b>${fd(d,{day:'numeric'})}</b>${fd(d,{month:'short',year:'numeric'})}</time><div><strong>${esc(t)}</strong><p>${p}</p>${b}</div></div>`;
- const up=news.filter(n=>n.date&&n.date>today).map(n=>({d:n.date,h:row(n.date,n.nom,`${esc(n.zone)}, ${esc(n.statut)}, dans ${days(n.date)} jours.${n.avant&&n.avant>=today?` Avant-premières le ${fd(n.avant,{day:'numeric',month:'long'})}.`:''}`)}));
+ const up=news.filter(n=>cfg.src.bill&&n.date&&n.date>today).map(n=>({d:n.date,h:row(n.date,n.nom,`${esc(n.zone)}, ${esc(n.statut)}, dans ${days(n.date)} jours.${n.avant&&n.avant>=today?` Avant-premières le ${fd(n.avant,{day:'numeric',month:'long'})}.`:''}`)}));
  const old=[...sets.values()].filter(s=>s.date<=today&&days(s.date)>-150).map(s=>{const n=cards.filter(c=>c.set===s.id).length;return{d:s.date,h:row(s.date,s.name.fr||s.name.en||Object.values(s.name)[0],`${s.asia?'Asie':'International'}. ${n?n+' cartes Évoli et évolutions au catalogue.':'Aucune carte Évoli au catalogue.'}`,n?`<button data-see="${esc(s.id)}">Voir les cartes</button>`:'')}});
  $('news').innerHTML=`<h2>À venir</h2>${up.sort((a,b)=>a.d.localeCompare(b.d)).map(x=>x.h).join('')||'<p>Aucune sortie annoncée pour le moment.</p>'}<h2 style="margin-top:32px">Sorties récentes</h2>${old.sort((a,b)=>b.d.localeCompare(a.d)).map(x=>x.h).join('')}`;
 }
@@ -237,12 +234,12 @@ function preview(c){const s=sp(c.sp);
  return`<div class="pv" tabindex="-1" autofocus style="--k:${s[2]};--t:${s[3]}"><header><span>${esc(c.fr)}</span>${c.hp?`<span>${esc(c.hp)} PV</span>`:''}</header><div class="art">${ico(c.sp)}</div>${(c.at||[]).slice(0,3).map(a=>`<div class="a"><span>${esc(a[0])}</span><span>${esc(a[1])}</span></div>`).join('')}<footer>${esc(c.num)}${c.ty&&TY[c.ty]?', '+TY[c.ty]:''}</footer><img class="pic" alt="" referrerpolicy="no-referrer" hidden></div>`}
 const eur=(n,u)=>n>0?n.toLocaleString('fr-FR',{style:'currency',currency:u,currencyDisplay:'narrowSymbol'}):'';
 const vcode=v=>[v.type,v.foil,...[].concat(v.stamp||[]).map(s=>String(s).replace(/ /g,'-')),v.subtype,v.size==='jumbo'?'jumbo':''].filter(Boolean).join(' ');
-function cost(p,t){const m=p?.cardmarket,f=t&&/^(reverse|holo)/.test(t),n=m&&(t?.startsWith('reverse')&&+m['trend-holo']||+m.trend||+m.avg30||+m.avg);if(n)return[n,'EUR'];const g=p?.tcgplayer;if(g)for(const k of t?.startsWith('reverse')?['reverse-holofoil','reverse']:f?['holofoil','holo']:['normal','holofoil','holo','reverse-holofoil'])if(+g[k]?.marketPrice)return[+g[k].marketPrice,'USD'];return null}
+function cost(p,t){const m=cfg.src.cm&&p?.cardmarket,f=t&&/^(reverse|holo)/.test(t),n=m&&(t?.startsWith('reverse')&&+m['trend-holo']||+m.trend||+m.avg30||+m.avg);if(n)return[n,'EUR'];const g=cfg.src.tp&&p?.tcgplayer;if(g)for(const k of t?.startsWith('reverse')?['reverse-holofoil','reverse']:f?['holofoil','holo']:['normal','holofoil','holo','reverse-holofoil'])if(+g[k]?.marketPrice)return[+g[k].marketPrice,'USD'];return null}
 let opened=Date.now();
 function since(k){const{e,h:t}=cfg.f[k];if(e<0)return 0;if(e===0)return opened;if(e<24)return Date.now()-e*36e5;const[a,m]=(t||'08:00').split(':').map(Number),d=new Date();d.setHours(a,m,0,0);if(d>new Date())d.setDate(d.getDate()-1);return d.getTime()-(e/24-1)*864e5}
 async function price(c,force){const s=sets.get(c.set);if(!s?.tid||!s.serie)return null;const all=LS.get('prix',{}),o=all[c.id];if(o&&!force&&o.t>=since('prx'))return o;try{
  const l=['en','fr',...c.langs].find(l=>c.langs.includes(l)&&(c.names[l]||l===c.langs[0]))||c.langs[0],y=await call(`${l}/cards/${encodeURIComponent(s.tid+'-'+c.num)}`),v={};for(const x of y?.variants_detailed||[]){const k=vcode(x),z=x.pricing&&cost(x.pricing,k);if(z)v[k]=z}
- const r={t:Date.now(),p:cost(y?.pricing,'')||cost(y?.pricing,'holo'),v};const now=LS.get('prix',{});for(const k of Object.keys(now).slice(0,Math.max(0,Object.keys(now).length-1500)))delete now[k];now[c.id]=r;LS.set('prix',now);return r}catch(e){if(o)return o;throw e}}
+ const r={t:Date.now(),p:cost(y?.pricing,'')||cost(y?.pricing,'holo'),v};const now=LS.get('prix',{});for(const k of Object.keys(now).slice(0,Math.max(0,Object.keys(now).length-1500)))delete now[k];now[c.id]=r;LS.set('prix',now);return r}catch(e){if(o)return o;if(e?.message==='404')return{t:Date.now(),p:null,v:{}};throw e}}
 let D=null;
 function detail(c){D=c;let pr=null;
  const avail=Object.keys(L).filter(l=>qty(c,l)||cfg.langs.includes(l)&&(c.perso||c.langs.includes(l)));if(!avail.length)avail.push(...c.langs.slice(0,1));
@@ -379,10 +376,10 @@ $('fa').onsubmit=e=>{e.preventDefault();const k='perso-'+Math.random().toString(
 const NM={fr:['voli','Aquali','Voltali','Pyroli','Mentali','Noctali','Phyllali','Givrali','Nymphali'],de:['Evoli','Aquana','Blitza','Flamara','Psiana','Nachtara','Folipurba','Glaziola','Feelinara'],ja:['イーブイ','シャワーズ','サンダース','ブースター','エーフィ','ブラッキー','リーフィア','グレイシア','ニンフィア'],ko:['이브이','샤미드','쥬피썬더','부스터','에브이','블래키','리피아','글레이시아','님피아'],'zh-tw':['伊布','水伊布','雷伊布','火伊布','太陽伊布','月亮伊布','葉伊布','冰伊布','仙子伊布'],'zh-cn':['伊布','水伊布','雷伊布','火伊布','太阳伊布','月亮伊布','叶伊布','冰伊布','仙子伊布'],th:['อีวุย','ชาวเวอร์ส','ธันเดอร์ส','บูสเตอร์','เอฟี','แบล็กกี','ลีเฟีย','กราเซีย','นิมเฟีย'],en:['Eevee','Vaporeon','Jolteon','Flareon','Espeon','Umbreon','Leafeon','Glaceon','Sylveon']};
 const names=l=>NM[l]||NM.en,API='https://api.tcgdex.net/v2/',call=async u=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),20000);try{const r=await fetch(API+u,{signal:a.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
 const spOf=(n,l)=>{const a=names(l);for(let i=8;i>=0;i--)if(n.toLowerCase().includes(a[i].toLowerCase()))return SP[i][0];return 0};
-function merge(){const ids=new Set(base.map(c=>c.id)),has=new Set(baseSets.map(s=>s.id));live.cards=live.cards.filter(c=>!ids.has(c.id));live.sets=live.sets.filter(s=>!has.has(s.id));cards=base.concat(live.cards);sets=new Map(baseSets.concat(live.sets).map(s=>[s.id,s]))}
+function merge(){const ids=new Set(base.map(c=>c.id)),has=new Set(baseSets.map(s=>s.id));live.cards=live.cards.filter(c=>!ids.has(c.id));live.sets=live.sets.filter(s=>!has.has(s.id));const ok=c=>cfg.src[{p:'kp',c:'kc'}[c.b]||'kt']||own[key(c.id)];cards=base.concat(live.cards).filter(ok);sets=new Map(baseSets.concat(live.sets).map(s=>[s.id,s]))}
 let asking=false;
 async function ask(){
- if(asking||!ready)return;asking=true;const msg=t=>$('m-api').textContent=t,by=new Map(cards.map(c=>[c.id,c])),n0=live.cards.length;let okL=0,fail=0;
+ if(asking||!ready||!cfg.src.kt)return;asking=true;const msg=t=>$('m-cat').textContent=t,by=new Map(base.concat(live.cards).map(c=>[c.id,c])),n0=live.cards.length;let okL=0,fail=0;
  for(const l of cfg.langs){msg(`Interrogation de TCGdex : ${L[l].toLowerCase()}…`);
   try{const res=await call(`${l}/cards?name=${encodeURIComponent(names(l).join('|'))}`);if(!Array.isArray(res))throw 0;
    for(const id in live.im){live.im[id]=live.im[id].filter(x=>x!==l);if(!live.im[id].length)delete live.im[id]}
@@ -402,31 +399,33 @@ async function ask(){
  msg(okL?`${neu>0?neu+' nouvelle'+(neu>1?'s cartes trouvées':' carte trouvée'):'Aucune nouvelle carte'}${fail?`, ${fail} langue${fail>1?'s':''} sans réponse`:''}.`:'Pas de réponse');
  render();status()}
 const when=t=>t?new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Jamais';
-function status(){$('s-prx').textContent=when(last.prx);$('s-news').textContent=`Bill’s Archive, ${when(last.news)}`;$('s-cat').textContent=`${base.length} cartes, ${when(last.cat)}`;
- $('s-api').textContent=when(live.at);
+function status(){$('s-prx').textContent=when(last.prx);$('s-news').textContent=when(last.news);$('s-cat').textContent=`${cards.length} cartes, ${when(last.cat)}`;
  const a=ready?all().filter(inLang):[],k=a.filter(noimg).length;$('s-pic').textContent=`${a.length-k} sur ${a.length}`}
 // Sauvegarde
 const pack=()=>'EVOLIDEX1'+JSON.stringify(own);
 function snap(){const a=LS.get('snaps',[]),d=pack();if(a[0]?.d!==d)a.unshift({t:Date.now(),d});else a[0].t=Date.now();LS.set('snaps',a.slice(0,7))}
 function dueAt(){const[h,m]=(cfg.bh||'20:00').split(':').map(Number),d=new Date();d.setHours(h,m,0,0);if(d>new Date())d.setDate(d.getDate()-1);return d.getTime()-(cfg.bk>1?(cfg.bk-1)*864e5:0)}
 const last=LS.get('last',{}),did={},mark=k=>{last[k]=Date.now();did[k]=1;LS.set('last',last)};
-function due(k){const{e,h:t}=cfg.f[k],l=k==='api'?Math.max(last.api||0,live.at):last[k]||0;if(e<0)return false;if(e===0)return!did[k];if(e<24)return Date.now()-l>e*36e5;const[a,m]=(t||'08:00').split(':').map(Number),d=new Date();d.setHours(a,m,0,0);if(d>new Date())d.setDate(d.getDate()-1);return l<d.getTime()-(e/24-1)*864e5}
+function due(k){const{e,h:t}=cfg.f[k],l=last[k]||0;if(e<0)return false;if(e===0)return!did[k];if(e<24)return Date.now()-l>e*36e5;const[a,m]=(t||'08:00').split(':').map(Number),d=new Date();d.setHours(a,m,0,0);if(d>new Date())d.setDate(d.getDate()-1);return l<d.getTime()-(e/24-1)*864e5}
 const next=k=>{const{e,h:t}=cfg.f[k];return e<0?'À la main':e===0?'À chaque ouverture':e<24?`Toutes les ${e} heures`:`${{24:'Chaque jour',168:'Chaque semaine',720:'Chaque mois'}[e]} après ${t}`};
 // catalogue : gardé en cache entre deux mises à jour
 async function getCat(force){const fs=['cards.json','sets.json'],c=await caches.open('evolidex').catch(()=>null);const old=async()=>{const r=await Promise.all(fs.map(f=>c?.match(f)));return r.every(Boolean)?Promise.all(r.map(x=>x.json())):null};
  if(!force&&!due('cat')){const o=await old().catch(()=>null);if(o)return o}
- try{const r=await Promise.all(fs.map(f=>fetch(f,{cache:'no-cache'})));if(r.some(x=>!x.ok))throw 0;await Promise.all(r.map((x,i)=>c?.put(fs[i],x.clone()))).catch(()=>{});const j=await Promise.all(r.map(x=>x.json()));mark('cat');return j}catch(e){if(force)throw e;const o=await old().catch(()=>null);if(o)return o;throw e}}
+ try{const r=await Promise.all(fs.map(f=>fetch(f,{cache:'no-cache'})));if(r.some(x=>!x.ok))throw 0;await Promise.all(r.map((x,i)=>c?.put(fs[i],x.clone()))).catch(()=>{});const j=await Promise.all(r.map(x=>x.json()));return j}catch(e){if(force)throw e;const o=await old().catch(()=>null);if(o)return o;throw e}}
 async function getNews(force){const c=await caches.open('evolidex').catch(()=>null),old=async()=>(await c?.match('news.json'))?.json();
  if(!force&&!due('news')){const o=await old().catch(()=>null);if(o)return o}
  try{const r=await fetch('news.json',{cache:'no-cache'});if(!r.ok)throw 0;await c?.put('news.json',r.clone()).catch(()=>{});const j=await r.json();mark('news');return j}catch(e){if(force)throw e;return await old().catch(()=>null)||[]}}
 async function upNews(){const m=t=>$('m-news').textContent=t;m('Mise à jour…');try{news=await getNews(true);render();status();const n=news.filter(x=>x.date>today).length;m(n?`${n} sortie${n>1?'s':''} à venir.`:'Aucune sortie annoncée.')}catch{m('Pas de réponse')}}
-async function upCat(){const m=t=>$('m-cat').textContent=t;m('Mise à jour…');try{const n=base.length;[base,baseSets]=await getCat(true);merge();render();status();const d=base.length-n;m(d>0?`${d} carte${d>1?'s':''} en plus.`:'Le catalogue est à jour.')}catch{m('Pas de réponse')}}
+// cartes : la liste préparée chaque jour, puis TCGdex en direct pour les toutes dernières
+const NOAP='Impossible dans l’aperçu : à tester dans l’app de ton iPhone.';
+async function upCards(){if(asking)return;const m=t=>$('m-cat').textContent=t,n=all().length;m('Mise à jour…');let ok=0;try{[base,baseSets]=await getCat(true);merge();render();ok=1}catch{}
+ await ask();if(!live.err)ok=1;if(ok)mark('cat');status();const d=all().length-n;m(IN?NOAP:!ok?'Pas de réponse':d>0?`${d} carte${d>1?'s':''} en plus.`:'À jour.')}
 let pricing=0;
-async function upPrices(){if(pricing){pricing=0;return}pricing=1;const m=t=>$('m-prx').textContent=t,b=$('g-prx'),A=cards.filter(c=>qty(c,'*')&&sets.get(c.set)?.tid&&sets.get(c.set).serie);b.textContent='Arrêter';let i=0,ok=0,ko=0;
- const work=async()=>{while(pricing&&i<A.length){const c=A[i++];try{const before=LS.get('prix',{})[c.id]?.t,x=await price(c,true);x&&x.t!==before?ok++:ko++}catch{ko++}m(`${ok+ko} sur ${A.length}`)}};
- await Promise.all([1,2,3].map(work));const end=pricing;pricing=0;b.textContent='Actualiser';if(end&&(ok||!A.length))mark('prx');m(!A.length?'Aucune carte à actualiser':ok?`${ok} prix actualisés`:'Pas de réponse');status()}
+async function upPrices(){if(IN)return $('m-prx').textContent=NOAP;if(pricing){pricing=0;return}pricing=1;const m=t=>$('m-prx').textContent=t,b=$('g-prx'),A=cards.filter(c=>qty(c,'*'));b.textContent='Arrêter';let i=0,ok=0,nul=0,ko=0;
+ const work=async()=>{while(pricing&&i<A.length){const c=A[i++];try{const before=LS.get('prix',{})[c.id]?.t,x=await price(c,true);if(!x||!x.p&&!Object.keys(x.v||{}).length)nul++;else if(x.t!==before)ok++;else ko++}catch{ko++}m(`${ok+nul+ko} sur ${A.length}`)}};
+ await Promise.all([1,2,3].map(work));const end=pricing;pricing=0;b.textContent='Actualiser';if(end&&ok+nul>=ko)mark('prx');m(!A.length?'Aucune carte à actualiser':ko&&!ok&&!nul?'Pas de réponse':[`${ok} prix trouvé${ok>1?'s':''}`,nul&&`${nul} carte${nul>1?'s':''} sans prix connu`,ko&&`${ko} sans réponse`].filter(Boolean).join(', ')+'.');status()}
 let looking=0;
-async function findPics(){if(looking){looking=0;return}looking=1;const b=$('g-pic'),m=t=>$('m-pic').textContent=t,L0=all().filter(c=>inLang(c));b.textContent='Arrêter';let i=0,ok=0,ko=0;
+async function findPics(){if(IN)return $('m-pic').textContent=NOAP;if(looking){looking=0;return}looking=1;const b=$('g-pic'),m=t=>$('m-pic').textContent=t,L0=all().filter(c=>inLang(c));b.textContent='Arrêter';let i=0,ok=0,ko=0;
  const test=u=>new Promise(z=>{const x=new Image();x.referrerPolicy='no-referrer';const t=setTimeout(()=>z(null),15000);x.onload=()=>{clearTimeout(t);z(true)};x.onerror=()=>{clearTimeout(t);z(false)};x.src=u});
  const work=async()=>{while(looking&&i<L0.length){const c=L0[i++];let f=0;for(const u of urls(c,'low')){const v=await test(u);if(v){bad.delete(u);f=1;break}if(v===false)bad.add(u)}f?ok++:ko++;m(`${ok+ko} sur ${L0.length} vérifiées, ${ok} images trouvées`)}};
  await Promise.all([1,2,3,4,5].map(work));const end=looking;looking=0;b.textContent='Actualiser';saveBad();if(end)mark('pic');m(`${ok} images trouvées, ${ko} carte${ko>1?'s':''} sans image${end?'':' (recherche arrêtée)'}.`);render();status()}
@@ -435,7 +434,7 @@ function tick(){
  if(cfg.bk&&Object.keys(own).length&&(LS.get('bkAt',0)<dueAt())){snap();LS.set('bkAt',Date.now());LS.set('bkDue',1)}
  $('due').hidden=!LS.get('bkDue',0);
  const now=Date.now(),go=(k,f)=>{if(due(k)&&now-(go[k]||0)>6e5&&now-(tick[k]||0)>6e5){tick[k]=now;did[k]=1;f()}};
- go('cat',upCat);go('news',upNews);if(!asking)go('api',()=>ask().then(()=>{if(!live.err)mark('api')}));if(!looking&&navigator.onLine)go('pic',findPics);if(!pricing&&navigator.onLine&&Object.keys(own).length)go('prx',upPrices)}
+ if(!asking)go('cat',upCards);go('news',upNews);if(!looking&&navigator.onLine)go('pic',findPics);if(!pricing&&navigator.onLine&&Object.keys(own).length)go('prx',upPrices)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const k in did)delete did[k];opened=Infinity}else{opened=Date.now();tick()}});setInterval(tick,60000);
 async function saveFile(m){const f=new File([pack()],`evolidex-${new Date().toLocaleDateString('sv-SE')}.txt`,{type:'text/plain'});
  try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}snap();LS.set('bkAt',Date.now());LS.set('bkDue',0);$('due').hidden=true;m('Fichier de sauvegarde créé.');snaps()}catch(e){if(e.name!=='AbortError')m('Le fichier n’a pas pu être créé. Utilise « Copier ma sauvegarde ».')}}
@@ -444,16 +443,16 @@ $('c-snaps').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;if(!b
 $('due-s').onclick=()=>saveFile(say);$('due-x').onclick=()=>{LS.set('bkDue',0);$('due').hidden=true};
 function openCfg(){$('c-langs').innerHTML=LP.map(k=>[k,L[k]]).map(([k,v])=>`<label class="r"><input type="checkbox" value="${k}" ${cfg.langs.includes(k)?'checked':''}><span>${v}</span></label>`).join('');for(const k in cfg.f){$('f-'+k).value=cfg.f[k].e;$('h-'+k).value=cfg.f[k].h;$('hr-'+k).hidden=cfg.f[k].e<24}for(const k in cfg.src)$('i-'+k).checked=cfg.src[k];$('c-bk').value=cfg.bk;$('c-bh').value=cfg.bh;$('c-bh').disabled=!cfg.bk;$('c-msg').textContent='';$('c-bmsg').textContent='';status();snaps()}
 $('gear').onclick=()=>{openCfg();$('cfg').showModal()};$('c-x').onclick=()=>$('cfg').close();$('cfg').onclick=e=>{if(e.target===$('cfg'))$('cfg').close()};
-const setLangs=a=>{const plus=a.some(l=>!cfg.langs.includes(l));cfg.langs=LP.filter(l=>a.includes(l));saveCfg();langOpts();render();openCfg();if(plus&&cfg.f.api.e>=0){live.at=0;last.api=0}};
+const setLangs=a=>{const plus=a.some(l=>!cfg.langs.includes(l));cfg.langs=LP.filter(l=>a.includes(l));saveCfg();langOpts();render();openCfg();if(plus&&cfg.f.cat.e>=0){live.at=0;last.cat=0}};
 $('c-langs').onchange=()=>{const a=[...$('c-langs').querySelectorAll('input:checked')].map(x=>x.value);if(!a.length){openCfg();return}const v=document.activeElement?.value;setLangs(a);$('c-langs').querySelector(`[value="${v}"]`)?.focus()};
 $('c-all').onclick=()=>setLangs(LP);$('c-fr').onclick=()=>setLangs(['fr']);
-for(const k of['cat','api','pic','prx','news']){$('f-'+k).onchange=e=>{cfg.f[k].e=+e.target.value;$('hr-'+k).hidden=cfg.f[k].e<24;saveCfg()};$('h-'+k).onchange=e=>{if(e.target.value){cfg.f[k].h=e.target.value;saveCfg()}}}
-for(const k of['tcg','ptc','off'])$('i-'+k).onchange=e=>{cfg.src[k]=e.target.checked;saveCfg();render();status()};
-$('g-cat').onclick=upCat;$('g-news').onclick=upNews;$('g-pic').onclick=findPics;$('g-prx').onclick=upPrices;$('c-miss').onclick=()=>{ui.tab='set';ui.sp=0;ui.st='i';$('q').value='';$('cfg').close();render();scrollTo(0,0)};
+for(const k of['cat','pic','prx','news']){$('f-'+k).onchange=e=>{cfg.f[k].e=+e.target.value;$('hr-'+k).hidden=cfg.f[k].e<24;saveCfg()};$('h-'+k).onchange=e=>{if(e.target.value){cfg.f[k].h=e.target.value;saveCfg()}}}
+for(const k in cfg.src)$('i-'+k).onchange=e=>{cfg.src[k]=e.target.checked;saveCfg();if(k==='cm'||k==='tp')LS.set('prix',{});merge();render();status()};
+$('g-cat').onclick=upCards;$('g-news').onclick=upNews;$('g-pic').onclick=findPics;$('g-prx').onclick=upPrices;
 $('c-bk').onchange=e=>{cfg.bk=+e.target.value;$('c-bh').disabled=!cfg.bk;saveCfg()};$('c-bh').onchange=e=>{if(e.target.value){cfg.bh=e.target.value;saveCfg()}};
-$('g-api').onclick=()=>ask().then(()=>{if(!live.err)mark('api')});$('c-save').onclick=()=>saveFile(t=>$('c-bmsg').textContent=t);
-$('c-test').onclick=async()=>{$('c-msg').textContent='Test en cours…';const t=[];
- try{const r=await fetch('cards.json',{cache:'no-store'});if(!r.ok)throw 0;t.push('Catalogue : connecté')}catch{t.push('Catalogue : pas de réponse')}
+$('c-save').onclick=()=>saveFile(t=>$('c-bmsg').textContent=t);
+$('c-test').onclick=async()=>{if(IN)return $('c-msg').textContent=NOAP;$('c-msg').textContent='Test en cours…';const t=[];
+ try{const r=await fetch('cards.json',{cache:'no-store'});if(!r.ok)throw 0;t.push('Cartes : connecté')}catch{t.push('Cartes : pas de réponse')}
  try{const r=await call('fr/cards?name=Noctali');t.push(`API TCGdex : connectée, ${r.length} cartes Noctali`)}catch{t.push('API TCGdex : pas de réponse')}
  for(const[n,u]of[['Images TCGdex','https://assets.tcgdex.net/fr/sv/sv08.5/074/low.webp'],['Images pokemon.com','https://assets.pokemon.com/static-assets/content-assets/cms2-fr-fr/img/cards/web/SV8PT5/SV8PT5_FR_161.png'],['Images Pokémon TCG API','https://images.pokemontcg.io/swsh7/95.png'],...['ja','ko','zh-tw','zh-cn'].map(l=>['Images, '+L[l].toLowerCase(),base.find(c=>c.o?.[l])?.o[l]])])if(u)t.push(await new Promise(z=>{const i=new Image(),k=setTimeout(()=>z(n+' : pas de réponse'),12000);i.referrerPolicy='no-referrer';i.onload=()=>{clearTimeout(k);z(n+' : connectées')};i.onerror=()=>{clearTimeout(k);z(n+' : pas de réponse')};i.src=u}));
  $('c-msg').innerHTML=t.map(esc).join('<br>')};
@@ -463,7 +462,7 @@ window.claude?.hot?.snapshot(()=>({q:$('q').value,open:$('a').open,f:F.map(i=>$(
 async function start(h){
  h=h||{};$('lang').value=ui.lang;$('q').value=h.q||'';if(h.open){F.forEach((i,n)=>$(i).value=h.f[n]);$('a').showModal()}
  render();
- try{const[[c,s],n]=await Promise.all([getCat(),getNews()]);did.cat=did.news=1;
+ try{const[[c,s],n]=await Promise.all([getCat(),getNews()]);did.news=1;
   base=c;baseSets=s;news=n;merge();ready=true;render();connect();tick();extras()}
  catch{$('tot').textContent='Le catalogue n’a pas pu se charger. Recharge la page.'}
 }
