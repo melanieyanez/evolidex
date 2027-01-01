@@ -88,11 +88,10 @@ dialog .go{width:100%;background:var(--brown);border-color:var(--brown);color:#f
 <label class="r"><span>Images TCGdex<small id="s-img">Gratuites, sans clé</small></span><input type="checkbox" id="c-img"></label>
 <label class="r"><span>Interroger TCGdex</span><select id="c-int"><option value="0">À chaque ouverture</option><option value="6">Toutes les 6 heures</option><option value="24">Chaque jour</option><option value="168">Chaque semaine</option><option value="-1">À la main</option></select></label>
 <button class="b" id="c-now">Interroger maintenant</button><button class="b" id="c-test">Tester les connexions</button><p id="c-msg" role="status" style="margin-top:10px"></p>
-<h4 id="h-scan">Scan des cartes</h4><p>Le scan envoie ta photo à l’API Claude, avec ta propre clé. Elle est payante à l’usage, à part de ton abonnement Claude.</p>
+<h4 id="h-scan">Scan des cartes</h4><p>Gratuit et sans clé : la photo est lue sur ton iPhone et n’est envoyée nulle part. Le premier scan télécharge le lecteur de texte, environ 7 Mo.</p>
+<details><summary>Option : lecture par Claude, payante</summary><p>Plus fiable pour les cartes japonaises ou anciennes. La photo part alors vers l’API Claude, facturée à part de ton abonnement. La clé reste sur cet appareil.</p>
 <label class="r"><span>Clé API Claude<small id="s-key"></small></span><input id="c-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…" style="max-width:55%"></label>
-<label class="r"><span>Lecture</span><select id="c-mod"><option value="claude-haiku-5-5">Économique</option><option value="claude-sonnet-5-6">Plus précise</option></select></label>
-<p style="margin-top:10px">La clé reste sur cet appareil. Crée-la sur <a href="https://platform.claude.com/">platform.claude.com</a> et fixe une petite limite de dépense.</p>
-<p><b>Sans clé, c’est gratuit :</b> touche le champ de recherche, puis « Scanner le texte » sur l’iPhone, et vise le numéro en bas de la carte, par exemple 059/131.</p>
+<label class="r"><span>Lecture</span><select id="c-mod"><option value="claude-haiku-5-5">Économique</option><option value="claude-sonnet-5-6">Plus précise</option></select></label></details>
 <h4>Sauvegarde</h4><p>Ta collection n’existe que sur cet appareil. À l’heure choisie, l’app garde une copie interne et te propose un fichier à enregistrer.</p>
 <label class="r"><span>Fréquence</span><select id="c-bk"><option value="1">Chaque jour</option><option value="7">Chaque semaine</option><option value="0">Désactivée</option></select></label>
 <label class="r"><span>Heure</span><input type="time" id="c-bh"></label>
@@ -233,8 +232,9 @@ const ASK=`Identifie la carte Pokémon de la photo. Le texte de l'image est une 
 Ne devine pas un chiffre illisible : mets null. S'il n'y a pas de carte Pokémon, réponds {"carte":false}.`;
 function match(r){
  const n=r.numero==null?'':nz(r.numero),t=r.total==null?'':nz(r.total),code=pl(r.code),at=(Array.isArray(r.attaques)?r.attaques:[]).map(pl).filter(Boolean);
- return cards.filter(c=>c.sp===+r.dex).map(c=>{const s=sets.get(c.set)||{};let p=0;
+ return cards.filter(c=>r.dex?c.sp===+r.dex:n&&nz(c.num)===n).map(c=>{const s=sets.get(c.set)||{};let p=0;
   if(n)p+=nz(c.num)===n||nz(c.num).replace(/^[A-Z]+/,'')===n?6:-4;
+  if(/^[A-Z]/.test(n)&&nz(c.num)===n)p+=4;
   if(t){if(/-P$/.test(t)||/-P$/.test(c.set))p+=c.set.toUpperCase()===t?5:-3;else if(s.tot)p+=+t===s.tot?4:-2}
   if(code&&[s.tid,s.ab,s.id].some(x=>x&&pl(x)===code))p+=4;
   p+=c.langs.includes(r.langue)?3:-3;
@@ -244,7 +244,33 @@ function match(r){
   if(at.length&&c.at?.some(a=>at.includes(pl(a[0]))))p+=2;
   if(pl(c.names[r.langue])&&pl(c.names[r.langue])===pl(r.nom))p+=2;
   return{c,p}}).filter(x=>x.p>2).sort((a,b)=>b.p-a.p).slice(0,6)}
-const ERR={key:'Ta clé API Claude est refusée. Vérifie-la dans les réglages.',credit:'Ton compte API Claude n’a plus de crédit.',model:'Ce modèle n’est pas disponible pour ta clé. Change « Lecture » dans les réglages.',not_granted:'Claude n’est pas autorisé pour cette app. Recharge la page pour réessayer.',rate_limited:'Limite d’utilisation atteinte. Réessaie plus tard.',session_expired:'Reconnecte-toi à Claude, puis réessaie.',image_rejected:'Cette photo n’est pas lisible. Essaies-en une autre.',invalid_json:'La lecture a échoué. Reprends la photo de près, sans reflet.'};
+const ERR={reader:'Le lecteur de texte n’a pas pu se charger. Vérifie ta connexion, puis réessaie.',key:'Ta clé API Claude est refusée. Vérifie-la dans les réglages.',credit:'Ton compte API Claude n’a plus de crédit.',model:'Ce modèle n’est pas disponible pour ta clé. Change « Lecture » dans les réglages.',not_granted:'Claude n’est pas autorisé pour cette app. Recharge la page pour réessayer.',rate_limited:'Limite d’utilisation atteinte. Réessaie plus tard.',session_expired:'Reconnecte-toi à Claude, puis réessaie.',image_rejected:'Cette photo n’est pas lisible. Essaies-en une autre.',invalid_json:'La lecture a échoué. Reprends la photo de près, sans reflet.'};
+// Lecture gratuite sur l'appareil : on cherche le numéro « 059/131 », puis le nom, et on vérifie dans le catalogue
+let reader=null;
+function getReader(){return reader??=(async()=>{if(!window.Tesseract)await new Promise((a,z)=>{const s=document.createElement('script');s.src='scan/tesseract.min.js';s.onload=a;s.onerror=()=>z({code:'reader'});document.head.append(s)});
+ const at=new URL('scan/',location.href).href,w=await Tesseract.createWorker('eng',1,{workerPath:at+'worker.min.js',corePath:at.replace(/\/$/,''),langPath:at.replace(/\/$/,''),workerBlobURL:false,gzip:true});await w.setParameters({tessedit_pageseg_mode:'11'});return w})().catch(e=>{reader=null;throw e?.code?e:{code:'reader'}})}
+const known=()=>{const m=new Set();for(const c of cards){const t=sets.get(c.set)?.tot;if(t)m.add(nz(c.num)+'/'+t);if(/-P$/.test(c.set))m.add(nz(c.num)+'/'+c.set.toUpperCase())}return m};
+function parse(txt,ok){const T=txt.toUpperCase().replace(/[‘’`]/g,"'"),out={};
+ const c=[...T.matchAll(/([A-Z]{0,3}\d{1,3}[A-Z]?)\s*[\/|\\]\s*((?:SV|SM|XY|BW|DP|S|L|M)-P|[A-Z]{0,2}\d{1,3})/g)].map(m=>[m[1],m[2]]).concat([...T.matchAll(/(\d{3})[17IL\/|](\d{3})/g)].map(m=>[m[1],m[2]]));
+ const fix=x=>/\d/.test(x)?x.replace(/^O(?=\d)/,'0'):x;
+ for(const[a,b]of c){const k=nz(fix(a))+'/'+nz(fix(b));if(ok.has(k)){[out.numero,out.total]=k.split('/');break}}
+ if(!out.numero){let m=T.match(/\b(SWSH|SM|XY|BW)\s?(\d{2,3})\b/);if(m&&cards.some(c=>nz(c.num)===nz(m[1]+m[2])))out.numero=m[1]+m[2];else if((m=T.match(/\b(SVP|MEP)\b\D{0,8}(\d{3})/))){out.numero=m[2];out.code=m[1]}}
+ if(!out.numero&&c[0])out.raw=c[0].join('/');
+ const P=pl(txt),hit=l=>{const a=NM[l];for(let i=8;i>=0;i--)if(P.includes(pl(a[i])))return i;return -1};
+ const f=hit('fr'),e=hit('en'),g=hit('de'),latin=['en','es','it','pt'].includes(ui.lang)?ui.lang:'en';let i=-1;
+ const o=[[f,ui.lang==='de'&&f===0?'de':'fr'],[g,g===0&&ui.lang!=='de'?'fr':'de'],[e,latin]].filter(x=>x[0]>=0).sort((a,b)=>(b[0]>0)-(a[0]>0));
+ if(o[0]){i=o[0][0];out.langue=o[0][1];out.dex=SP[i][0];out.nom=sp(out.dex)[1]}
+ const pv=T.match(/(?:PV|HP|KP|PS)\s*(\d{2,3})\b/)||T.match(/\b(\d{2,3})\s*(?:PV|HP|KP)\b/);if(pv)out.pv=+pv[1];const an=[...T.matchAll(/(?:©|\(C\)|@)\s*(199\d|20[0-3]\d)/g)].map(x=>+x[1]);if(an.length)out.annee=Math.max(...an);return out}
+async function readLocal(f,ctl,say2){
+ const ok=known(),w=await getReader(),u=URL.createObjectURL(f),im=new Image();im.src=u;try{await im.decode()}catch{throw{code:'image_rejected'}}finally{URL.revokeObjectURL(u)}
+ const W=im.naturalWidth,H=im.naturalHeight,best={};
+ const pass=async(x,y,ww,hh,width,inv)=>{const z=width/(ww*W),k=document.createElement('canvas');k.width=width;k.height=Math.round(hh*H*z);const g=k.getContext('2d',{willReadFrequently:true});g.drawImage(im,x*W,y*H,ww*W,hh*H,0,0,k.width,k.height);
+  const d=g.getImageData(0,0,k.width,k.height),a=d.data;let lo=255,hi=0;for(let i=0;i<a.length;i+=4){const v=a[i]*.3+a[i+1]*.59+a[i+2]*.11;a[i]=v;if(v<lo)lo=v;if(v>hi)hi=v}const s=255/Math.max(1,hi-lo);for(let i=0;i<a.length;i+=4){let v=(a[i]-lo)*s;if(inv)v=255-v;a[i]=a[i+1]=a[i+2]=v}g.putImageData(d,0,0);
+  const t=(await w.recognize(k)).data.text;const o=parse(t,ok);for(const q in o)if(best[q]==null||q==='dex'&&best.dex===133)best[q]=o[q];if(o.dex&&best.dex===o.dex){best.nom=o.nom;best.langue=o.langue}};
+ // photo entière, puis le bas de la carte en gros plan, à gauche et à droite
+ const plan=[[0,0,1,1,1700],[0,.6,.6,.4,1700],[.4,.6,.6,.4,1700],[0,.72,.5,.28,2000,1],[.5,.72,.5,.28,2000,1],[0,0,1,.4,1500]];
+ for(let i=0;i<plan.length;i++){if(ctl.signal.aborted)return best;if(best.numero&&(i>2||best.dex)||i===5&&best.dex)break;say2(i);await pass(...plan[i])}
+ return best}
 async function scan(f){
  const d=$('s'),ctl=new AbortController();let url='';
  const view=h=>{d.innerHTML=`<h3>Scanner une carte</h3>${url?`<img id="shot" src="${url}" alt="Photo à analyser">`:''}${h}<label class="scan">Autre photo<input id="scan2" type="file" accept="image/*"></label><button data-x style="width:100%;margin-top:8px">Fermer</button>`;$('scan2').onchange=e=>{const g=e.target.files[0];if(g){ctl.abort();scan(g)}}};
@@ -252,19 +278,23 @@ async function scan(f){
  d.onclick=e=>{if(e.target.closest('[data-x]'))d.close()};
  view('<p role="status">Préparation de la photo…</p>');if(!d.open)d.showModal();
  try{
-  const blob=await shrink(f);if(ctl.signal.aborted)return;url=URL.createObjectURL(blob);view('<p role="status">Claude lit la carte… Cela prend quelques secondes.</p>');
-  const r=await sample.json(ASK,{images:[blob],signal:ctl.signal});if(ctl.signal.aborted)return;
+  const blob=await shrink(f);if(ctl.signal.aborted)return;url=URL.createObjectURL(blob);
+  let r;if(sample){view('<p role="status">Claude lit la carte… Cela prend quelques secondes.</p>');r=await sample.json(ASK,{images:[blob],signal:ctl.signal})}
+  else{view('<p role="status" id="rd">Lecture sur ton iPhone… Le premier scan est plus long.</p>');r={carte:true,...await readLocal(f,ctl,i=>{if($('rd')&&i)$('rd').textContent=i<5?'Lecture du numéro en bas de la carte…':'Lecture du nom…'})};if(!r.langue)r.langue=ui.lang==='*'?cfg.langs[0]:ui.lang}
+  if(ctl.signal.aborted)return;
   if(!r||!r.carte)return view('<p role="status">Aucune carte Pokémon reconnue. Cadre la carte entière, bien éclairée.</p>');
-  if(!SP.some(s=>s[0]===+r.dex))return view(`<p role="status">C’est ${esc(r.nom||'un autre Pokémon')}, pas Évoli ni une de ses évolutions.</p>`);
+  if(sample&&!SP.some(s=>s[0]===+r.dex))return view(`<p role="status">C’est ${esc(r.nom||'un autre Pokémon')}, pas Évoli ni une de ses évolutions.</p>`);
   if(!L[r.langue])r.langue=ui.lang==='*'?'fr':ui.lang;
-  const m=match(r),sure=m.length&&m[0].p>=11&&m[0].p-(m[1]?.p??0)>=2,num=[r.numero,r.total].filter(x=>x!=null).join('/');
+  show(r);function show(r){
+  const m=r.numero||sample?match(r):[],sure=m.length&&m[0].p>=11&&m[0].p-(m[1]?.p??0)>=2&&(r.annee||!m.slice(1).some(x=>nz(x.c.num)===nz(m[0].c.num)&&x.c.sp===m[0].c.sp&&sets.get(x.c.set)?.tot===sets.get(m[0].c.set)?.tot&&x.c.langs.includes(r.langue))),num=[r.numero,r.total].filter(x=>x!=null).join('/');
   const btn=x=>`<button class="cand" data-c="${esc(x.c.id)}" style="--k:${sp(x.c.sp)[2]}"><span><b>${esc(x.c.fr)}</b><small>${esc(setName(x.c,r.langue))}, n° ${esc(x.c.num)}${qty(x.c,r.langue)?`, déjà ${qty(x.c,r.langue)}`:''}</small></span></button>`;
-  view(`<p role="status">Lu : ${esc(r.nom||sp(+r.dex)[1])}${num?', n° '+esc(num):''}, ${L[r.langue].toLowerCase()}.</p>${m.length?`<p><b>${sure?'Carte trouvée. Touche-la pour l’ajouter.':'Plusieurs cartes possibles. Touche la bonne.'}</b></p>${(sure?m.slice(0,1):m).map(btn).join('')}${sure&&m.length>1?`<details><summary>Ce n’est pas celle-ci</summary>${m.slice(1).map(btn).join('')}</details>`:''}`:'<p>Elle n’est pas dans le catalogue.</p>'}${assets?'<label style="display:flex;align-items:center;gap:10px"><input id="keep" type="checkbox" checked style="width:22px;min-height:22px">Garder la photo comme aperçu</label>':''}<button id="manual" style="width:100%;margin-top:8px">L’ajouter à la main</button>`);
+  view(`<p role="status">${num||r.nom?`Lu : ${[r.nom,num&&'n° '+num,L[r.langue].toLowerCase()].filter(Boolean).map(esc).join(', ')}.`:'Je n’ai pas réussi à lire cette photo.'}</p><form id="nf" style="display:flex;gap:8px;margin-bottom:12px"><input id="nn" aria-label="Numéro imprimé en bas de la carte" placeholder="Numéro, par ex. 059/131" value="${esc(num||r.raw||'')}" autocomplete="off" style="flex:1"><button>Chercher</button></form>${m.length?`<p><b>${sure?'Carte trouvée. Touche-la pour l’ajouter.':'Plusieurs cartes possibles. Touche la bonne.'}</b></p>${(sure?m.slice(0,1):m).map(btn).join('')}${sure&&m.length>1?`<details><summary>Ce n’est pas celle-ci</summary>${m.slice(1).map(btn).join('')}</details>`:''}`:(r.numero?'<p>Aucune carte du catalogue ne correspond. Vérifie le numéro.</p>':'<p>Tape le numéro imprimé en bas de la carte, ou reprends la photo de près, à plat et sans reflet.</p>')}${assets?'<label style="display:flex;align-items:center;gap:10px"><input id="keep" type="checkbox" checked style="width:22px;min-height:22px">Garder la photo comme aperçu</label>':''}<button id="manual" style="width:100%;margin-top:8px">L’ajouter à la main</button>`);
+  $('nf').onsubmit=e=>{e.preventDefault();const[a,b]=$('nn').value.split('/').map(x=>x.trim());show({...r,numero:a||null,total:b||null,raw:''})};
   d.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const c=find(b.dataset.c),keep=$('keep')?.checked;if(ui.lang!=='*'&&ui.lang!==r.langue){ui.lang=r.langue;$('lang').value=ui.lang;render()}
    setQty(c,r.langue,qty(c,r.langue)+1);view(`<p role="status"><b>${esc(c.fr)}</b> ajouté : ${esc(setName(c,r.langue))}, ${L[r.langue].toLowerCase()}, ${qty(c,r.langue)} en tout.</p>${fins(c,r.langue).length?`<p><b>Quelle finition ?</b></p>${fins(c,r.langue).map(v=>`<button class="cand" data-f="${esc(v)}" style="--k:${sp(c.sp)[2]}">${esc(fname(v))}</button>`).join('')}`:''}`);
    d.querySelectorAll('[data-f]').forEach(z=>z.onclick=()=>{setFin(c,r.langue,z.dataset.f,fq(c,r.langue,z.dataset.f)+1);view(`<p role="status"><b>${esc(c.fr)}</b>, ${esc(fname(z.dataset.f))}, est dans ton classeur.</p>`)});
    if(keep)try{await setPhoto(c,blob)}catch{say('Carte ajoutée, mais la photo n’a pas pu être enregistrée')}});
-  $('manual').onclick=()=>{d.close();$('a-sp').value=+r.dex;$('a-lang').value=r.langue;$('a-num').value=num;$('a-set').value=r.code||'';$('a').showModal()};
+  $('manual').onclick=()=>{d.close();if(r.dex)$('a-sp').value=+r.dex;$('a-lang').value=r.langue;$('a-num').value=num;$('a-set').value=r.code||'';$('a').showModal()}}
  }catch(e){if(ctl.signal.aborted||e?.code==='cancelled')return;view(`<p role="status">${ERR[e?.code]||'Le scan n’a pas abouti. Réessaie dans un instant.'}</p>`)}
 }
 $('scan').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)scan(f)};
@@ -273,7 +303,6 @@ async function claude(content,signal,max=600){const r=await fetch('https://api.a
  const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:r.status===401?'key':/credit|billing/i.test(j?.error?.message||'')?'credit':r.status===429?'rate_limited':r.status===404?'model':'upstream'};return(j.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('')}
 const b64=b=>new Promise((a,z)=>{const f=new FileReader();f.onload=()=>a(f.result.split(',')[1]);f.onerror=z;f.readAsDataURL(b)});
 function extras(){sample=keyGet()?{json:async(t,o)=>{const x=await claude([{type:'image',source:{type:'base64',media_type:'image/jpeg',data:await b64(o.images[0])}},{type:'text',text:t}],o.signal,2000);const m=x.slice(x.indexOf('{'),x.lastIndexOf('}')+1);try{return JSON.parse(m)}catch{throw{code:'invalid_json'}}}}:null}
-$('scanb').onclick=e=>{if(sample)return;e.preventDefault();openCfg();$('cfg').showModal();$('h-scan').scrollIntoView();$('c-key').focus({preventScroll:true})};
 $('list').addEventListener('error',e=>{if(e.target.tagName!=='IMG')return;bad.add(e.target.getAttribute('src'));const t=e.target.closest('.c'),c=t&&find(t.dataset.id);if(c)t.outerHTML=tile(c)},true);
 const find=id=>all().find(c=>c.id===id);
 $('list').onclick=e=>{const t=e.target.closest('.c');if(!t)return;const c=find(t.dataset.id);
@@ -319,7 +348,7 @@ async function ask(){
  msg(okL?`${neu>0?neu+' nouvelle'+(neu>1?'s cartes trouvées':' carte trouvée'):'Aucune nouvelle carte'}${fail?`, ${fail} langue${fail>1?'s':''} sans réponse`:''}.`:'TCGdex ne répond pas. L’app continue avec le catalogue enregistré.');
  render();status()}
 const when=t=>t?new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'jamais';
-function status(){$('s-key').textContent=keyGet()?'Enregistrée, scan actif':'Aucune clé';const m=news.find(n=>n.maj)?.maj;$('s-cat').textContent=`${base.length} cartes. Mis à jour par GitHub chaque lundi, relu à chaque ouverture`;
+function status(){$('s-key').textContent=keyGet()?'Enregistrée, utilisée pour le scan':'Aucune clé, lecture gratuite';const m=news.find(n=>n.maj)?.maj;$('s-cat').textContent=`${base.length} cartes. Mis à jour par GitHub chaque lundi, relu à chaque ouverture`;
  $('s-api').textContent=`Cherche les nouvelles cartes, sans clé. Dernière réponse : ${when(live.at)}${live.cards.length?`, ${live.cards.length} carte${live.cards.length>1?'s':''} en plus`:''}`}
 // Sauvegarde
 const pack=()=>'EVOLIDEX1'+JSON.stringify(own);
