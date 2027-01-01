@@ -1,1 +1,10 @@
-# evolidex
+# Évolidex
+
+Classeur personnel des cartes Pokémon d'Évoli et de ses évolutions. Page statique, sans serveur.
+
+- La collection reste dans le navigateur de l'appareil. « Copier ma sauvegarde » et « Importer une sauvegarde » la transfèrent.
+- Chaque lundi, GitHub Actions régénère `cards.json` et `sets.json`, puis remet le site en ligne.
+- `news.json` (sorties à venir) se modifie à la main.
+
+Données : [TCGdex](https://github.com/tcgdex/cards-database) et [PTCG-database](https://github.com/type-null/PTCG-database), licence MIT, avec des compléments relevés sur Bulbapedia. Images servies par TCGdex.
+Sans lien avec Nintendo ou The Pokémon Company.

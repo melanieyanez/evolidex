@@ -1,0 +1,781 @@
+{
+"lire": "Compléments relevés à la main sur Bulbapedia, absents des bases ouvertes. cartes : [collection, numéro, n° Pokédex, nom français, langue]. Une entrée déjà connue d'une base est ignorée.",
+"sets": {
+"BW-P": {
+"name": {
+"fr": "Promos BW-P"
+},
+"date": "2010"
+},
+"DP-P": {
+"name": {
+"fr": "Promos DP-P"
+},
+"date": "2006"
+},
+"L-P": {
+"name": {
+"fr": "Promos L-P"
+},
+"date": "2009"
+},
+"XY-P": {
+"name": {
+"fr": "Promos XY-P"
+},
+"date": "2013"
+},
+"SM-P": {
+"name": {
+"fr": "Promos SM-P"
+},
+"date": "2016"
+},
+"PCG-P": {
+"name": {
+"fr": "Promos PCG-P"
+},
+"date": "2004"
+},
+"PLAY": {
+"name": {
+"fr": "Promos PLAY"
+}
+},
+"T": {
+"name": {
+"fr": "Promos T"
+}
+},
+"P": {
+"name": {
+"fr": "Promos P"
+}
+},
+"DP4": {
+"name": {
+"fr": "Moonlit Pursuit et Dawn Dash",
+"ja": "月光の追跡・夜明けの疾走"
+},
+"date": "2007-10-26"
+},
+"BKR": {
+"name": {
+"fr": "Deck renforcé Reshiram-EX"
+},
+"date": "2011"
+},
+"BKZ": {
+"name": {
+"fr": "Deck renforcé Zekrom-EX"
+},
+"date": "2011"
+},
+"CPr": {
+"name": {
+"fr": "Coffret Regigigas Niv. X"
+},
+"date": "2008"
+},
+"CPs": {
+"name": {
+"fr": "Coffret Shaymin Niv. X"
+},
+"date": "2008"
+},
+"DPt2-Se": {
+"name": {
+"fr": "Demi-deck Gallame"
+},
+"date": "2008"
+},
+"DPt2-Sg": {
+"name": {
+"fr": "Demi-deck Simiabraz"
+},
+"date": "2008"
+},
+"El": {
+"name": {
+"fr": "Deck Phyllali"
+},
+"date": "2010"
+},
+"Ran": {
+"name": {
+"fr": "Pokémon Scramble"
+},
+"date": "2009"
+},
+"MEE": {
+"name": {
+"fr": "Starter Set ex Évoli-ex"
+},
+"date": "2026"
+},
+"S8a-P": {
+"name": {
+"fr": "Pack promo 25e anniversaire"
+},
+"date": "2021"
+},
+"SD": {
+"name": {
+"fr": "Starter Sets V"
+},
+"date": "2020"
+},
+"SP4": {
+"name": {
+"fr": "Eevee Heroes, coffrets VMAX"
+},
+"date": "2021"
+},
+"SMI": {
+"name": {
+"fr": "Starter Sets Évoli-GX"
+},
+"date": "2018"
+},
+"SML": {
+"name": {
+"fr": "Jeu familial Soleil et Lune"
+},
+"date": "2018"
+},
+"SMM": {
+"name": {
+"fr": "Starter Sets TAG TEAM GX"
+},
+"date": "2019"
+},
+"SVI": {
+"name": {
+"fr": "Battle Academy"
+},
+"date": "2023"
+},
+"SVM": {
+"name": {
+"fr": "Decks Generations"
+},
+"date": "2024"
+},
+"VEND1": {
+"name": {
+"fr": "Distributeurs, feuille d’extension 1"
+},
+"date": "1998"
+},
+"PROMO-JA": {
+"name": {
+"fr": "Promos japonaises sans numéro"
+}
+},
+"SAMPLE": {
+"name": {
+"fr": "Sample Set"
+}
+},
+"MYST": {
+"name": {
+"fr": "Mystery"
+}
+},
+"PSY": {
+"name": {
+"fr": "Psychic Battle"
+}
+},
+"THEATER": {
+"name": {
+"fr": "Theater Limited VS Pack"
+}
+},
+"HOLON-F": {
+"name": {
+"fr": "Quarter Deck Holon, feu"
+},
+"date": "2005"
+},
+"HOLON-W": {
+"name": {
+"fr": "Quarter Deck Holon, eau"
+},
+"date": "2005"
+},
+"HOLON-L": {
+"name": {
+"fr": "Quarter Deck Holon, électrique"
+},
+"date": "2005"
+},
+"MCD26": {
+"name": {
+"fr": "McDonald’s 2026 (Japon)"
+},
+"date": "2026"
+},
+"BOXTOP": {
+"name": {
+"fr": "Aquapolis, box topper"
+},
+"date": "2003"
+},
+"SH": {
+"name": {
+"fr": "Jeu familial Épée et Bouclier"
+}
+},
+"SI": {
+"name": {
+"fr": "Start Deck 100"
+}
+},
+"SN": {
+"name": {
+"fr": "Start Deck 100, édition spéciale"
+}
+},
+"S-P": {
+"name": {
+"fr": "Promos S-P"
+}
+},
+"SV-P": {
+"name": {
+"fr": "Promos SV-P"
+}
+},
+"M-P": {
+"name": {
+"fr": "Promos M-P"
+}
+},
+"AS6D": {
+"name": {
+"fr": "Starter Deck GX AS6D"
+}
+}
+},
+"cartes": [
+[
+"VEND1",
+"s.n.",
+133,
+"Évoli",
+"ja"
+],
+[
+"SAMPLE",
+"s.n.",
+133,
+"Évoli",
+"ja"
+],
+[
+"PROMO-JA",
+"Évoli A",
+133,
+"Évoli",
+"ja"
+],
+[
+"PROMO-JA",
+"Évoli B",
+133,
+"Évoli",
+"ja"
+],
+[
+"PROMO-JA",
+"Mentali",
+196,
+"Mentali",
+"ja"
+],
+[
+"PROMO-JA",
+"Noctali",
+197,
+"Noctali",
+"ja"
+],
+[
+"PROMO-JA",
+"Voltali",
+135,
+"Voltali de Major Bob",
+"ja"
+],
+[
+"MYST",
+"C13",
+136,
+"Pyroli",
+"ja"
+],
+[
+"MYST",
+"C18",
+134,
+"Aquali",
+"ja"
+],
+[
+"MYST",
+"C26",
+135,
+"Voltali",
+"ja"
+],
+[
+"PSY",
+"D20",
+136,
+"Pyroli",
+"ja"
+],
+[
+"PSY",
+"D25",
+134,
+"Aquali",
+"ja"
+],
+[
+"PSY",
+"D29",
+135,
+"Voltali",
+"ja"
+],
+[
+"T",
+"001",
+136,
+"Pyroli",
+"ja"
+],
+[
+"T",
+"002",
+134,
+"Aquali",
+"ja"
+],
+[
+"T",
+"003",
+135,
+"Voltali",
+"ja"
+],
+[
+"P",
+"025",
+197,
+"Noctali",
+"ja"
+],
+[
+"THEATER",
+"007",
+196,
+"Mentali d’Annie",
+"ja"
+],
+[
+"ADV4",
+"054",
+133,
+"Évoli",
+"ja"
+],
+[
+"ADV4",
+"022",
+134,
+"Aquali",
+"ja"
+],
+[
+"ADV4",
+"037",
+135,
+"Voltali",
+"ja"
+],
+[
+"ADV4",
+"015",
+136,
+"Pyroli",
+"ja"
+],
+[
+"ADV4",
+"040",
+196,
+"Mentali",
+"ja"
+],
+[
+"ADV4",
+"062",
+197,
+"Noctali",
+"ja"
+],
+[
+"HOLON-F",
+"007",
+133,
+"Évoli",
+"ja"
+],
+[
+"HOLON-W",
+"007",
+133,
+"Évoli",
+"ja"
+],
+[
+"HOLON-L",
+"007",
+133,
+"Évoli",
+"ja"
+],
+[
+"HOLON-F",
+"004",
+136,
+"Pyroli ex",
+"ja"
+],
+[
+"HOLON-W",
+"003",
+134,
+"Aquali ex",
+"ja"
+],
+[
+"HOLON-L",
+"004",
+135,
+"Voltali ex",
+"ja"
+],
+[
+"PCG-P",
+"102",
+136,
+"Pyroli",
+"ja"
+],
+[
+"PCG-P",
+"104",
+134,
+"Aquali",
+"ja"
+],
+[
+"PCG-P",
+"106",
+135,
+"Voltali",
+"ja"
+],
+[
+"PCG-P",
+"111",
+133,
+"Évoli",
+"ja"
+],
+[
+"PLAY",
+"022",
+134,
+"Aquali ☆",
+"ja"
+],
+[
+"PLAY",
+"023",
+135,
+"Voltali ☆",
+"ja"
+],
+[
+"PLAY",
+"024",
+136,
+"Pyroli ☆",
+"ja"
+],
+[
+"PLAY",
+"025",
+196,
+"Mentali ☆",
+"ja"
+],
+[
+"PLAY",
+"026",
+197,
+"Noctali ☆",
+"ja"
+],
+[
+"SM1S",
+"068",
+196,
+"Mentali GX",
+"ja"
+],
+[
+"SM1M",
+"069",
+197,
+"Noctali GX",
+"ja"
+],
+[
+"SM5S",
+"073",
+470,
+"Phyllali GX",
+"ja"
+],
+[
+"SM5M",
+"073",
+471,
+"Givrali GX",
+"ja"
+],
+[
+"SM1p",
+"064",
+700,
+"Nymphali GX",
+"ja"
+],
+[
+"SM9a",
+"067",
+700,
+"Gardevoir et Nymphali GX",
+"ja"
+],
+[
+"SM12a",
+"212",
+196,
+"Mentali et Deoxys GX",
+"ja"
+],
+[
+"SM12a",
+"215",
+197,
+"Noctali et Darkrai GX",
+"ja"
+],
+[
+"SM-P",
+"124",
+196,
+"Mentali GX",
+"ja"
+],
+[
+"SM-P",
+"125",
+197,
+"Noctali GX",
+"ja"
+],
+[
+"SM-P",
+"243",
+133,
+"Évoli",
+"ja"
+],
+[
+"SM-P",
+"245",
+133,
+"Évoli",
+"ja"
+],
+[
+"SM-P",
+"247",
+133,
+"Évoli",
+"ja"
+],
+[
+"SM-P",
+"268",
+470,
+"Phyllali GX",
+"ja"
+],
+[
+"SM-P",
+"269",
+471,
+"Givrali GX",
+"ja"
+],
+[
+"SM-P",
+"274",
+136,
+"Pyroli",
+"ja"
+],
+[
+"SM-P",
+"275",
+134,
+"Aquali",
+"ja"
+],
+[
+"SM-P",
+"287",
+133,
+"Évoli",
+"ja"
+],
+[
+"SM-P",
+"295",
+133,
+"Évoli",
+"ja"
+],
+[
+"SM-P",
+"299",
+135,
+"Voltali",
+"ja"
+],
+[
+"SM-P",
+"306",
+133,
+"Évoli",
+"ja"
+],
+[
+"SM-P",
+"323",
+700,
+"Nymphali GX",
+"ja"
+],
+[
+"SM-P",
+"326",
+133,
+"Évoli",
+"ja"
+],
+[
+"SM-P",
+"371",
+133,
+"Évoli",
+"ja"
+],
+[
+"SM-P",
+"378",
+133,
+"Évoli",
+"ja"
+],
+[
+"SM-P",
+"382",
+470,
+"Phyllali",
+"ja"
+],
+[
+"SM-P",
+"385",
+471,
+"Givrali",
+"ja"
+],
+[
+"SM-P",
+"399",
+133,
+"Évoli",
+"ja"
+],
+[
+"SM-P",
+"403",
+133,
+"Évoli",
+"ja"
+],
+[
+"SV-P",
+"067",
+197,
+"Noctali",
+"ja"
+],
+[
+"SV-P",
+"069",
+471,
+"Givrali",
+"ja"
+],
+[
+"MCD26",
+"013",
+133,
+"Évoli",
+"ja"
+],
+[
+"BOXTOP",
+"6",
+196,
+"Mentali",
+"en"
+],
+[
+"sm1",
+"101a",
+133,
+"Évoli",
+"en"
+],
+[
+"sm2",
+"92a",
+700,
+"Nymphali GX",
+"en"
+]
+]
+}
