@@ -63,7 +63,7 @@ main{padding-bottom:40px}
 </main>
 <style>
 #due{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft)}#due p{margin:0 0 10px}#due button{margin:0 8px 0 0}
-#cfg h4{font-size:18px;margin:22px 0 6px}#cfg .r{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding-block:6px}#cfg .r>span{flex:1}#cfg .r small{display:block;color:var(--mut);font-size:13px}#cfg input[type=checkbox]{width:24px;height:24px;min-height:24px;flex:none;accent-color:#8a4b14}#cfg .r select{flex:none;width:214px;max-width:68%}#cfg .r input[type=time]{flex:none;max-width:60%}#cfg .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}#cfg .two .r{cursor:pointer}.src{background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:10px}.src p{margin:2px 0 4px}.src small{display:block;color:var(--mut);font-size:13px}.src p:empty{display:none}#cfg .b{margin:10px 8px 0 0}
+#cfg h4{font-size:18px;margin:22px 0 6px}#cfg .r{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding-block:6px}#cfg .r>span{flex:1}#cfg .r small{display:block;color:var(--mut);font-size:13px}#cfg input[type=checkbox]{width:24px;height:24px;min-height:24px;flex:none;accent-color:#8a4b14}#cfg .r select{flex:none;width:214px;max-width:68%}#cfg .r input[type=time]{flex:none;max-width:60%}#cfg .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}#cfg .two .r{cursor:pointer}.src{background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:10px}.src p{margin:2px 0 4px}#c-snaps h4{font-size:16px;margin:16px 0 2px}#c-snaps .r:last-child,#c-langs .r{border-bottom:0}.src small{display:block;color:var(--mut);font-size:13px}.src p:empty{display:none}#cfg .b{margin:10px 8px 0 0}#cfg .go{margin-top:6px}.trio{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}#cfg .trio .b{margin:0;padding-inline:4px}
 dialog{border:0;border-radius:20px 20px 0 0;margin:auto auto 0;width:100%;max-width:560px;max-height:88dvh;overflow:auto;background:var(--bg);color:var(--ink);padding:20px 16px 28px}
 @media(min-width:700px){dialog{margin:auto;border-radius:20px}}
 dialog::backdrop{background:#0009}dialog h3{font-size:24px;line-height:1.1;margin:0 0 4px}dialog p{margin:0 0 12px;color:var(--mut)}
@@ -80,8 +80,7 @@ dialog .go{width:100%;background:var(--brown);border-color:var(--brown);color:#f
 <dialog id="d" aria-label="Détail de la carte"></dialog>
 <dialog id="a" aria-label="Ajouter une carte"><form id="fa"><h3>Ajouter une carte</h3><label>Espèce<select id="a-sp"></select></label><label>Collection<input id="a-set" required maxlength="80"></label><label>Numéro<input id="a-num" required maxlength="20"></label><label>Langue<select id="a-lang"></select></label><button class="go">Ajouter à mon classeur</button><button type="button" id="a-x" style="width:100%;margin-top:8px">Annuler</button></form></dialog>
 <dialog id="cfg" aria-label="Réglages"><h3>Réglages</h3>
-<h4>Langues affichées</h4><div id="c-langs" class="two"></div><button class="b" id="c-all">Tout afficher</button><button class="b" id="c-fr">Français seulement</button>
-<h4>API</h4><section class="src"><b>Cartes</b><small id="s-cat"></small>
+<section class="src"><b>Langues</b><small id="s-lg"></small><div id="c-langs" class="two"></div><button class="b" id="c-all">Tout afficher</button><button class="b" id="c-fr">Français seulement</button></section><section class="src"><b>Cartes</b><small id="s-cat"></small>
 <label class="r"><span>Fréquence</span><select id="f-cat"><option value="0">À chaque ouverture</option><option value="6">Toutes les 6 heures</option><option value="24">Chaque jour</option><option value="168">Chaque semaine</option><option value="720">Chaque mois</option><option value="-1">À la main</option></select></label><label class="r" id="hr-cat"><span>À partir de</span><input type="time" id="h-cat"></label>
 <label class="r"><span>TCGdex</span><input type="checkbox" id="i-kt"></label><label class="r"><span>PTCG-database (Asie)</span><input type="checkbox" id="i-kp"></label><label class="r"><span>PTCG-card-data (Chine)</span><input type="checkbox" id="i-kc"></label><button class="b" id="g-cat">Actualiser</button><p id="m-cat" role="status"></p></section><section class="src"><b>Sorties</b><small id="s-news"></small>
 <label class="r"><span>Fréquence</span><select id="f-news"><option value="0">À chaque ouverture</option><option value="6">Toutes les 6 heures</option><option value="24">Chaque jour</option><option value="168">Chaque semaine</option><option value="720">Chaque mois</option><option value="-1">À la main</option></select></label><label class="r" id="hr-news"><span>À partir de</span><input type="time" id="h-news"></label>
@@ -90,12 +89,12 @@ dialog .go{width:100%;background:var(--brown);border-color:var(--brown);color:#f
 <label class="r"><span>Cardmarket (€)</span><input type="checkbox" id="i-cm"></label><label class="r"><span>TCGplayer ($)</span><input type="checkbox" id="i-tp"></label><button class="b" id="g-prx">Actualiser</button><p id="m-prx" role="status"></p></section><section class="src"><b>Images</b><small id="s-pic"></small>
 <label class="r"><span>Fréquence</span><select id="f-pic"><option value="0">À chaque ouverture</option><option value="6">Toutes les 6 heures</option><option value="24">Chaque jour</option><option value="168">Chaque semaine</option><option value="720">Chaque mois</option><option value="-1">À la main</option></select></label><label class="r" id="hr-pic"><span>À partir de</span><input type="time" id="h-pic"></label>
 <label class="r"><span>TCGdex</span><input type="checkbox" id="i-tcg"></label><label class="r"><span>Pokémon TCG API</span><input type="checkbox" id="i-ptc"></label><label class="r"><span>Sites officiels</span><input type="checkbox" id="i-off"></label><label class="r"><span>mik.moe (Chine)</span><input type="checkbox" id="i-mik"></label><button class="b" id="g-pic">Actualiser</button><p id="m-pic" role="status"></p></section>
-<h4>Sauvegarde</h4>
+<section class="src"><b>Sauvegarde</b><small id="s-bk"></small>
 <label class="r"><span>Fréquence</span><select id="c-bk"><option value="1">Chaque jour</option><option value="7">Chaque semaine</option><option value="0">Désactivée</option></select></label>
-<label class="r"><span>Heure</span><input type="time" id="c-bh"></label>
-<button class="b" id="c-save">Sauvegarder maintenant</button><button class="b" id="bak">Copier ma sauvegarde</button><button class="b" id="imp">Importer une sauvegarde</button><div id="c-snaps"></div><p id="c-bmsg" role="status" style="margin-top:10px"></p>
+<label class="r" id="hr-bk"><span>À partir de</span><input type="time" id="c-bh"></label>
+<div class="trio"><button class="b" id="c-save">Enregistrer</button><button class="b" id="imp">Importer</button></div><div id="c-snaps"></div><p id="c-bmsg" role="status"></p></section>
 
-<button class="go" id="c-x">Terminé</button></dialog>
+<section class="src"><b>App</b><small id="s-app"></small><button class="b" id="g-app">Mettre à jour l’app</button><p id="m-app" role="status"></p></section><button class="go" id="c-x">Terminé</button></dialog>
 <dialog id="b" aria-label="Importer une sauvegarde"><form id="fb"><h3>Importer une sauvegarde</h3><textarea id="btxt" aria-label="Sauvegarde" style="width:100%;height:140px;font-size:16px"></textarea><label style="display:block;margin-block:8px;font-weight:600">Ou choisis un fichier<input id="bfile" type="file" style="width:100%;padding:8px;margin-top:4px"></label><p id="bmsg" role="status"></p><button class="go">Remplacer ma collection</button><button type="button" id="bx" style="width:100%;margin-top:8px">Annuler</button></form></dialog>
 <dialog id="s" aria-label="Scan d’une carte"></dialog>
 <script>
@@ -365,7 +364,7 @@ const langOpts=()=>{const o=cfg.langs.map(k=>`<option value="${k}">${L[k]}</opti
 $('lang').onchange=e=>{ui.lang=e.target.value;render()};$('st').onchange=e=>{ui.st=e.target.value;render()};
 $('qx').onclick=()=>{$('q').value='';list();$('q').focus()};
 let tm;$('q').oninput=()=>{$('qx').hidden=!$('q').value;clearTimeout(tm);tm=setTimeout(list,150)};
-$('bak').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('EVOLIDEX1'+JSON.stringify(own));b.textContent='Sauvegarde copiée'}catch{b.textContent='Copie refusée par le navigateur'}setTimeout(()=>b.textContent='Copier ma sauvegarde',2500)};
+
 $('imp').onclick=()=>{$('bmsg').textContent='';$('b').showModal()};$('bx').onclick=()=>$('b').close();
 const restore=t=>{t=t.trim();if(!t.startsWith('EVOLIDEX1'))throw 0;const o=JSON.parse(t.slice(9)),m={};for(const[k,v]of Object.entries(o)){if(!v||typeof v.q!=='object')continue;const{img:_,...x}=v;if(x.c||Object.keys(x.q).length)m[k]=x}if(Object.keys(own).length)snap();own=m;LS.set('own',own);render()};
 $('fb').onsubmit=async e=>{e.preventDefault();try{const f=$('bfile').files[0];restore(f?await f.text():$('btxt').value);$('fb').reset();$('b').close();snaps()}catch{$('bmsg').textContent='Ce texte n’est pas une sauvegarde Évolidex complète.'}};
@@ -399,7 +398,7 @@ async function ask(){
  msg(okL?`${neu>0?neu+' nouvelle'+(neu>1?'s cartes trouvées':' carte trouvée'):'Aucune nouvelle carte'}${fail?`, ${fail} langue${fail>1?'s':''} sans réponse`:''}.`:'Pas de réponse');
  render();status()}
 const when=t=>t?new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Jamais';
-function status(){$('s-prx').textContent=when(last.prx);$('s-news').textContent=when(last.news);$('s-cat').textContent=`${cards.length} cartes, ${when(last.cat)}`;
+function status(){$('s-lg').textContent=`${cfg.langs.length} sur ${LP.length}`;$('s-bk').textContent=when(LS.get('bkAt',0));$('hr-bk').hidden=!cfg.bk;$('s-app').textContent=when(Date.parse(document.lastModified));$('s-prx').textContent=when(last.prx);$('s-news').textContent=when(last.news);$('s-cat').textContent=`${cards.length} cartes, ${when(last.cat)}`;
  const a=ready?all().filter(inLang):[],k=a.filter(noimg).length;$('s-pic').textContent=`${a.length-k} sur ${a.length}, ${when(last.pic)}`}
 // Sauvegarde
 const pack=()=>'EVOLIDEX1'+JSON.stringify(own);
@@ -436,14 +435,16 @@ function tick(){
  const now=Date.now(),go=(k,f)=>{if(due(k)&&now-(go[k]||0)>6e5&&now-(tick[k]||0)>6e5){tick[k]=now;did[k]=1;f()}};
  if(!asking)go('cat',upCards);go('news',upNews);if(!looking&&navigator.onLine)go('pic',findPics);if(!pricing&&navigator.onLine&&Object.keys(own).length)go('prx',upPrices)}
 // nouvelle version en ligne : on recharge tout seul, sauf si une fiche est ouverte
+async function upApp(){const m=t=>$('m-app').textContent=t;if(IN)return m(NOAP);m('Mise à jour…');try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)throw 0;await r.text();await caches.delete('evolidex').catch(()=>{});localStorage.removeItem('evoli-bad');location.reload()}catch{m('Pas de réponse')}}   // la collection (evoli-own) n'est pas touchée
+$('g-app').onclick=upApp;
 async function fresh(){if(IN||!navigator.onLine)return;try{const r=await fetch(location.pathname,{cache:'no-cache'}),t=Date.parse(r.headers.get('last-modified')),d=Date.parse(document.lastModified);if(r.ok&&t-d>2000&&!document.querySelector('dialog[open]')&&sessionStorage.getItem('v')!==String(t)){sessionStorage.setItem('v',t);location.reload()}}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh();if(document.hidden){for(const k in did)delete did[k];opened=Infinity}else{opened=Date.now();tick()}});setInterval(tick,60000);
 async function saveFile(m){const f=new File([pack()],`evolidex-${new Date().toLocaleDateString('sv-SE')}.txt`,{type:'text/plain'});
- try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}snap();LS.set('bkAt',Date.now());LS.set('bkDue',0);$('due').hidden=true;m('Fichier de sauvegarde créé.');snaps()}catch(e){if(e.name!=='AbortError')m('Le fichier n’a pas pu être créé. Utilise « Copier ma sauvegarde ».')}}
+ try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}snap();LS.set('bkAt',Date.now());LS.set('bkDue',0);$('due').hidden=true;m('Fichier de sauvegarde créé.');snaps();status()}catch(e){if(e.name!=='AbortError')m('Le fichier n’a pas pu être créé.')}}
 function snaps(){const a=LS.get('snaps',[]);$('c-snaps').innerHTML=a.length?`<h4>Copies internes</h4>${a.map((s,i)=>{let n=0;try{n=Object.keys(JSON.parse(s.d.slice(9))).length}catch{}return`<div class="r"><span>${when(s.t)}<small>${n} carte${n>1?'s':''}</small></span><button data-i="${i}">Restaurer</button></div>`}).join('')}`:''}
 $('c-snaps').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmer';return}try{restore(LS.get('snaps',[])[b.dataset.i].d);$('c-bmsg').textContent='Collection restaurée. L’ancienne est gardée dans les copies internes.'}catch{$('c-bmsg').textContent='Cette copie est illisible.'}snaps()};
 $('due-s').onclick=()=>saveFile(say);$('due-x').onclick=()=>{LS.set('bkDue',0);$('due').hidden=true};
-function openCfg(){$('c-langs').innerHTML=LP.map(k=>[k,L[k]]).map(([k,v])=>`<label class="r"><input type="checkbox" value="${k}" ${cfg.langs.includes(k)?'checked':''}><span>${v}</span></label>`).join('');for(const k in cfg.f){$('f-'+k).value=cfg.f[k].e;$('h-'+k).value=cfg.f[k].h;$('hr-'+k).hidden=cfg.f[k].e<24}for(const k in cfg.src)$('i-'+k).checked=cfg.src[k];$('c-bk').value=cfg.bk;$('c-bh').value=cfg.bh;$('c-bh').disabled=!cfg.bk;$('c-bmsg').textContent='';status();snaps()}
+function openCfg(){$('c-langs').innerHTML=LP.map(k=>[k,L[k]]).map(([k,v])=>`<label class="r"><input type="checkbox" value="${k}" ${cfg.langs.includes(k)?'checked':''}><span>${v}</span></label>`).join('');for(const k in cfg.f){$('f-'+k).value=cfg.f[k].e;$('h-'+k).value=cfg.f[k].h;$('hr-'+k).hidden=cfg.f[k].e<24}for(const k in cfg.src)$('i-'+k).checked=cfg.src[k];$('c-bk').value=cfg.bk;$('c-bh').value=cfg.bh;$('c-bmsg').textContent='';status();snaps()}
 $('gear').onclick=()=>{openCfg();$('cfg').showModal()};$('c-x').onclick=()=>$('cfg').close();$('cfg').onclick=e=>{if(e.target===$('cfg'))$('cfg').close()};
 const setLangs=a=>{const plus=a.some(l=>!cfg.langs.includes(l));cfg.langs=LP.filter(l=>a.includes(l));saveCfg();langOpts();render();openCfg();if(plus&&cfg.f.cat.e>=0){live.at=0;last.cat=0}};
 $('c-langs').onchange=()=>{const a=[...$('c-langs').querySelectorAll('input:checked')].map(x=>x.value);if(!a.length){openCfg();return}const v=document.activeElement?.value;setLangs(a);$('c-langs').querySelector(`[value="${v}"]`)?.focus()};
@@ -451,7 +452,7 @@ $('c-all').onclick=()=>setLangs(LP);$('c-fr').onclick=()=>setLangs(['fr']);
 for(const k of['cat','pic','prx','news']){$('f-'+k).onchange=e=>{cfg.f[k].e=+e.target.value;$('hr-'+k).hidden=cfg.f[k].e<24;saveCfg()};$('h-'+k).onchange=e=>{if(e.target.value){cfg.f[k].h=e.target.value;saveCfg()}}}
 for(const k in cfg.src)$('i-'+k).onchange=e=>{cfg.src[k]=e.target.checked;saveCfg();if(k==='cm'||k==='tp')LS.set('prix',{});merge();render();status()};
 $('g-cat').onclick=upCards;$('g-news').onclick=upNews;$('g-pic').onclick=findPics;$('g-prx').onclick=upPrices;
-$('c-bk').onchange=e=>{cfg.bk=+e.target.value;$('c-bh').disabled=!cfg.bk;saveCfg()};$('c-bh').onchange=e=>{if(e.target.value){cfg.bh=e.target.value;saveCfg()}};
+$('c-bk').onchange=e=>{cfg.bk=+e.target.value;saveCfg();status()};$('c-bh').onchange=e=>{if(e.target.value){cfg.bh=e.target.value;saveCfg()}};
 $('c-save').onclick=()=>saveFile(t=>$('c-bmsg').textContent=t);
 try{localStorage.removeItem('evoli-logo');indexedDB.deleteDatabase('evolidex')}catch{}
 const F=['a-sp','a-set','a-num','a-lang'];
