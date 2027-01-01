@@ -8,5 +8,5 @@ Classeur personnel des cartes Pokémon d'Évoli et de ses évolutions. Page stat
 - Le scan lit les photos sur l'appareil avec [Tesseract.js](https://github.com/naptha/tesseract.js) (dossier `scan/`, licence Apache 2.0).
 - `news.json` (sorties à venir) se modifie à la main.
 
-Données : [TCGdex](https://github.com/tcgdex/cards-database) et [PTCG-database](https://github.com/type-null/PTCG-database), licence MIT. Images servies par TCGdex.
+Données : [TCGdex](https://github.com/tcgdex/cards-database) et [PTCG-database](https://github.com/type-null/PTCG-database), licence MIT, et [PTCG-card-data](https://github.com/zsjy947/PTCG-card-data) pour le chinois simplifié, CC0. Images servies par TCGdex.
 Sans lien avec Nintendo ou The Pokémon Company.

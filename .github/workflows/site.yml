@@ -27,7 +27,8 @@ jobs:
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/type-null/PTCG-database.git /tmp/ptcg
           git -C /tmp/ptcg sparse-checkout set data_jp data_ko data_tc data_fr
           git clone -q --depth 1 https://github.com/PokemonTCG/pokemon-tcg-data.git /tmp/en || true
-          bun build.js /tmp/tcgdex /tmp/ptcg . "$(date +%F)" /tmp/en
+          git clone -q --depth 1 https://github.com/zsjy947/PTCG-card-data.git /tmp/cn || true
+          bun build.js /tmp/tcgdex /tmp/ptcg . "$(date +%F)" /tmp/en /tmp/cn
           git config user.name evolidex && git config user.email evolidex@users.noreply.github.com
           git add cards.json sets.json
           git diff --cached --quiet || { git commit -qm "Mise à jour du catalogue" && git push; }

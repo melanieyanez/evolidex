@@ -1,7 +1,7 @@
 // Régénère cards.json et sets.json à partir de deux bases ouvertes (licence MIT) et de extra.json.
-// bun build.js <tcgdex/cards-database> <type-null/PTCG-database> <dossier de sortie avec l'ancien cards.json et extra.json> <AAAA-MM-JJ> [PokemonTCG/pokemon-tcg-data]
+// bun build.js <tcgdex/cards-database> <type-null/PTCG-database> <dossier de sortie avec l'ancien cards.json et extra.json> <AAAA-MM-JJ> [PokemonTCG/pokemon-tcg-data] [zsjy947/PTCG-card-data]
 import fs from "fs"; import path from "path";
-const [R, P, OUT, TODAY, E] = process.argv.slice(2).map((x, i) => i !== 3 ? path.resolve(x) : x);
+const [R, P, OUT, TODAY, E, CN] = process.argv.slice(2).map((x, i) => i !== 3 ? path.resolve(x) : x);
 const SP = [
  [134, "Aquali", "シャワーズ", /vaporeon|aquali|シャワーズ|샤미드|水伊布|水精靈|ชาวเวอร์ส/i],
  [135, "Voltali", "サンダース", /jolteon|voltali|サンダース|쥬피썬더|雷伊布|雷精靈|ธันเดอร์ส/i],
@@ -12,11 +12,11 @@ const SP = [
  [471, "Givrali", "グレイシア", /glaceon|givrali|グレイシア|글레이시아|冰伊布|กราเซีย/i],
  [700, "Nymphali", "ニンフィア", /sylveon|nymphali|ニンフィア|님피아|仙子伊布|仙子精靈|นิมเฟีย/i],
  [133, "Évoli", "イーブイ", /eevee|évoli|evoli|イーブイ|이브이|伊布|อีวุย/i]];
-const PAIR = [[/デオキシス|테오키스|代歐奇希斯|deoxys/i, " et Deoxys"], [/ダークライ|다크라이|達克萊伊|darkrai/i, " et Darkrai"], [/カビゴン|잠만보|卡比獸|snorlax/i, " et Ronflex"], [/サーナイト|가디안|沙奈朵|gardevoir/i, "Gardevoir et "]];
+const PAIR = [[/デオキシス|테오키스|代歐奇希斯|代欧奇希斯|deoxys/i, " et Deoxys"], [/ダークライ|다크라이|達克萊伊|达克莱伊|darkrai/i, " et Darkrai"], [/カビゴン|잠만보|卡比獸|卡比兽|snorlax/i, " et Ronflex"], [/サーナイト|가디안|沙奈朵|gardevoir/i, "Gardevoir et "]];
 const byName = n => SP.find(s => s[3].test(n || ""))?.[0];
 const sp = id => SP.find(s => s[0] === id);
 const suffix = n => (n.replace(/<[^>]*>/g, "").match(/(VMAX|VSTAR|GX|LV\.?X|EX|ex|V|☆|★|δ)\s*$/) || [""])[0].trim();
-const frName = (id, any) => { let n = sp(id)[1]; const p = PAIR.find(x => x[0].test(any)); if (p) n = p[1].startsWith(" ") ? n + p[1] : p[1] + n; return (n + " " + suffix(any)).trim(); };
+const frName = (id, any) => { let n = sp(id)[1]; const p = PAIR.find(x => x[0].test(any)); if (p) n = p[1].startsWith(" ") ? n + p[1] : p[1] + n; if (/光辉|光輝|かがやく/.test(any)) n += " Radieux"; return (n + " " + suffix(any)).trim(); };
 const dates = d => typeof d === "string" ? { "*": d } : d || {};
 const tree = (d, depth) => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (depth ? tree(d + "/" + e.name, depth - 1) : []) : e.name.endsWith(".ts") && !depth ? [d + "/" + e.name] : []) : [];
 const nn = x => String(x).replace(/^([A-Za-z]*)0+(?=\d)/, "$1").toUpperCase();
@@ -78,6 +78,15 @@ for (const [dir, l] of [["jp", "ja"], ["ko", "ko"], ["tc", "zh-tw"]]) for (const
  const info = { r: rar(j.rarity), u: j.url, o: /^https:/.test(j.img || "") ? { [l]: j.img } : undefined, ill: [].concat(j.author || []).join(", "), hp: +j.hp || undefined, ty: j.types?.[0], at: [...(j.abilities || []).map(a => [a.name, ""]), ...(j.attacks || []).map(a => [a.name, dmg(a.damage)])].filter(a => a[0]) };
  push(j.number ? `${set}-${num}${P_ || e ? "-" + l : ""}` : `${set}-${l}-${x}`, set, num, x, { [l]: name }, [l], info);
 }
+// Chinois simplifié (PTCG-card-data, CC0) : il remplace les cartes « zh-cn » que TCGdex range dans les collections taïwanaises
+for (const c of cards) if (c.langs.includes("zh-cn") && c.langs.length > 1) { c.langs = c.langs.filter(l => l !== "zh-cn"); delete c.names["zh-cn"]; }
+if (CN && fs.existsSync(CN + "/data/sets_index.json")) {
+ const ix = new Map(JSON.parse(fs.readFileSync(CN + "/data/sets_index.json", "utf8")).map(s => [s.id, s]));
+ for (const f of fs.readdirSync(CN + "/data/cards").filter(f => f.endsWith(".json") && !/^151C-/.test(f)).sort()) { const k = f.slice(0, -5), nom = ix.get(k)?.name || (k === "151C" ? "收集啦151" : k);
+  for (const c of JSON.parse(fs.readFileSync(`${CN}/data/cards/${f}`, "utf8"))) { const x = c.cardType === "Pokemon" && byName(c.cardName); if (!x) continue;
+   if (!sets.has(k)) sets.set(k, { id: k, tid: k, name: {}, langs: ["zh-cn"], date: "", dates: {}, serie: "", tot: k === "151C" ? 151 : 0, asia: true }); const S = sets.get(k); S.name["zh-cn"] = nom;
+   const o = `https://tcg.mik.moe/static/img/${encodeURIComponent(c.setCode)}/${encodeURIComponent(c.cardIndex)}.png`, r = c.rarity === "无标记" ? "" : c.rarity, e = idx.get(k + "|" + nn(c.cardIndex)); if (e && e.sp === x) { if (r && !e.r) e.r = r; (e.o ??= {})["zh-cn"] ??= o; continue; }
+   push(`${k}-${c.cardIndex}`, k, c.cardIndex, x, { "zh-cn": c.cardName }, ["zh-cn"], { r, o: { "zh-cn": o } }); } } }
 // Images françaises existant chez TCGdex
 for (const d of fs.readdirSync(`${P}/data_fr`)) for (const f of fs.readdirSync(`${P}/data_fr/${d}`)) { const t = fs.readFileSync(`${P}/data_fr/${d}/${f}`, "utf8"); if (!SP.some(s => s[3].test(t))) continue;
  try { const j = JSON.parse(t), e = idx.get(d + "|" + nn(j.number)); if (e && /^https:\/\/assets\.tcgdex\.net\//.test(j.img || "")) e.im = j.img; } catch {} }
