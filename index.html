@@ -414,20 +414,20 @@ async function getCat(force){const fs=['cards.json','sets.json'],c=await caches.
 async function getNews(force){const c=await caches.open('evolidex').catch(()=>null),old=async()=>(await c?.match('news.json'))?.json();
  if(!force&&!due('news')){const o=await old().catch(()=>null);if(o)return o}
  try{const r=await fetch('news.json',{cache:'no-cache'});if(!r.ok)throw 0;await c?.put('news.json',r.clone()).catch(()=>{});const j=await r.json();mark('news');return j}catch(e){if(force)throw e;return await old().catch(()=>null)||[]}}
-async function upNews(){const m=t=>$('m-news').textContent=t;m('Mise à jour…');try{news=await getNews(true);render();status();const n=news.filter(x=>x.date>today).length;m(n?`${n} sortie${n>1?'s':''} à venir.`:'Aucune sortie annoncée.')}catch{m('Pas de réponse')}}
+async function upNews(){const m=t=>$('m-news').textContent=t;m('Mise à jour…');try{news=await getNews(true);render();status();m('')}catch{m('Pas de réponse')}}
 // cartes : la liste préparée chaque jour, puis TCGdex en direct pour les toutes dernières
 const NOAP='Impossible dans l’aperçu : à tester dans l’app de ton iPhone.';
-async function upCards(){if(asking)return;const m=t=>$('m-cat').textContent=t,n=all().length;m('Mise à jour…');let ok=0;try{[base,baseSets]=await getCat(true);merge();render();ok=1}catch{}
- await ask();if(!live.err)ok=1;if(ok)mark('cat');status();const d=all().length-n;m(IN?NOAP:!ok?'Pas de réponse':d>0?`${d} carte${d>1?'s':''} en plus.`:'À jour.')}
+async function upCards(){if(asking)return;const m=t=>$('m-cat').textContent=t;m('Mise à jour…');let ok=0;try{[base,baseSets]=await getCat(true);merge();render();ok=1}catch{}
+ await ask();if(!live.err)ok=1;if(ok)mark('cat');status();m(ok?'':IN?NOAP:'Pas de réponse')}
 let pricing=0;
 async function upPrices(){if(IN)return $('m-prx').textContent=NOAP;if(pricing){pricing=0;return}pricing=1;const m=t=>$('m-prx').textContent=t,b=$('g-prx'),A=cards.filter(c=>qty(c,'*'));b.textContent='Arrêter';let i=0,ok=0,nul=0,ko=0;
- const work=async()=>{while(pricing&&i<A.length){const c=A[i++];try{const before=LS.get('prix',{})[c.id]?.t,x=await price(c,true);if(!x||!x.p&&!Object.keys(x.v||{}).length)nul++;else if(x.t!==before)ok++;else ko++}catch{ko++}m(`${ok+nul+ko} sur ${A.length}`)}};
- await Promise.all([1,2,3].map(work));const end=pricing;pricing=0;b.textContent='Actualiser';if(end&&ok+nul>=ko)mark('prx');m(!A.length?'Aucune carte à actualiser':ko&&!ok&&!nul?'Pas de réponse':!ok&&!ko?(nul>1?`Aucun prix connu pour tes ${nul} cartes.`:'Aucun prix connu pour ta carte.'):[`${ok} prix trouvé${ok>1?'s':''}`,nul&&`${nul} carte${nul>1?'s':''} sans prix connu`,ko&&`${ko} sans réponse`].filter(Boolean).join(', ')+'.');status()}
+ const work=async()=>{while(pricing&&i<A.length){const c=A[i++];try{const before=LS.get('prix',{})[c.id]?.t,x=await price(c,true);if(x&&x.t===before)ko++;else if(!x||!x.p&&!Object.keys(x.v||{}).length)nul++;else ok++}catch{ko++}m(`${ok+nul+ko} sur ${A.length}`)}};
+ await Promise.all([1,2,3].map(work));const end=pricing;pricing=0;b.textContent='Actualiser';if(end&&ok+nul>=ko)mark('prx');m(ko&&!ok&&!nul?'Pas de réponse':'');status()}
 let looking=0;
 async function findPics(){if(IN)return $('m-pic').textContent=NOAP;if(looking){looking=0;return}looking=1;const b=$('g-pic'),m=t=>$('m-pic').textContent=t,L0=all().filter(c=>inLang(c)&&(noimg(c)||urls(c,'low').some(u=>bad.has(u))));b.textContent='Arrêter';mark('pic');status();let i=0,ok=0,ko=0;
  const test=u=>new Promise(z=>{const x=new Image();x.referrerPolicy='no-referrer';const t=setTimeout(()=>z(null),6000);x.onload=()=>{clearTimeout(t);z(true)};x.onerror=()=>{clearTimeout(t);z(false)};x.src=u});
  const work=async()=>{while(looking&&i<L0.length){const c=L0[i++];let f=0;for(const u of urls(c,'low')){const v=await test(u);if(v){bad.delete(u);f=1;break}if(v===false)bad.add(u)}f?ok++:ko++;m(`${ok+ko} sur ${L0.length}`)}};
- await Promise.all([1,2,3,4,5].map(work));const end=looking;looking=0;b.textContent='Actualiser';saveBad();m(!L0.length?'À jour.':`${ok} image${ok>1?'s':''} trouvée${ok>1?'s':''}, ${ko} carte${ko>1?'s':''} sans image${end?'':' (recherche arrêtée)'}.`);render();status()}
+ await Promise.all([1,2,3,4,5].map(work));const end=looking;looking=0;b.textContent='Actualiser';saveBad();m('');render();status()}
 function tick(){
  if(!ready)return;
  if(cfg.bk&&Object.keys(own).length&&(LS.get('bkAt',0)<dueAt())){snap();LS.set('bkAt',Date.now());LS.set('bkDue',1)}
