@@ -33,8 +33,8 @@ nav button{flex:1;font-weight:600}nav button[aria-pressed=true]{background:var(-
 <div class="w"><label id="scanb" class="scan">Scanner une carte<input id="scan" type="file" accept="image/*"></label></div>
 <nav class="w" aria-label="Affichage"><button id="t-set">Collection</button><button id="t-news">Sorties</button></nav>
 <style>
-#tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}#tools input{grid-column:1/-1}
-@media(min-width:700px){#tools{grid-template-columns:2fr 1fr 1fr}#tools input{grid-column:auto}}
+#tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}#tools .qw{grid-column:1/-1;position:relative}.qw input{width:100%;padding-right:48px}#qx{position:absolute;right:0;top:0;width:44px;padding:0;border:0;background:none;font-size:26px;line-height:1;color:var(--mut)}
+@media(min-width:700px){#tools{grid-template-columns:2fr 1fr 1fr}#tools .qw{grid-column:auto}}
 #list section{content-visibility:auto;contain-intrinsic-size:auto 420px;padding-top:20px}
 h2{font-size:20px;line-height:1.2;margin:0 0 10px;display:flex;gap:10px;justify-content:space-between;align-items:baseline}
 h2 small{font-size:14px;font-weight:400;color:var(--mut);flex:none}
@@ -58,13 +58,13 @@ h2 small{font-size:14px;font-weight:400;color:var(--mut);flex:none}
 .n p{margin:2px 0 0;color:var(--mut);font-size:14px}.n button{margin-top:8px}
 </style>
 <main class="w">
-<div id="tools"><input id="q" type="search" placeholder="Nom, numéro, collection…" aria-label="Rechercher"><select id="lang" aria-label="Langue"></select><select id="st" aria-label="Possession"><option value="">Toutes les cartes</option><option value="1">Je l’ai</option><option value="0">Il me manque</option><option value="f">Finitions à compléter</option><option value="i">Sans image</option></select></div>
+<div id="tools"><div class="qw"><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Nom, numéro, collection, code…" aria-label="Rechercher"><button id="qx" aria-label="Effacer la recherche" hidden>×</button></div><select id="lang" aria-label="Langue"></select><select id="st" aria-label="Possession"><option value="">Toutes les cartes</option><option value="1">Je l’ai</option><option value="0">Il me manque</option><option value="f">Finitions</option><option value="i">Sans image</option></select></div>
 <div id="due" hidden><p><b>Sauvegarde à faire</b></p><button id="due-s">Enregistrer le fichier</button><button id="due-x">Plus tard</button></div><div id="list"></div><div id="news" hidden></div>
 <div class="end"><button id="add">Ajouter une carte absente</button><button id="copy">Copier la liste affichée</button><button id="bak">Copier ma sauvegarde</button><button id="imp">Importer une sauvegarde</button></div>
 </main>
 <style>
 #due{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft)}#due p{margin:0 0 10px}#due button{margin:0 8px 0 0}
-#cfg h4{font-size:18px;margin:22px 0 6px}#cfg .r{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding-block:6px}#cfg .r>span{flex:1}#cfg .r small{display:block;color:var(--mut);font-size:13px}#cfg input[type=checkbox]{width:24px;height:24px;min-height:24px;flex:none;accent-color:#8a4b14}#cfg .r select,#cfg .r input[type=time]{max-width:52%}#cfg .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}#cfg .two .r{cursor:pointer}.src{background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:10px}.src p{margin:2px 0 4px}.src small{display:block;color:var(--mut);font-size:13px}.src p:empty{display:none}#cfg .b{margin:10px 8px 0 0}
+#cfg h4{font-size:18px;margin:22px 0 6px}#cfg .r{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding-block:6px}#cfg .r>span{flex:1}#cfg .r small{display:block;color:var(--mut);font-size:13px}#cfg input[type=checkbox]{width:24px;height:24px;min-height:24px;flex:none;accent-color:#8a4b14}#cfg .r select{flex:none;width:214px;max-width:68%}#cfg .r input[type=time]{flex:none;max-width:60%}#cfg .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}#cfg .two .r{cursor:pointer}.src{background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:10px}.src p{margin:2px 0 4px}.src small{display:block;color:var(--mut);font-size:13px}.src p:empty{display:none}#cfg .b{margin:10px 8px 0 0}
 dialog{border:0;border-radius:20px 20px 0 0;margin:auto auto 0;width:100%;max-width:560px;max-height:88dvh;overflow:auto;background:var(--bg);color:var(--ink);padding:20px 16px 28px}
 @media(min-width:700px){dialog{margin:auto;border-radius:20px}}
 dialog::backdrop{background:#0009}dialog h3{font-size:24px;line-height:1.1;margin:0 0 4px}dialog p{margin:0 0 12px;color:var(--mut)}
@@ -72,7 +72,7 @@ dialog::backdrop{background:#0009}dialog h3{font-size:24px;line-height:1.1;margi
 .pv header{all:unset;display:flex;justify-content:space-between;gap:6px;font-weight:800;line-height:1.15}.pv .art{flex:1;min-height:0;display:grid;place-items:center;margin-block:8px;border-radius:8px;background:#ffffff3d}.pv .art svg{height:74%}.pv .a{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;line-height:1.25;padding-block:2px}.pv footer{font-size:13px;margin-top:6px;line-height:1.2}
 .lg{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px}.lg button{flex:none;display:flex;align-items:center;gap:8px;border-radius:22px}.lg button[aria-selected=true]{background:var(--brown);border-color:var(--brown);color:#fff}.lg b{min-width:22px;height:22px;border-radius:11px;background:#f5c518;color:#241a00;display:grid;place-items:center;font-size:13px;padding:0 6px}
 .fb{border:1px solid var(--line);border-radius:14px;padding:0 12px}.fb .l:last-child{border:0}.fb .has div{font-weight:800}.fb button:disabled{opacity:.3}dialog .tt{margin:10px 2px 0;font-size:14px}
-.cand{display:flex;gap:12px;align-items:center;width:100%;text-align:start;margin-bottom:8px;padding:8px 12px;border-left:12px solid var(--k)}.cand small{display:block;color:var(--mut)}#shot{display:block;max-height:34dvh;max-width:100%;margin:0 auto 12px;border-radius:12px}
+.cand{display:flex;gap:12px;align-items:center;width:100%;text-align:start;margin-bottom:8px;padding:8px 12px;border-left:12px solid var(--k)}.cand small{display:block;color:var(--mut)}.inf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}.inf div{background:var(--soft);border-radius:12px;padding:8px 12px}.inf dt{font-size:13px;color:var(--mut)}.inf dd{margin:0;font-weight:800;line-height:1.25}#shot{display:block;max-height:34dvh;max-width:100%;margin:0 auto 12px;border-radius:12px}
 .l{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-block:6px}.l div{flex:1}.l small{display:block;color:var(--mut);font-size:13px}.l output{width:24px;text-align:center;font-weight:800}.l button{width:44px;padding:0;font-size:20px}
 dialog summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
 dialog .go{width:100%;background:var(--brown);border-color:var(--brown);color:#fff;font-weight:600;margin-top:12px}
@@ -114,10 +114,10 @@ const SP=[[133,'Évoli','#b97f4a','#1d1006','<path d="M12 10.500C8.800 8 9 3.500
 const sp=id=>SP.find(s=>s[0]===id)||SP[0],ico=id=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${sp(id)[4]}</svg>`;
 const L={fr:'Français',en:'Anglais',de:'Allemand',es:'Espagnol','es-mx':'Espagnol (Amérique latine)',it:'Italien',pt:'Portugais',nl:'Néerlandais',pl:'Polonais',ru:'Russe',ja:'Japonais',ko:'Coréen','zh-tw':'Chinois traditionnel','zh-cn':'Chinois simplifié',th:'Thaï',id:'Indonésien'};
 const OFF=['es-mx','nl','pl','ru','th','id'],LP=Object.keys(L).filter(l=>!OFF.includes(l));
-const R={Common:'Commune',Uncommon:'Peu commune',Rare:'Rare','Holo Rare':'Rare holo','Rare Holo':'Rare holo','Double rare':'Double rare','Ultra Rare':'Ultra rare','Secret Rare':'Rare secrète','Illustration rare':'Illustration rare','Special illustration rare':'Illustration spéciale rare','Hyper rare':'Hyper rare','Shiny rare':'Rare chromatique'};
+const R={Common:'Commune',Uncommon:'Peu commune',Rare:'Rare','Holo Rare':'Rare holo','Rare Holo':'Rare holo','Double rare':'Double rare','Triple Rare':'Triple rare','Ultra Rare':'Ultra rare','Secret Rare':'Rare secrète','Illustration rare':'Illustration rare','Special illustration rare':'Illustration spéciale rare','Hyper rare':'Hyper rare','Shiny rare':'Rare chromatique','Holo Rare V':'Rare holo V','Holo Rare VMAX':'Rare holo VMAX','Holo Rare VSTAR':'Rare holo VSTAR','Rare Holo LV.X':'Rare holo Niv. X','Rare PRIME':'Rare Prime','Character Rare':'Rare personnage','Character Super Rare':'Super rare personnage','Classic Collection':'Collection classique',Promo:'Promo',C:'Commune (C)',U:'Peu commune (U)',R:'Rare (R)',RR:'Double rare (RR)',RRR:'Triple rare (RRR)',SR:'Super rare (SR)',SAR:'Art spécial rare (SAR)',AR:'Art rare (AR)',UR:'Ultra rare (UR)',HR:'Hyper rare (HR)',CHR:'Rare personnage (CHR)',CSR:'Super rare personnage (CSR)',SSR:'Chromatique super rare (SSR)',S:'Chromatique (S)',SS:'Chromatique (SS)',K:'Radieux (K)',H:'Rare holo (H)'};
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('evoli-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('evoli-'+k,JSON.stringify(v))}catch{}}};
 const today=new Date().toLocaleDateString('sv-SE'),days=d=>Math.round((Date.parse(d)-Date.parse(today))/864e5);
-let cards=[],sets=new Map(),news=[],ui=LS.get('ui',{}),own=LS.get('own',{}),pend=LS.get('pend',{}),col=null,assets=null,sample=null,busy=false,shown=[],ready=false;
+let cards=[],sets=new Map(),news=[],ui=LS.get('ui',{}),own=Object.fromEntries(Object.entries(LS.get('own',{})).map(([k,{img,...v}])=>[k,v]).filter(([,v])=>v.c||Object.keys(v.q||{}).length)),pend=LS.get('pend',{}),col=null,sample=null,busy=false,shown=[],ready=false;
 ui={tab:'set',lang:'fr',st:'',sp:0,...ui};
 if(ui.tab==='sp')ui.tab='set';
 const cfg={langs:LP,bk:7,bh:'20:00',...LS.get('cfg',{})};cfg.src={tcg:true,ptc:true,off:true,...cfg.src};cfg.f={cat:{e:0,h:'04:00'},api:{e:cfg.api===false?-1:cfg.every??24,h:'08:00'},pic:{e:-1,h:'08:00'},...cfg.f};delete cfg.every;delete cfg.api;delete cfg.img;cfg.langs=LP.filter(l=>cfg.langs.includes(l));if(!cfg.langs.length)cfg.langs=['fr'];
@@ -133,19 +133,16 @@ const fq=(c,l,v)=>{const f=own[key(c.id)]?.f||{};return l==='*'?Object.values(f)
 const fsum=(c,l)=>Object.values(own[key(c.id)]?.f?.[l]||{}).reduce((a,b)=>a+b,0);
 const all=()=>cards.concat(Object.entries(own).filter(([,v])=>v.c).map(([k,v])=>({id:k,set:'',num:v.c.num,sp:v.c.sp,fr:sp(v.c.sp)[1],names:{},langs:Object.keys(v.q),perso:v.c.set})));
 const bad=new Set(LS.get('bad',[])),saveBad=()=>LS.set('bad',[...bad].slice(-3000));
-const urls=(c,q)=>{const a=urls1(c,q),y=c.eq&&base.find(x=>x.id===c.eq);return y?[...new Set([...a,...urls1(y,q)])]:a};
-const urls1=(c,q)=>{const s=sets.get(c.set),S=cfg.src,out=[],tg=l=>{if(!S.tcg||!s?.tid||!s.serie)return;if(l==='fr'&&c.im)return out.push(c.im);if(c.names[l]&&(!live.done.includes(l)||live.im[c.id]?.includes(l)))out.push(`https://assets.tcgdex.net/${[l,s.serie,s.tid,c.num].map(encodeURIComponent).join('/')}/high.webp`)},of=l=>S.off&&c.o?.[l]&&out.push(c.o[l]),en=()=>S.ptc&&c.e&&out.push(`https://images.pokemontcg.io/${c.e}_hires.png`);
- const first=ui.lang!=='*'?ui.lang:cfg.langs.find(l=>c.langs.includes(l))||'fr';
- for(const l of[...new Set([first,'fr','en',...Object.keys(c.names)])]){tg(l);of(l);if(l==='en')en()}
+const urls=(c,q,lg)=>{const s=sets.get(c.set),S=cfg.src,out=[],tg=l=>{if(!S.tcg||!s?.tid||!s.serie)return;if(l==='fr'&&c.im)return out.push(c.im);if(c.langs.includes(l)&&(!live.done.includes(l)||live.im[c.id]?.includes(l)))out.push(`https://assets.tcgdex.net/${[l,s.serie,s.tid,c.num].map(encodeURIComponent).join('/')}/high.webp`)},of=l=>S.off&&c.o?.[l]&&out.push(c.o[l]),en=()=>S.ptc&&c.e&&out.push(/^https:/.test(c.e)?c.e:`https://images.pokemontcg.io/${c.e}_hires.png`);
+ const l=lg||(ui.lang!=='*'?ui.lang:cfg.langs.find(l=>c.langs.includes(l))||c.langs[0]);   // jamais l'image d'une autre langue
+ tg(l);of(l);if(l==='en')en();
  return[...new Set(out)].map(u=>q==='low'?u.replace('/high.webp','/low.webp').replace('_hires.png','.png'):u)};
 const noimg=c=>!thumb(c);
-// photos personnelles, gardées dans IndexedDB
-const shots=new Map(),idb=f=>new Promise((a,z)=>{const q=indexedDB.open('evolidex',1);q.onupgradeneeded=()=>q.result.createObjectStore('photos');q.onerror=()=>z(q.error);q.onsuccess=()=>{const d=q.result,t=d.transaction('photos','readwrite'),x=f(t.objectStore('photos'));t.oncomplete=()=>{d.close();a(x?.result)};t.onerror=t.onabort=()=>{d.close();z(t.error)}}});
-const img=c=>{const i=own[key(c.id)]?.img;return i?shots.get(i)||(IN?'/_blob/'+encodeURIComponent(i):''):''},thumb=c=>img(c)||urls(c,'low').find(u=>!bad.has(u))||'';
-async function loadShots(){if(IN)return;try{let ks;await idb(s=>{ks=s.getAllKeys();return ks});for(const k of ks.result){const v=await idb(s=>s.get(k));if(v)shots.set(k,URL.createObjectURL(new Blob([v.b],{type:v.t})))}
- assets={upload:async b=>{const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),v={b:await b.arrayBuffer(),t:b.type||'image/jpeg'};await idb(s=>s.put(v,id));shots.set(id,URL.createObjectURL(b));return{id}},delete:async id=>{await idb(s=>s.delete(id));URL.revokeObjectURL(shots.get(id));shots.delete(id)}}}catch{}}
+const thumb=c=>urls(c,'low').find(u=>!bad.has(u))||'';
 const setName=(c,l=ui.lang)=>{if(c.perso)return c.perso;const s=sets.get(c.set);return s?(s.name[l]||s.name.fr||s.name.en||Object.values(s.name)[0]):c.set};
+const codeOf=k=>{const s=sets.get(k);return!s?'':/-P$/.test(k)?'':s.ab||(s.asia?s.tid:'')||''},codes=c=>{const s=sets.get(c.set);return s?[s.tid,s.ab,s.id,...(s.codes||[])].filter(Boolean).map(x=>x.toLowerCase()):[]};
 const inLang=c=>(ui.lang==='*'?c.langs.some(l=>cfg.langs.includes(l)):c.langs.includes(ui.lang))||qty(c)>0;
+const plain=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const num=(a,b)=>a.num.localeCompare(b.num,'fr',{numeric:true});
 const date=c=>c.perso?'0':sets.get(c.set)?.date||'1';
 
@@ -159,20 +156,20 @@ function tile(c){const n=qty(c),s=sp(c.sp),orig=ui.lang!=='fr'&&ui.lang!=='*'?c.
  const sub=ui.tab==='sp'?setName(c):orig&&orig!==c.fr?orig:'';
  const im=thumb(c);return`<div class="c ${n?'on':''} ${im?'ph':''}" data-id="${esc(c.id)}" style="--k:${s[2]};--t:${s[3]}">${im?`<img src="${esc(im)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="win">${ico(c.sp)}</div>`}<button class="o" aria-label="Détail : ${esc(c.fr)}, ${esc(setName(c))}, ${esc(c.num)}"><span class="top" style="display:flex;margin:0"><b>${esc(c.fr)}</b>${c.hp?`<em>${esc(c.hp)}</em>`:''}</span><span class="no">${esc(c.num)}</span>${sub?`<span>${esc(sub)}</span>`:''}${c.add&&days(c.add)>-60?'<span class="new">Nouveau</span>':''}</button><button class="k" aria-pressed="${!!n}" aria-label="${n?'Retirer':'Je l’ai'} : ${esc(c.fr)} ${esc(c.num)}"><i>${n>1?n:n?'✓':''}</i></button></div>`}
 function list(){
- if(!ready)return;
+ $('qx').hidden=!$('q').value;if(!ready)return;
  const q=$('q').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
- const nt=$('q').value.match(/([A-Z]*\d+[a-z]?)\s*\/\s*([A-Z]*\d+|[A-Z]+-P)/i);
- shown=all().filter(c=>inLang(c)&&(!ui.sp||c.sp===ui.sp)&&(ui.st===''||(ui.st==='i'?noimg(c):ui.st==='f'?qty(c)>0&&fins(c).some(v=>!fq(c,ui.lang,v)):!!qty(c)===(ui.st==='1')))&&(!q||(nt?c.pn===nz(nt[1])+'/'+nz(nt[2])||nz(c.num)===nz(nt[1])&&(/^[A-Z]+\d/i.test(nt[2])||(/-P$/i.test(nt[2])?c.set.toUpperCase()===nt[2].toUpperCase():sets.get(c.set)?.tot===+nt[2])):0)||[c.fr,c.num,setName(c),c.set,sets.get(c.set)?.name.en||'',...Object.values(c.names)].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q)));
+ const KC=new Set(cards.flatMap(codes));const nt=$('q').value.match(/([A-Z]*\d+[a-z]?)\s*\/\s*([A-Z]*\d+|[A-Z]+-P)/i);
+ shown=all().filter(c=>inLang(c)&&(!ui.sp||c.sp===ui.sp)&&(ui.st===''||(ui.st==='i'?noimg(c):ui.st==='f'?qty(c)>0&&fins(c).some(v=>!fq(c,ui.lang,v)):!!qty(c)===(ui.st==='1')))&&(!q||(nt?c.pn===nz(nt[1])+'/'+nz(nt[2])||nz(c.num)===nz(nt[1])&&(/^[A-Z]+\d/i.test(nt[2])||(/-P$/i.test(nt[2])?c.set.toUpperCase()===nt[2].toUpperCase():sets.get(c.set)?.tot===+nt[2])):0)||(()=>{const C=codes(c),T=plain([c.fr,setName(c),sets.get(c.set)?.name.en||'',...Object.values(c.names)].join(' '));return q.split(/\s+/).every(w=>C.includes(w)||(/\d/.test(w)?nz(c.num)===nz(w)||c.num.toLowerCase().startsWith(w):false)||!KC.has(w)&&T.includes(w))})()));
  const g=new Map();
  shown.sort(ui.tab==='sp'?(a,b)=>SP.indexOf(sp(a.sp))-SP.indexOf(sp(b.sp))||date(b).localeCompare(date(a))||a.set.localeCompare(b.set)||num(a,b):(a,b)=>date(b).localeCompare(date(a))||(a.set||a.perso).localeCompare(b.set||b.perso)||num(a,b));
  for(const c of shown){const k=ui.tab==='sp'?c.sp:c.set||'p:'+c.perso;g.has(k)?g.get(k).push(c):g.set(k,[c])}
- $('list').innerHTML=[...g].map(([k,x])=>{const y=date(x[0]).slice(0,4);return`<section data-g="${esc(k)}"><h2>${esc(ui.tab==='sp'?sp(k)[1]:setName(x[0])+(sets.get(k)?.asia&&sets.get(k).tid&&!/-P$/.test(k)?' ('+sets.get(k).tid+')':''))}<small>${ui.tab==='set'&&y.length===4?y+', ':''}<span class="cnt">${x.filter(c=>qty(c)).length}/${x.length}</span></small></h2><div class="grid">${x.map(tile).join('')}</div></section>`}).join('')||'<p style="padding-block:32px">Aucune carte ne correspond. Change la langue, l’espèce ou la recherche.</p>';
+ $('list').innerHTML=[...g].map(([k,x])=>{const y=date(x[0]).slice(0,4);return`<section data-g="${esc(k)}"><h2>${esc(ui.tab==='sp'?sp(k)[1]:setName(x[0])+(codeOf(k)?' ('+codeOf(k)+')':''))}<small>${ui.tab==='set'&&y.length===4?y+', ':''}<span class="cnt">${x.filter(c=>qty(c)).length}/${x.length}</span></small></h2><div class="grid">${x.map(tile).join('')}</div></section>`}).join('')||'<p style="padding-block:32px">Aucune carte ne correspond. Change la langue, l’espèce ou la recherche.</p>';
 }
 const fd=(d,o)=>new Date(d+'T12:00').toLocaleDateString('fr-FR',o);
 function newsView(){
  const maj=news.find(n=>n.maj)?.maj,have=new Set(all().map(c=>c.set));
  const row=(d,t,p,b='')=>`<div class="n"><time datetime="${esc(d)}"><b>${fd(d,{day:'numeric'})}</b>${fd(d,{month:'short',year:'numeric'})}</time><div><strong>${esc(t)}</strong><p>${p}</p>${b}</div></div>`;
- const up=news.filter(n=>n.date&&n.date>today).map(n=>({d:n.date,h:row(n.date,n.nom,`${esc(n.zone)}, ${esc(n.statut)}, dans ${days(n.date)} jours.${n.avant&&n.avant>=today?` Avant-premières le ${fd(n.avant,{day:'numeric',month:'long'})}.`:''} ${/^https:\/\//.test(n.source||'')?`<a href="${esc(n.source)}">Source</a>`:''}`)}));
+ const up=news.filter(n=>n.date&&n.date>today).map(n=>({d:n.date,h:row(n.date,n.nom,`${esc(n.zone)}, ${esc(n.statut)}, dans ${days(n.date)} jours.${n.avant&&n.avant>=today?` Avant-premières le ${fd(n.avant,{day:'numeric',month:'long'})}.`:''}`)}));
  const old=[...sets.values()].filter(s=>s.date<=today&&days(s.date)>-150).map(s=>{const n=cards.filter(c=>c.set===s.id).length;return{d:s.date,h:row(s.date,s.name.fr||s.name.en||Object.values(s.name)[0],`${s.asia?'Asie':'International'}. ${n?n+' cartes Évoli et évolutions au catalogue.':'Aucune carte Évoli au catalogue.'}`,n?`<button data-see="${esc(s.id)}">Voir les cartes</button>`:'')}});
  $('news').innerHTML=`<h2>À venir</h2>${up.sort((a,b)=>a.d.localeCompare(b.d)).map(x=>x.h).join('')||'<p>Aucune sortie annoncée pour le moment.</p>'}<h2 style="margin-top:32px">Sorties récentes</h2>${old.sort((a,b)=>b.d.localeCompare(a.d)).map(x=>x.h).join('')}`;
 }
@@ -190,13 +187,13 @@ function patch(c){ // met à jour la tuile sans reconstruire la liste
 function save(k,v){if(v)own[k]=v;else delete own[k];pend[k]=v;LS.set('own',own);LS.set('pend',pend);flush()}
 function setQty(c,l,n){
  const k=key(c.id),o=own[k]||{},q={...o.q};if(n>0)q[l]=n;else delete q[l];
- const f={...o.f};if(!q[l])delete f[l];else if(f[l]){let d=Object.values(f[l]).reduce((a,b)=>a+b,0)-q[l];f[l]={...f[l]};for(const v of Object.keys(f[l]).reverse())while(d>0&&f[l][v]){d--;if(!--f[l][v])delete f[l][v]}}save(k,Object.keys(q).length||(o.img&&!o.c)?{...o,q,f}:null);const v=own[k];
+ const f={...o.f};if(!q[l])delete f[l];else if(f[l]){let d=Object.values(f[l]).reduce((a,b)=>a+b,0)-q[l];f[l]={...f[l]};for(const v of Object.keys(f[l]).reverse())while(d>0&&f[l][v]){d--;if(!--f[l][v])delete f[l][v]}}save(k,Object.keys(q).length?{...o,q,f}:null);const v=own[k];
  c.perso&&!v?render():patch(c);
 }
 function setFin(c,l,v,n){ // change une finition et le total de la langue avec elle
  const k=key(c.id),o=own[k]||{q:{}},was=o.f?.[l]?.[v]||0,free=(o.q[l]||0)-fsum(c,l),g={...o.f?.[l]};n=Math.max(0,n);if(n)g[v]=n;else delete g[v];
  const tot=Math.max(0,(o.q[l]||0)+(n>was&&free>0?0:n-was)),q={...o.q};if(tot)q[l]=tot;else delete q[l];const f={...o.f,[l]:g};if(!tot)delete f[l];
- const keep=Object.keys(q).length||(o.img&&!o.c);save(k,keep?{...o,q,f}:null);o.c&&!keep?render():patch(c);
+ const keep=Object.keys(q).length;save(k,keep?{...o,q,f}:null);o.c&&!keep?render():patch(c);
 }
 const say=t=>$('sync').textContent=t;
 async function flush(){
@@ -224,29 +221,37 @@ async function connectClaude(){
   flush()}catch{say(local)}
 }
 const TY={Colorless:'Incolore',Darkness:'Obscurité',Dragon:'Dragon',Fairy:'Fée',Fighting:'Combat',Fire:'Feu',Grass:'Plante',Lightning:'Électrique',Metal:'Métal',Psychic:'Psy',Water:'Eau'};
-function preview(c){const s=sp(c.sp),im=img(c);
- return`<div class="pv" tabindex="-1" autofocus style="--k:${s[2]};--t:${s[3]}"><header><span>${esc(c.fr)}</span>${c.hp?`<span>${esc(c.hp)} PV</span>`:''}</header><div class="art">${ico(c.sp)}</div>${(c.at||[]).slice(0,3).map(a=>`<div class="a"><span>${esc(a[0])}</span><span>${esc(a[1])}</span></div>`).join('')}<footer>${esc(c.num)}${c.ty&&TY[c.ty]?', '+TY[c.ty]:''}</footer>${im?`<img src="${esc(im)}" alt="Ta photo de la carte">`:'<img class="pic" alt="" referrerpolicy="no-referrer" hidden>'}</div>`}
-function detail(c){
+function preview(c){const s=sp(c.sp);
+ return`<div class="pv" tabindex="-1" autofocus style="--k:${s[2]};--t:${s[3]}"><header><span>${esc(c.fr)}</span>${c.hp?`<span>${esc(c.hp)} PV</span>`:''}</header><div class="art">${ico(c.sp)}</div>${(c.at||[]).slice(0,3).map(a=>`<div class="a"><span>${esc(a[0])}</span><span>${esc(a[1])}</span></div>`).join('')}<footer>${esc(c.num)}${c.ty&&TY[c.ty]?', '+TY[c.ty]:''}</footer><img class="pic" alt="" referrerpolicy="no-referrer" hidden></div>`}
+const eur=(n,u)=>n>0?n.toLocaleString('fr-FR',{style:'currency',currency:u}):'';
+const vcode=v=>[v.type,v.foil,...[].concat(v.stamp||[]).map(s=>String(s).replace(/ /g,'-')),v.subtype,v.size==='jumbo'?'jumbo':''].filter(Boolean).join(' ');
+function cost(p,t){const m=p?.cardmarket,f=t&&/^(reverse|holo)/.test(t),n=m&&(t?.startsWith('reverse')&&+m['trend-holo']||+m.trend||+m.avg30||+m.avg);if(n)return[n,'EUR'];const g=p?.tcgplayer;if(g)for(const k of t?.startsWith('reverse')?['reverse-holofoil','reverse']:f?['holofoil','holo']:['normal','holofoil','holo','reverse-holofoil'])if(+g[k]?.marketPrice)return[+g[k].marketPrice,'USD'];return null}
+async function price(c){const s=sets.get(c.set);if(!s?.tid||!s.serie)return null;const all=LS.get('prix',{}),o=all[c.id];if(o&&Date.now()-o.t<864e5)return o;
+ const l=['en','fr',...c.langs].find(l=>c.langs.includes(l)&&(c.names[l]||l===c.langs[0]))||c.langs[0],y=await call(`${l}/cards/${encodeURIComponent(s.tid+'-'+c.num)}`),v={};for(const x of y?.variants_detailed||[]){const k=vcode(x),z=x.pricing&&cost(x.pricing,k);if(z)v[k]=z}
+ const r={t:Date.now(),p:cost(y?.pricing,'')||cost(y?.pricing,'holo'),v},keys=Object.keys(all);if(keys.length>400)for(const k of keys.slice(0,100))delete all[k];all[c.id]=r;LS.set('prix',all);return r}
+let D=null;
+function detail(c){D=c;let pr=null;
  const avail=Object.keys(L).filter(l=>qty(c,l)||cfg.langs.includes(l)&&(c.perso||c.langs.includes(l)));if(!avail.length)avail.push(...c.langs.slice(0,1));
  let cur=avail.includes(ui.lang)?ui.lang:avail.find(l=>qty(c,l))||avail[0];
  const s=sets.get(c.set);
- const step=(v,n,t,add=true)=>`<div class="l ${n?'has':''}"><div>${esc(t)}</div><button ${v==null?'':`data-v="${esc(v)}"`} data-n="-1" ${n?'':'disabled'} aria-label="Moins, ${esc(t)}">−</button><output>${n}</output><button ${v==null?'':`data-v="${esc(v)}"`} data-n="1" ${add?'':'disabled'} aria-label="Plus, ${esc(t)}">+</button></div>`;
+ const step=(v,n,t,add=true)=>`<div class="l ${n?'has':''}"><div>${esc(t)}${v!=null&&pr?.v[v]?`<small>${esc(eur(...pr.v[v]))}</small>`:''}</div><button ${v==null?'':`data-v="${esc(v)}"`} data-n="-1" ${n?'':'disabled'} aria-label="Moins, ${esc(t)}">−</button><output>${n}</output><button ${v==null?'':`data-v="${esc(v)}"`} data-n="1" ${add?'':'disabled'} aria-label="Plus, ${esc(t)}">+</button></div>`;
  // une langue à la fois ; seulement les finitions connues, ou déjà notées
  const body=()=>{const vs=[...new Set([...fins(c,cur),...Object.keys(own[key(c.id)]?.f?.[cur]||{})])],no=qty(c,cur)-fsum(c,cur);
   return`<div class="lg" role="tablist" aria-label="Langue">${avail.map(l=>`<button role="tab" data-lg="${l}" aria-selected="${l===cur}">${L[l]}${qty(c,l)?`<b>${qty(c,l)}</b>`:''}</button>`).join('')}</div><div class="fb" role="tabpanel" aria-label="${L[cur]}">${vs.length?vs.map(v=>step(v,fq(c,cur,v),fname(v))).join('')+(no>0?step(null,no,'Finition à préciser',false):''):step(null,qty(c,cur),'Exemplaires')}</div>`};
 
- $('d').innerHTML=`${preview(c)}<h3>${esc(c.fr)}</h3><p>${esc(setName(c))}, ${esc(c.num)}</p>${assets&&(img(c)||noimg(c))?`<label class="scan" style="margin:0 0 12px;min-height:44px;font-size:16px">${img(c)?'Changer l’image':'Ajouter une image'}<input id="photo" type="file" accept="image/*"></label>${img(c)?'<button id="nophoto" style="width:100%;margin-bottom:12px">Retirer l’image</button>':''}<p id="pmsg" role="status"></p>`:''}<div id="rows">${body()}</div><button class="go" data-x>Terminé</button>`;
+ $('d').innerHTML=`<div id="pvb"></div><h3>${esc(c.fr)}</h3><p>${esc(setName(c))}, ${esc(c.num)}</p><dl class="inf"><div><dt>Rareté</dt><dd>${esc(R[c.r]||c.r||'Inconnue')}</dd></div><div><dt>Prix estimé</dt><dd id="prix">…</dd></div></dl><div id="rows">${body()}</div><button class="go" data-x>Terminé</button>`;
  // image de TCGdex si elle se charge, sinon l’aperçu dessiné reste
- const im=$('d').querySelector('.pic');if(im){const srcs=urls(c,'high');let i=0;im.onload=()=>{im.alt=c.fr+', '+setName(c)+' '+c.num;im.hidden=false};im.onerror=()=>{if(++i<srcs.length)im.src=srcs[i];else im.remove()};if(srcs[0])im.src=srcs[0];else im.remove()}
- $('d').onclick=e=>{if(e.target===$('d')||e.target.closest('[data-x]'))return $('d').close();const g=e.target.closest('[data-lg]');if(g){cur=g.dataset.lg;redo();$('rows').querySelector('[aria-selected=true]').focus();return}const b=e.target.closest('[data-n]');if(!b)return;const{v,n}=b.dataset;v==null?setQty(c,cur,Math.max(0,qty(c,cur)+ +n)):setFin(c,cur,v,fq(c,cur,v)+ +n);redo();[...$('rows').querySelectorAll('[data-n]')].find(x=>x.dataset.v===v&&x.dataset.n===n&&!x.disabled)?.focus()};
+ const showP=()=>{if($('prix'))$('prix').textContent=pr?.p?eur(...pr.p):'Inconnu'};price(c).catch(()=>null).then(x=>{if(!$('d').open||D!==c)return;pr=x;showP();redo()});
+ const pic=()=>{$('pvb').innerHTML=preview(c);const im=$('pvb').querySelector('.pic'),srcs=urls(c,'high',cur);if(!im)return;let i=0;im.onload=()=>{im.alt=c.fr+', '+setName(c)+' '+c.num;im.hidden=false};im.onerror=()=>{if(++i<srcs.length)im.src=srcs[i];else im.remove()};if(srcs[0])im.src=srcs[0];else im.remove()};pic();
+ $('d').onclick=e=>{if(e.target===$('d')||e.target.closest('[data-x]'))return $('d').close();const g=e.target.closest('[data-lg]');if(g){cur=g.dataset.lg;pic();redo();$('rows').querySelector('[aria-selected=true]').focus();return}const b=e.target.closest('[data-n]');if(!b)return;const{v,n}=b.dataset;v==null?setQty(c,cur,Math.max(0,qty(c,cur)+ +n)):setFin(c,cur,v,fq(c,cur,v)+ +n);redo();[...$('rows').querySelectorAll('[data-n]')].find(x=>x.dataset.v===v&&x.dataset.n===n&&!x.disabled)?.focus()};
  const redo=()=>{const x=$('rows').querySelector('.lg')?.scrollLeft||0;$('rows').innerHTML=body();$('rows').querySelector('.lg').scrollLeft=x};
 
- if($('photo'))$('photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('pmsg').textContent='Envoi de la photo…';try{await setPhoto(c,await shrink(f));if($('d').open)detail(c)}catch{$('pmsg').textContent='La photo n’a pas pu être enregistrée.'}};
- if($('nophoto'))$('nophoto').onclick=async()=>{const k=key(c.id),{img:i,...o}=own[k];save(k,Object.keys(o.q).length?o:null);patch(c);detail(c);try{await assets.delete(i)}catch{}};
+
+
  if(!$('d').open)$('d').showModal();
 }
 async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const z=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),k=document.createElement('canvas');k.width=i.naturalWidth*z;k.height=i.naturalHeight*z;k.getContext('2d').drawImage(i,0,0,k.width,k.height);return await new Promise((a,b)=>k.toBlob(x=>x?a(x):b(0),'image/jpeg',.85))}finally{URL.revokeObjectURL(u)}}
-async function setPhoto(c,blob){const r=await assets.upload(blob),k=key(c.id),o=own[k]||{q:{}},was=o.img;save(k,{...o,img:r.id});patch(c);if(was)assets.delete(was).catch(()=>{})}
+
 
 // Scan : Claude lit la photo, puis la page cherche la carte dans le catalogue
 const nz=x=>String(x??'').trim().replace(/^([A-Za-z]*)0+(?=\d)/,'$1').toUpperCase(),pl=x=>String(x??'').toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}]/gu,'');
@@ -330,7 +335,7 @@ async function scan(f){
 }
 $('scan').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)scan(f)};
 try{localStorage.removeItem('evoli-cle')}catch{}
-async function extras(){if(IN){const u=n=>window.claude.use(n).catch(()=>null);u('assets').then(a=>{assets=a});const s=await u('sample');if(s&&(await s.limits().catch(()=>null))?.images)sample=s}}
+async function extras(){if(IN){const u=n=>window.claude.use(n).catch(()=>null);const s=await u('sample');if(s&&(await s.limits().catch(()=>null))?.images)sample=s}}
 $('list').addEventListener('error',e=>{if(e.target.tagName!=='IMG')return;bad.add(e.target.getAttribute('src'));clearTimeout(saveBad.t);saveBad.t=setTimeout(saveBad,800);const t=e.target.closest('.c'),c=t&&find(t.dataset.id);if(c)t.outerHTML=tile(c)},true);
 const find=id=>all().find(c=>c.id===id);
 $('list').onclick=e=>{const t=e.target.closest('.c');if(!t)return;const c=find(t.dataset.id);
@@ -340,11 +345,12 @@ for(const t of['set','news'])$('t-'+t).onclick=()=>{ui.tab=t;render()};
 $('news').onclick=e=>{const b=e.target.closest('[data-see]');if(!b)return;const s=sets.get(b.dataset.see);ui.tab='set';ui.sp=0;ui.st='';if(ui.lang!=='*'&&!s.langs.includes(ui.lang))ui.lang=cfg.langs.length>1&&s.langs.some(l=>cfg.langs.includes(l))?'*':ui.lang;$('lang').value=ui.lang;$('st').value='';$('q').value=s.name.fr||s.name.en||Object.values(s.name)[0];render();scrollTo(0,0)};
 const langOpts=()=>{const o=cfg.langs.map(k=>`<option value="${k}">${L[k]}</option>`).join('');$('lang').innerHTML=o+(cfg.langs.length>1?'<option value="*">Toutes mes langues</option>':'');$('a-lang').innerHTML=o;if(ui.lang!=='*'&&!cfg.langs.includes(ui.lang)||ui.lang==='*'&&cfg.langs.length<2)ui.lang=cfg.langs[0];$('lang').value=ui.lang};
 $('lang').onchange=e=>{ui.lang=e.target.value;render()};$('st').onchange=e=>{ui.st=e.target.value;render()};
-let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(list,150)};
+$('qx').onclick=()=>{$('q').value='';list();$('q').focus()};
+let tm;$('q').oninput=()=>{$('qx').hidden=!$('q').value;clearTimeout(tm);tm=setTimeout(list,150)};
 $('copy').onclick=async e=>{const b=e.currentTarget,t=shown.map(c=>`${c.fr} | ${setName(c)} | ${c.num}${qty(c)?' | x'+qty(c):''}`).join('\n');try{await navigator.clipboard.writeText(t);b.textContent=`${shown.length} cartes copiées`}catch{b.textContent='Copie refusée par le navigateur'}setTimeout(()=>b.textContent='Copier la liste affichée',2500)};
 $('bak').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('EVOLIDEX1'+JSON.stringify(own));b.textContent='Sauvegarde copiée'}catch{b.textContent='Copie refusée par le navigateur'}setTimeout(()=>b.textContent='Copier ma sauvegarde',2500)};
 $('imp').onclick=()=>{$('bmsg').textContent='';$('b').showModal()};$('bx').onclick=()=>$('b').close();
-const restore=t=>{t=t.trim();if(!t.startsWith('EVOLIDEX1'))throw 0;const o=JSON.parse(t.slice(9)),m={};for(const[k,v]of Object.entries(o)){if(!v||typeof v.q!=='object')continue;const{img:_,...x}=v;if(own[k]?.img)x.img=own[k].img;if(x.c||Object.keys(x.q).length)m[k]=x}if(Object.keys(own).length)snap();own=m;LS.set('own',own);render()};
+const restore=t=>{t=t.trim();if(!t.startsWith('EVOLIDEX1'))throw 0;const o=JSON.parse(t.slice(9)),m={};for(const[k,v]of Object.entries(o)){if(!v||typeof v.q!=='object')continue;const{img:_,...x}=v;if(x.c||Object.keys(x.q).length)m[k]=x}if(Object.keys(own).length)snap();own=m;LS.set('own',own);render()};
 $('fb').onsubmit=async e=>{e.preventDefault();try{const f=$('bfile').files[0];restore(f?await f.text():$('btxt').value);$('fb').reset();$('b').close()}catch{$('bmsg').textContent='Ce texte n’est pas une sauvegarde Évolidex complète.'}};
 $('a-sp').innerHTML=SP.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');langOpts();
 $('add').onclick=()=>{$('a-lang').value=ui.lang==='*'?cfg.langs[0]:ui.lang;if(ui.sp)$('a-sp').value=ui.sp;$('a').showModal()};$('a-x').onclick=()=>{$('a').close()};
@@ -392,7 +398,7 @@ async function getCat(force){const fs=['cards.json','sets.json','news.json'],c=a
  try{const r=await Promise.all(fs.map(f=>fetch(f,{cache:'no-cache'})));if(r.some(x=>!x.ok))throw 0;await Promise.all(r.map((x,i)=>c?.put(fs[i],x.clone()))).catch(()=>{});const j=await Promise.all(r.map(x=>x.json()));mark('cat');return j}catch(e){if(force)throw e;const o=await old().catch(()=>null);if(o)return o;throw e}}
 async function upCat(){const m=t=>$('m-cat').textContent=t;m('Mise à jour…');try{const n=base.length;[base,baseSets,news]=await getCat(true);merge();render();status();const d=base.length-n;m(d>0?`${d} carte${d>1?'s':''} en plus.`:'Le catalogue est à jour.')}catch{m('Pas de réponse')}}
 let looking=0;
-async function findPics(){if(looking){looking=0;return}looking=1;const b=$('g-pic'),m=t=>$('m-pic').textContent=t,L0=all().filter(c=>inLang(c)&&!img(c));b.textContent='Arrêter';let i=0,ok=0,ko=0;
+async function findPics(){if(looking){looking=0;return}looking=1;const b=$('g-pic'),m=t=>$('m-pic').textContent=t,L0=all().filter(c=>inLang(c));b.textContent='Arrêter';let i=0,ok=0,ko=0;
  const test=u=>new Promise(z=>{const x=new Image();x.referrerPolicy='no-referrer';const t=setTimeout(()=>z(null),15000);x.onload=()=>{clearTimeout(t);z(true)};x.onerror=()=>{clearTimeout(t);z(false)};x.src=u});
  const work=async()=>{while(looking&&i<L0.length){const c=L0[i++];let f=0;for(const u of urls(c,'low')){const v=await test(u);if(v){bad.delete(u);f=1;break}if(v===false)bad.add(u)}f?ok++:ko++;m(`${ok+ko} sur ${L0.length} vérifiées, ${ok} images trouvées`)}};
  await Promise.all([1,2,3,4,5].map(work));const end=looking;looking=0;b.textContent='Actualiser';saveBad();if(end)mark('pic');m(`${ok} images trouvées, ${ko} carte${ko>1?'s':''} sans image${end?'':' (recherche arrêtée)'}.`);render();status()}
@@ -423,13 +429,13 @@ $('c-test').onclick=async()=>{$('c-msg').textContent='Test en cours…';const t=
  try{const r=await call('fr/cards?name=Noctali');t.push(`API TCGdex : connectée, ${r.length} cartes Noctali`)}catch{t.push('API TCGdex : pas de réponse')}
  for(const[n,u]of[['Images TCGdex','https://assets.tcgdex.net/fr/sv/sv08.5/074/low.webp'],['Images Pokémon TCG API','https://images.pokemontcg.io/swsh7/95.png'],...['ja','ko','zh-tw'].map(l=>['Images officielles, '+L[l].toLowerCase(),base.find(c=>c.o?.[l])?.o[l]])])if(u)t.push(await new Promise(z=>{const i=new Image(),k=setTimeout(()=>z(n+' : pas de réponse'),12000);i.referrerPolicy='no-referrer';i.onload=()=>{clearTimeout(k);z(n+' : connectées')};i.onerror=()=>{clearTimeout(k);z(n+' : pas de réponse')};i.src=u}));
  $('c-msg').innerHTML=t.map(esc).join('<br>')};
-try{localStorage.removeItem('evoli-logo')}catch{}
+try{localStorage.removeItem('evoli-logo');indexedDB.deleteDatabase('evolidex')}catch{}
 const F=['a-sp','a-set','a-num','a-lang'];
 window.claude?.hot?.snapshot(()=>({q:$('q').value,open:$('a').open,f:F.map(i=>$(i).value)}));
 async function start(h){
  h=h||{};$('lang').value=ui.lang;$('st').value=ui.st;$('q').value=h.q||'';if(h.open){F.forEach((i,n)=>$(i).value=h.f[n]);$('a').showModal()}
  render();
- try{const[[c,s,n]]=await Promise.all([getCat(),loadShots()]);did.cat=1;
+ try{const[c,s,n]=await getCat();did.cat=1;
   base=c;baseSets=s;news=n;merge();ready=true;render();connect();tick();extras()}
  catch{$('tot').textContent='Le catalogue n’a pas pu se charger. Recharge la page.'}
 }

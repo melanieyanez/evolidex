@@ -1,5 +1,5 @@
 {
-"lire": "Compléments relevés à la main sur Bulbapedia, absents des bases ouvertes. cartes : [collection, numéro, n° Pokédex, nom français, langue ou liste de langues, finitions (facultatif)]. Une entrée déjà connue d'une base est ignorée. images : « collection numéro=collection numéro » quand deux cartes partagent la même illustration. Cartes chinoises simplifiées relevées sur 52poke.",
+"lire": "Compléments relevés à la main sur Bulbapedia, absents des bases ouvertes. cartes : [collection, numéro, n° Pokédex, nom français, langue ou liste de langues, finitions (facultatif)]. Une entrée déjà connue d'une base est ignorée. Cartes chinoises simplifiées relevées sur 52poke.",
 "sets": {
 "BW-P": {
 "name": {
@@ -216,7 +216,12 @@
 "en": "McDonald's Collection 2026"
 },
 "date": "2026-11-24",
-"tot": 15
+"tot": 15,
+"codes": [
+"MCD26",
+"M26"
+],
+"ab": "MCD26"
 },
 "BOXTOP": {
 "name": {
@@ -875,7 +880,9 @@
 "Phyllali V",
 {
 "zh-cn": "叶伊布V"
-}
+},
+null,
+"RR"
 ],
 [
 "CS4aC",
@@ -884,7 +891,9 @@
 "Phyllali VMAX",
 {
 "zh-cn": "叶伊布VMAX"
-}
+},
+null,
+"RRR"
 ],
 [
 "CS4aC",
@@ -893,7 +902,9 @@
 "Pyroli V",
 {
 "zh-cn": "火伊布V"
-}
+},
+null,
+"RR"
 ],
 [
 "CS4aC",
@@ -902,7 +913,9 @@
 "Pyroli VMAX",
 {
 "zh-cn": "火伊布VMAX"
-}
+},
+null,
+"RRR"
 ],
 [
 "CS4aC",
@@ -911,7 +924,9 @@
 "Aquali V",
 {
 "zh-cn": "水伊布V"
-}
+},
+null,
+"RR"
 ],
 [
 "CS4aC",
@@ -920,7 +935,9 @@
 "Aquali VMAX",
 {
 "zh-cn": "水伊布VMAX"
-}
+},
+null,
+"RRR"
 ],
 [
 "CS4aC",
@@ -929,7 +946,9 @@
 "Givrali V",
 {
 "zh-cn": "冰伊布V"
-}
+},
+null,
+"RR"
 ],
 [
 "CS4aC",
@@ -938,7 +957,9 @@
 "Givrali VMAX",
 {
 "zh-cn": "冰伊布VMAX"
-}
+},
+null,
+"RRR"
 ],
 [
 "CS4aC",
@@ -947,7 +968,9 @@
 "Voltali V",
 {
 "zh-cn": "雷伊布V"
-}
+},
+null,
+"RR"
 ],
 [
 "CS4aC",
@@ -956,7 +979,9 @@
 "Voltali VMAX",
 {
 "zh-cn": "雷伊布VMAX"
-}
+},
+null,
+"RRR"
 ],
 [
 "CS4aC",
@@ -965,7 +990,9 @@
 "Mentali V",
 {
 "zh-cn": "太阳伊布V"
-}
+},
+null,
+"RR"
 ],
 [
 "CS4aC",
@@ -974,7 +1001,9 @@
 "Mentali VMAX",
 {
 "zh-cn": "太阳伊布VMAX"
-}
+},
+null,
+"RRR"
 ],
 [
 "CS4aC",
@@ -983,7 +1012,9 @@
 "Nymphali V",
 {
 "zh-cn": "仙子伊布V"
-}
+},
+null,
+"RR"
 ],
 [
 "CS4aC",
@@ -992,7 +1023,9 @@
 "Nymphali VMAX",
 {
 "zh-cn": "仙子伊布VMAX"
-}
+},
+null,
+"RRR"
 ],
 [
 "CS4aC",
@@ -1001,7 +1034,9 @@
 "Noctali V",
 {
 "zh-cn": "月亮伊布V"
-}
+},
+null,
+"RR"
 ],
 [
 "CS4aC",
@@ -1010,7 +1045,9 @@
 "Noctali VMAX",
 {
 "zh-cn": "月亮伊布VMAX"
-}
+},
+null,
+"RRR"
 ],
 [
 "CS4aC",
@@ -1019,7 +1056,9 @@
 "Évoli",
 {
 "zh-cn": "伊布"
-}
+},
+null,
+"C"
 ],
 [
 "CS4aC",
@@ -1028,7 +1067,9 @@
 "Phyllali V",
 {
 "zh-cn": "叶伊布V"
-}
+},
+null,
+"SR"
 ],
 [
 "CS4aC",
@@ -1037,7 +1078,9 @@
 "Phyllali V",
 {
 "zh-cn": "叶伊布V"
-}
+},
+null,
+"SR"
 ],
 [
 "CS4aC",
@@ -1046,7 +1089,9 @@
 "Pyroli V",
 {
 "zh-cn": "火伊布V"
-}
+},
+null,
+"SR"
 ],
 [
 "CS4aC",
@@ -1055,7 +1100,9 @@
 "Pyroli V",
 {
 "zh-cn": "火伊布V"
-}
+},
+null,
+"SR"
 ],
 [
 "CS4aC",
@@ -1064,7 +1111,9 @@
 "Aquali V",
 {
 "zh-cn": "水伊布V"
-}
+},
+null,
+"SR"
 ],
 [
 "CS4aC",
@@ -1073,7 +1122,9 @@
 "Aquali V",
 {
 "zh-cn": "水伊布V"
-}
+},
+null,
+"SR"
 ],
 [
 "CS4aC",
@@ -1082,7 +1133,9 @@
 "Givrali V",
 {
 "zh-cn": "冰伊布V"
-}
+},
+null,
+"SR"
 ],
 [
 "CS4aC",
@@ -1091,7 +1144,9 @@
 "Givrali V",
 {
 "zh-cn": "冰伊布V"
-}
+},
+null,
+"SR"
 ],
 [
 "CS4aC",
@@ -1100,7 +1155,9 @@
 "Voltali V",
 {
 "zh-cn": "雷伊布V"
-}
+},
+null,
+"SR"
 ],
 [
 "CS4aC",
@@ -1109,7 +1166,9 @@
 "Voltali V",
 {
 "zh-cn": "雷伊布V"
-}
+},
+null,
+"SR"
 ],
 [
 "CS4aC",
@@ -1118,7 +1177,9 @@
 "Mentali V",
 {
 "zh-cn": "太阳伊布V"
-}
+},
+null,
+"SR"
 ],
 [
 "CS4aC",
@@ -1127,7 +1188,9 @@
 "Mentali V",
 {
 "zh-cn": "太阳伊布V"
-}
+},
+null,
+"SR"
 ],
 [
 "CS4aC",
@@ -1136,7 +1199,9 @@
 "Nymphali V",
 {
 "zh-cn": "仙子伊布V"
-}
+},
+null,
+"SR"
 ],
 [
 "CS4aC",
@@ -1145,7 +1210,9 @@
 "Nymphali V",
 {
 "zh-cn": "仙子伊布V"
-}
+},
+null,
+"SR"
 ],
 [
 "CS4aC",
@@ -1154,7 +1221,9 @@
 "Noctali V",
 {
 "zh-cn": "月亮伊布V"
-}
+},
+null,
+"SR"
 ],
 [
 "CS4aC",
@@ -1163,7 +1232,9 @@
 "Noctali V",
 {
 "zh-cn": "月亮伊布V"
-}
+},
+null,
+"SR"
 ],
 [
 "CS4aC",
@@ -1172,7 +1243,9 @@
 "Nymphali V",
 {
 "zh-cn": "仙子伊布V"
-}
+},
+null,
+"CSR"
 ],
 [
 "CS4aC",
@@ -1181,7 +1254,9 @@
 "Nymphali VMAX",
 {
 "zh-cn": "仙子伊布VMAX"
-}
+},
+null,
+"CSR"
 ],
 [
 "CS4aC",
@@ -1190,7 +1265,9 @@
 "Noctali V",
 {
 "zh-cn": "月亮伊布V"
-}
+},
+null,
+"CSR"
 ],
 [
 "CS4aC",
@@ -1199,7 +1276,9 @@
 "Noctali VMAX",
 {
 "zh-cn": "月亮伊布VMAX"
-}
+},
+null,
+"CSR"
 ],
 [
 "CS4aC",
@@ -1208,7 +1287,9 @@
 "Phyllali VMAX",
 {
 "zh-cn": "叶伊布VMAX"
-}
+},
+null,
+"HR"
 ],
 [
 "CS4aC",
@@ -1217,7 +1298,9 @@
 "Phyllali VMAX",
 {
 "zh-cn": "叶伊布VMAX"
-}
+},
+null,
+"HR"
 ],
 [
 "CS4aC",
@@ -1226,7 +1309,9 @@
 "Givrali VMAX",
 {
 "zh-cn": "冰伊布VMAX"
-}
+},
+null,
+"HR"
 ],
 [
 "CS4aC",
@@ -1235,7 +1320,9 @@
 "Givrali VMAX",
 {
 "zh-cn": "冰伊布VMAX"
-}
+},
+null,
+"HR"
 ],
 [
 "CS4aC",
@@ -1244,7 +1331,9 @@
 "Mentali VMAX",
 {
 "zh-cn": "太阳伊布VMAX"
-}
+},
+null,
+"HR"
 ],
 [
 "CS4aC",
@@ -1253,7 +1342,9 @@
 "Nymphali VMAX",
 {
 "zh-cn": "仙子伊布VMAX"
-}
+},
+null,
+"HR"
 ],
 [
 "CS4aC",
@@ -1262,7 +1353,9 @@
 "Nymphali VMAX",
 {
 "zh-cn": "仙子伊布VMAX"
-}
+},
+null,
+"HR"
 ],
 [
 "CS4aC",
@@ -1271,7 +1364,9 @@
 "Noctali VMAX",
 {
 "zh-cn": "月亮伊布VMAX"
-}
+},
+null,
+"HR"
 ],
 [
 "CS4aC",
@@ -1280,7 +1375,9 @@
 "Noctali VMAX",
 {
 "zh-cn": "月亮伊布VMAX"
-}
+},
+null,
+"HR"
 ],
 [
 "CSV9.5C",
@@ -1289,7 +1386,9 @@
 "Phyllali",
 {
 "zh-cn": "叶伊布"
-}
+},
+null,
+"U"
 ],
 [
 "CSV9.5C",
@@ -1298,7 +1397,9 @@
 "Phyllali ex",
 {
 "zh-cn": "叶伊布ex"
-}
+},
+null,
+"RR"
 ],
 [
 "CSV9.5C",
@@ -1307,7 +1408,9 @@
 "Pyroli",
 {
 "zh-cn": "火伊布"
-}
+},
+null,
+"R"
 ],
 [
 "CSV9.5C",
@@ -1316,7 +1419,9 @@
 "Pyroli ex",
 {
 "zh-cn": "火伊布ex"
-}
+},
+null,
+"RR"
 ],
 [
 "CSV9.5C",
@@ -1325,7 +1430,9 @@
 "Aquali",
 {
 "zh-cn": "水伊布"
-}
+},
+null,
+"R"
 ],
 [
 "CSV9.5C",
@@ -1334,7 +1441,9 @@
 "Aquali ex",
 {
 "zh-cn": "水伊布ex"
-}
+},
+null,
+"RR"
 ],
 [
 "CSV9.5C",
@@ -1343,7 +1452,9 @@
 "Givrali",
 {
 "zh-cn": "冰伊布"
-}
+},
+null,
+"U"
 ],
 [
 "CSV9.5C",
@@ -1352,7 +1463,9 @@
 "Givrali ex",
 {
 "zh-cn": "冰伊布ex"
-}
+},
+null,
+"RR"
 ],
 [
 "CSV9.5C",
@@ -1361,7 +1474,9 @@
 "Voltali",
 {
 "zh-cn": "雷伊布"
-}
+},
+null,
+"R"
 ],
 [
 "CSV9.5C",
@@ -1370,7 +1485,9 @@
 "Voltali ex",
 {
 "zh-cn": "雷伊布ex"
-}
+},
+null,
+"RR"
 ],
 [
 "CSV9.5C",
@@ -1379,7 +1496,9 @@
 "Mentali",
 {
 "zh-cn": "太阳伊布"
-}
+},
+null,
+"U"
 ],
 [
 "CSV9.5C",
@@ -1388,7 +1507,9 @@
 "Mentali ex",
 {
 "zh-cn": "太阳伊布ex"
-}
+},
+null,
+"RR"
 ],
 [
 "CSV9.5C",
@@ -1397,7 +1518,9 @@
 "Nymphali",
 {
 "zh-cn": "仙子伊布"
-}
+},
+null,
+"U"
 ],
 [
 "CSV9.5C",
@@ -1406,7 +1529,9 @@
 "Nymphali ex",
 {
 "zh-cn": "仙子伊布ex"
-}
+},
+null,
+"RR"
 ],
 [
 "CSV9.5C",
@@ -1415,7 +1540,9 @@
 "Noctali",
 {
 "zh-cn": "月亮伊布"
-}
+},
+null,
+"U"
 ],
 [
 "CSV9.5C",
@@ -1424,7 +1551,9 @@
 "Noctali ex",
 {
 "zh-cn": "月亮伊布ex"
-}
+},
+null,
+"RR"
 ],
 [
 "CSV9.5C",
@@ -1433,7 +1562,9 @@
 "Évoli",
 {
 "zh-cn": "伊布"
-}
+},
+null,
+"C"
 ],
 [
 "CSV9.5C",
@@ -1442,7 +1573,9 @@
 "Évoli ex",
 {
 "zh-cn": "伊布ex"
-}
+},
+null,
+"RR"
 ],
 [
 "CSV9.5C",
@@ -1451,7 +1584,9 @@
 "Phyllali ex",
 {
 "zh-cn": "叶伊布ex"
-}
+},
+null,
+"SAR"
 ],
 [
 "CSV9.5C",
@@ -1460,7 +1595,9 @@
 "Pyroli ex",
 {
 "zh-cn": "火伊布ex"
-}
+},
+null,
+"SAR"
 ],
 [
 "CSV9.5C",
@@ -1469,7 +1606,9 @@
 "Aquali ex",
 {
 "zh-cn": "水伊布ex"
-}
+},
+null,
+"SAR"
 ],
 [
 "CSV9.5C",
@@ -1478,7 +1617,9 @@
 "Givrali ex",
 {
 "zh-cn": "冰伊布ex"
-}
+},
+null,
+"SAR"
 ],
 [
 "CSV9.5C",
@@ -1487,7 +1628,9 @@
 "Voltali ex",
 {
 "zh-cn": "雷伊布ex"
-}
+},
+null,
+"SAR"
 ],
 [
 "CSV9.5C",
@@ -1496,7 +1639,9 @@
 "Mentali ex",
 {
 "zh-cn": "太阳伊布ex"
-}
+},
+null,
+"SAR"
 ],
 [
 "CSV9.5C",
@@ -1505,7 +1650,9 @@
 "Nymphali ex",
 {
 "zh-cn": "仙子伊布ex"
-}
+},
+null,
+"SAR"
 ],
 [
 "CSV9.5C",
@@ -1514,7 +1661,9 @@
 "Nymphali ex",
 {
 "zh-cn": "仙子伊布ex"
-}
+},
+null,
+"SAR"
 ],
 [
 "CSV9.5C",
@@ -1523,7 +1672,9 @@
 "Noctali ex",
 {
 "zh-cn": "月亮伊布ex"
-}
+},
+null,
+"SAR"
 ],
 [
 "CSV9.5C",
@@ -1532,7 +1683,9 @@
 "Évoli ex",
 {
 "zh-cn": "伊布ex"
-}
+},
+null,
+"SAR"
 ],
 [
 "CSV9.5C",
@@ -1541,7 +1694,9 @@
 "Évoli ex",
 {
 "zh-cn": "伊布ex"
-}
+},
+null,
+"SAR"
 ],
 [
 "CSM1aC",
@@ -1550,7 +1705,9 @@
 "Évoli",
 {
 "zh-cn": "伊布"
-}
+},
+null,
+"C"
 ],
 [
 "CSM1aC",
@@ -1559,7 +1716,9 @@
 "Mentali GX",
 {
 "zh-cn": "太阳伊布GX"
-}
+},
+null,
+"SR"
 ],
 [
 "CSM1aC",
@@ -1568,7 +1727,9 @@
 "Mentali GX",
 {
 "zh-cn": "太阳伊布GX"
-}
+},
+null,
+"SSR"
 ],
 [
 "CSM1cC",
@@ -1577,7 +1738,9 @@
 "Givrali GX",
 {
 "zh-cn": "冰伊布GX"
-}
+},
+null,
+"RR"
 ],
 [
 "CSM1cC",
@@ -1586,7 +1749,9 @@
 "Nymphali",
 {
 "zh-cn": "仙子伊布"
-}
+},
+null,
+"U"
 ],
 [
 "CSM1cC",
@@ -1595,7 +1760,9 @@
 "Nymphali GX",
 {
 "zh-cn": "仙子伊布GX"
-}
+},
+null,
+"RR"
 ],
 [
 "CSM1cC",
@@ -1604,7 +1771,9 @@
 "Évoli",
 {
 "zh-cn": "伊布"
-}
+},
+null,
+"C"
 ],
 [
 "CSM1cC",
@@ -1613,7 +1782,9 @@
 "Évoli",
 {
 "zh-cn": "伊布"
-}
+},
+null,
+"S"
 ],
 [
 "CSM1cC",
@@ -1622,7 +1793,9 @@
 "Givrali GX",
 {
 "zh-cn": "冰伊布GX"
-}
+},
+null,
+"SR"
 ],
 [
 "CSM1cC",
@@ -1631,7 +1804,9 @@
 "Nymphali GX",
 {
 "zh-cn": "仙子伊布GX"
-}
+},
+null,
+"SR"
 ],
 [
 "CSM1cC",
@@ -1640,7 +1815,9 @@
 "Givrali GX",
 {
 "zh-cn": "冰伊布GX"
-}
+},
+null,
+"SSR"
 ],
 [
 "CSM1cC",
@@ -1649,7 +1826,9 @@
 "Nymphali GX",
 {
 "zh-cn": "仙子伊布GX"
-}
+},
+null,
+"SSR"
 ],
 [
 "CS2.5C",
@@ -1658,7 +1837,9 @@
 "Pyroli",
 {
 "zh-cn": "火伊布"
-}
+},
+null,
+"U"
 ],
 [
 "CS2.5C",
@@ -1667,7 +1848,9 @@
 "Aquali",
 {
 "zh-cn": "水伊布"
-}
+},
+null,
+"U"
 ],
 [
 "CS2.5C",
@@ -1676,7 +1859,9 @@
 "Voltali",
 {
 "zh-cn": "雷伊布"
-}
+},
+null,
+"U"
 ],
 [
 "CS2.5C",
@@ -1685,7 +1870,9 @@
 "Évoli",
 {
 "zh-cn": "伊布"
-}
+},
+null,
+"C"
 ],
 [
 "CS6.5C",
@@ -1694,7 +1881,9 @@
 "Phyllali",
 {
 "zh-cn": "叶伊布"
-}
+},
+null,
+"U"
 ],
 [
 "CS6.5C",
@@ -1703,7 +1892,9 @@
 "Givrali",
 {
 "zh-cn": "冰伊布"
-}
+},
+null,
+"U"
 ],
 [
 "CS6.5C",
@@ -1712,7 +1903,9 @@
 "Évoli",
 {
 "zh-cn": "伊布"
-}
+},
+null,
+"C"
 ],
 [
 "CSV8C",
@@ -1721,7 +1914,9 @@
 "Nymphali",
 {
 "zh-cn": "仙子伊布"
-}
+},
+null,
+"U"
 ],
 [
 "CSV8C",
@@ -1730,7 +1925,9 @@
 "Évoli",
 {
 "zh-cn": "伊布"
-}
+},
+null,
+"C"
 ],
 [
 "CSV7C",
@@ -1739,7 +1936,9 @@
 "Phyllali",
 {
 "zh-cn": "叶伊布"
-}
+},
+null,
+"U"
 ],
 [
 "CSV7C",
@@ -1748,7 +1947,9 @@
 "Givrali",
 {
 "zh-cn": "冰伊布"
-}
+},
+null,
+"U"
 ],
 [
 "CSV7C",
@@ -1757,7 +1958,9 @@
 "Évoli",
 {
 "zh-cn": "伊布"
-}
+},
+null,
+"C"
 ],
 [
 "CSV4C",
@@ -1766,7 +1969,9 @@
 "Mentali",
 {
 "zh-cn": "太阳伊布"
-}
+},
+null,
+"U"
 ],
 [
 "CSV4C",
@@ -1775,7 +1980,9 @@
 "Noctali",
 {
 "zh-cn": "月亮伊布"
-}
+},
+null,
+"U"
 ],
 [
 "CSV4C",
@@ -1784,7 +1991,9 @@
 "Évoli",
 {
 "zh-cn": "伊布"
-}
+},
+null,
+"C"
 ],
 [
 "151C",
@@ -1793,7 +2002,9 @@
 "Évoli",
 {
 "zh-cn": "伊布"
-}
+},
+null,
+"C"
 ],
 [
 "151C",
@@ -1802,7 +2013,9 @@
 "Aquali",
 {
 "zh-cn": "水伊布"
-}
+},
+null,
+"R"
 ],
 [
 "151C",
@@ -1811,7 +2024,9 @@
 "Voltali",
 {
 "zh-cn": "雷伊布"
-}
+},
+null,
+"R"
 ],
 [
 "151C",
@@ -1820,7 +2035,9 @@
 "Pyroli",
 {
 "zh-cn": "火伊布"
-}
+},
+null,
+"R"
 ],
 [
 "CSHC",
@@ -1975,203 +2192,5 @@
 "zh-cn": "伊布GX"
 }
 ]
-],
-"images": [
-"CS4aC 008=S6a 2",
-"CS4aC 009=S6a 3",
-"CS4aC 020=S6a 11",
-"CS4aC 021=SP4 1",
-"CS4aC 026=S6a 15",
-"CS4aC 027=SP4 2",
-"CS4aC 034=S6a 24",
-"CS4aC 035=S6a 25",
-"CS4aC 048=S6a 30",
-"CS4aC 049=SP4 3",
-"CS4aC 058=S6a 35",
-"CS4aC 059=SP4 4",
-"CS4aC 068=S6a 40",
-"CS4aC 069=S6a 41",
-"CS4aC 084=S6a 47",
-"CS4aC 085=S6a 48",
-"CS4aC 111=S6a 58",
-"CS4aC 133=S6a 70",
-"CS4aC 134=S6a 71",
-"CS4aC 136=S6a 72",
-"CS4aC 137=S6a 73",
-"CS4aC 138=S6a 74",
-"CS4aC 139=S6a 75",
-"CS4aC 140=S6a 76",
-"CS4aC 141=S6a 77",
-"CS4aC 143=S6a 78",
-"CS4aC 144=S6a 79",
-"CS4aC 145=S6a 80",
-"CS4aC 146=S6a 81",
-"CS4aC 147=S6a 82",
-"CS4aC 148=S6a 83",
-"CS4aC 151=S6a 84",
-"CS4aC 152=S6a 85",
-"CS4aC 160=S8b 231",
-"CS4aC 161=S8b 232",
-"CS4aC 162=S8b 244",
-"CS4aC 163=S8b 245",
-"CS4aC 165=S6a 88",
-"CS4aC 166=S6a 89",
-"CS4aC 167=S6a 90",
-"CS4aC 168=S6a 91",
-"CS4aC 169=swsh8 270",
-"CS4aC 170=S6a 92",
-"CS4aC 171=S6a 93",
-"CS4aC 172=S6a 94",
-"CS4aC 173=S6a 95",
-"CSV9.5C 005=SV8a 2",
-"CSV9.5C 006=SV8a 3",
-"CSV9.5C 022=SV8a 21",
-"CSV9.5C 023=SV8a 22",
-"CSV9.5C 035=SV8a 30",
-"CSV9.5C 036=SV8a 31",
-"CSV9.5C 046=SV8a 40",
-"CSV9.5C 047=SV8a 41",
-"CSV9.5C 057=SV8a 51",
-"CSV9.5C 058=SV8a 52",
-"CSV9.5C 067=SV8a 62",
-"CSV9.5C 068=SV8a 63",
-"CSV9.5C 075=SV8a 68",
-"CSV9.5C 076=SV8a 69",
-"CSV9.5C 103=SV8a 92",
-"CSV9.5C 104=SV8a 93",
-"CSV9.5C 139=SV8a 125",
-"CSV9.5C 140=SV8a 126",
-"CSV9.5C 221=SV8a 200",
-"CSV9.5C 223=SV8a 202",
-"CSV9.5C 226=SV8a 205",
-"CSV9.5C 227=SV8a 206",
-"CSV9.5C 230=SV8a 209",
-"CSV9.5C 232=SV8a 211",
-"CSV9.5C 233=SV8a 212",
-"CSV9.5C 234=SV8a 212",
-"CSV9.5C 239=SV8a 217",
-"CSV9.5C 245=SV8a 223",
-"CSV9.5C 246=SV8a 224",
-"CSM1aC 109=SM1S 44",
-"CSM1aC 172=SM1S 62",
-"CSM1aC 195=SM1S 68",
-"CSM1cC 026=SM5M 11",
-"CSM1cC 082=SM6 61",
-"CSM1cC 083=SM1p 40",
-"CSM1cC 101=SM5M 46",
-"CSM1cC 166=SM1M 48",
-"CSM1cC 171=SM5M 67",
-"CSM1cC 179=SM1p 57",
-"CSM1cC 193=SM5M 73",
-"CSM1cC 200=SM1p 64",
-"CS2.5C 005=S4 13",
-"CS2.5C 010=S4 17",
-"CS2.5C 014=S4 34",
-"CS2.5C 040=S4 83",
-"CS6.5C 006=S10D 3",
-"CS6.5C 019=S10P 21",
-"CS6.5C 056=S10D 52",
-"CSV8C 087=SV6a 22",
-"CSV8C 166=SV6a 50",
-"CSV7C 020=SV5a 6",
-"CSV7C 061=SV5a 21",
-"CSV7C 157=SV5a 50",
-"CSV4C 048=SV3 46",
-"CSV4C 076=SV3 70",
-"CSV4C 103=SV3 91",
-"151C 133=SV2a 133",
-"151C 134=SV2a 134",
-"151C 135=SV2a 135",
-"151C 136=SV2a 136",
-"CSHC 001=S6a 11",
-"CSHC 002=SP4 1",
-"CSHC 003=SP4 1",
-"CSHC 004=S6a 15",
-"CSHC 005=SP4 2",
-"CSHC 006=SP4 2",
-"CSHC 007=S6a 30",
-"CSHC 008=SP4 3",
-"CSHC 009=SP4 3",
-"CSMYC 001=SM8b 206",
-"CSMYC 002=SM8b 27",
-"CSMYC 003=SM8b 220",
-"CSMYC 004=SM8b 229",
-"CSMYC 005=SM8b 238",
-"CSMYC 006=SMI 17",
-"CSMYC 007=SMI 18",
-"CSMYC 008=SMI 19",
-"E2 58=ecard2 75",
-"E2 46=ecard2 H9",
-"E2 45=ecard2 11",
-"E2 68=ecard2 H29",
-"E2 67=ecard2 41",
-"E4 65=ecard3 54",
-"E4 27=ecard3 H31",
-"E4 26=ecard3 33",
-"E4 37=ecard3 H12",
-"E4 36=ecard3 13",
-"E4 17=ecard3 H7",
-"E4 16=ecard3 8",
-"E4 72=ecard3 H30",
-"E4 71=ecard3 32",
-"ADV4 54=ex2 63",
-"ADV4 22=ex2 25",
-"ADV4 37=ex2 6",
-"ADV4 15=ex2 5",
-"ADV4 40=ex2 16",
-"ADV4 62=ex2 24",
-"PCG4 79=ex10 55",
-"PCG4 25=ex10 19",
-"PCG4 34=ex10 8",
-"PCG4 13=ex10 5",
-"PCG4 41=ex10 102",
-"PCG4 91=ex10 112",
-"PCG6 73=ex11 68",
-"PCG6 30=ex11 18",
-"PCG6 38=ex11 7",
-"PCG6 18=ex11 5",
-"PCG6 49=ex11 4",
-"PCG6 69=ex11 17",
-"PCG-P 111=pop3 13",
-"PCG-P 104=pop3 6",
-"PCG-P 106=pop3 3",
-"PCG-P 102=pop3 2",
-"PLAY 22=ex16 102",
-"PLAY 23=ex16 101",
-"PLAY 24=ex16 100",
-"PLAY 25=pop5 16",
-"PLAY 26=pop5 17",
-"HOLON-F 7=ex11 69",
-"HOLON-W 7=ex11 69",
-"HOLON-L 7=ex11 69",
-"HOLON-F 4=ex11 108",
-"HOLON-W 3=ex11 110",
-"HOLON-L 4=ex11 109",
-"S6a 88=swsh7 204",
-"S6a 89=swsh7 205",
-"S6a 90=swsh7 208",
-"S6a 91=swsh7 209",
-"S6a 92=swsh7 211",
-"S6a 93=swsh7 212",
-"S6a 94=swsh7 214",
-"S6a 95=swsh7 215",
-"SM1S 68=sm1 152",
-"SM1M 69=sm1 154",
-"SM5S 73=sm5 157",
-"SM5M 73=sm5 159",
-"SM1p 64=sm2 158",
-"SM9a 67=sm10 225",
-"SM9 115=sm9 191",
-"MCD26 13=sv06.5 50",
-"BOXTOP 6=ecard2 11",
-"svp 176=sv08.5 60",
-"xya 28a=g1 28"
-],
-"parEspece": {
-"neo2-ja": "neo2",
-"neo4-ja": "neo4",
-"PMCG2": "base2",
-"PMCG4": "base5",
-"PMCG5": "gym2"
-}
+]
 }
