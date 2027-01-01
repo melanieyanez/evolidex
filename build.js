@@ -1,7 +1,7 @@
 // Régénère cards.json et sets.json à partir de deux bases ouvertes (licence MIT) et de extra.json.
-// bun build.js <tcgdex/cards-database> <type-null/PTCG-database> <dossier de sortie avec l'ancien cards.json et extra.json> <AAAA-MM-JJ>
+// bun build.js <tcgdex/cards-database> <type-null/PTCG-database> <dossier de sortie avec l'ancien cards.json et extra.json> <AAAA-MM-JJ> [PokemonTCG/pokemon-tcg-data]
 import fs from "fs"; import path from "path";
-const [R, P, OUT, TODAY] = process.argv.slice(2).map((x, i) => i < 3 ? path.resolve(x) : x);
+const [R, P, OUT, TODAY, E] = process.argv.slice(2).map((x, i) => i !== 3 ? path.resolve(x) : x);
 const SP = [
  [134, "Aquali", "シャワーズ", /vaporeon|aquali|シャワーズ|샤미드|水伊布|水精靈|ชาวเวอร์ส/i],
  [135, "Voltali", "サンダース", /jolteon|voltali|サンダース|쥬피썬더|雷伊布|雷精靈|ธันเดอร์ส/i],
@@ -71,9 +71,10 @@ for (const [dir, l] of [["jp", "ja"], ["ko", "ko"], ["tc", "zh-tw"]]) for (const
  if (!set) { set = `${d.replace(/ F$/, "")}-${l}`; if (!sets.has(set)) { sets.set(set, { id: set, tid: "", name: { [l]: j.set_full_name || d }, langs: [l], date: "", dates: {}, serie: "", asia: true }); } }
  if (!sets.has(set)) sets.set(set, { id: set, tid: "", name: { fr: "Promos " + set }, langs: [], date: "", dates: {}, serie: "", asia: true });
  const S = sets.get(set); if (!S.name[l] && j.set_full_name && !pro && code !== "dppromo" && set !== "SMI" && set !== "SMM" && set !== "SD") S.name[l] = j.set_full_name;
+ if (!S.tot && /^\d+$/.test(tot)) S.tot = +tot;
  const num = j.number ? String(j.number).replace(/\s/g, "") : "Niv. X", P_ = /-P$/.test(set), k = set + "|" + nn(num) + (P_ ? "|" + l : ""), e = idx.get(k);
- if (e && e.sp === x) { if (!e.names[l]) e.names[l] = name; if (!e.langs.includes(l)) e.langs.push(l); if (l === "ja" && !e.u) e.u = j.url; continue; }
- const info = { u: j.url, ill: [].concat(j.author || []).join(", "), hp: +j.hp || undefined, ty: j.types?.[0], at: [...(j.abilities || []).map(a => [a.name, ""]), ...(j.attacks || []).map(a => [a.name, dmg(a.damage)])].filter(a => a[0]) };
+ if (e && e.sp === x) { if (/^https:/.test(j.img || "")) (e.o ??= {})[l] ??= j.img; if (!e.names[l]) e.names[l] = name; if (!e.langs.includes(l)) e.langs.push(l); if (l === "ja" && !e.u) e.u = j.url; continue; }
+ const info = { u: j.url, o: /^https:/.test(j.img || "") ? { [l]: j.img } : undefined, ill: [].concat(j.author || []).join(", "), hp: +j.hp || undefined, ty: j.types?.[0], at: [...(j.abilities || []).map(a => [a.name, ""]), ...(j.attacks || []).map(a => [a.name, dmg(a.damage)])].filter(a => a[0]) };
  push(j.number ? `${set}-${num}${P_ || e ? "-" + l : ""}` : `${set}-${l}-${x}`, set, num, x, { [l]: name }, [l], info);
 }
 // Images françaises existant chez TCGdex
@@ -81,7 +82,15 @@ for (const d of fs.readdirSync(`${P}/data_fr`)) for (const f of fs.readdirSync(`
  try { const j = JSON.parse(t), e = idx.get(d + "|" + nn(j.number)); if (e && /^https:\/\/assets\.tcgdex\.net\//.test(j.img || "")) e.im = j.img; } catch {} }
 // 3. Compléments manuels
 for (const [set, num, x, fr, ll, v] of extra.cartes) { const la = [].concat(ll), l = la[0]; if (!sets.has(set)) { failed++; continue; } if (idx.has(set + "|" + nn(num) + (/-P$/.test(set) ? "|" + l : ""))) continue; push(`${set}-${num}${/-P$/.test(set) ? "-" + l : ""}${num === "s.n." ? "-" + x : ""}`.replace(/É/g, "E"), set, num, x, l === "ja" ? { ja: "" } : la.length > 1 ? { fr } : {}, la, { v }, fr); }
+const used0 = new Set(cards.map(c => c.set));
 for (const c of cards) for (const l in c.names) if (!c.names[l]) delete c.names[l];
+{ const c = cards.find(c => c.id === "cel25cc-CC015"); if (c) c.pn = "17/17"; }   // numéro imprimé différent de celui de la base
+// 4. Images anglaises de la base Pokémon TCG (facultatif : repris de l'ancien catalogue si elle n'est plus là)
+if (E && fs.existsSync(E + "/sets/en.json")) { const nm = s => s.toLowerCase().replace(/^hs—/, "").replace(/[^a-z0-9]/g, ""), es = JSON.parse(fs.readFileSync(E + "/sets/en.json", "utf8")), by = new Map(es.map(s => [nm(s.name), s.id]));
+ const FIX = { smp: "smp", swshp: "swshp", bwp: "bwp", xyp: "xyp", svp: "svp", basep: "basep", mep: "mep", fut2020: "fut20", cel25cc: "cel25c", "swsh12.5gg": "swsh12pt5gg", swsh9tg: "swsh9tg", sma: "sma", "tk-xy-sy": "tk2b" };
+ for (const s of sets.values()) { if (s.asia || !used0.has(s.id)) continue; const id = es.some(x => x.id === FIX[s.id]) ? FIX[s.id] : by.get(nm(s.name.en || "")); if (!id || !fs.existsSync(`${E}/cards/en/${id}.json`)) continue;
+  const m = new Map(JSON.parse(fs.readFileSync(`${E}/cards/en/${id}.json`, "utf8")).map(c => [nn(c.number), c])); for (const c of cards) if (c.set === s.id) { const y = m.get(nn((c.pn || c.num).split("/")[0])); if (y && byName(y.name) === c.sp && y.images?.small) c.e = y.images.small.replace("https://images.pokemontcg.io/", "").replace(/\.png$/, ""); } } }
+else if (old) for (const c of cards) { const e = old.get(c.id)?.e; if (e) c.e = e; }
 
 if (old) for (const c of cards) { const p = old.get(c.id), a = p ? p.add : TODAY; if (a) c.add = a; }
 if (new Set(cards.map(c => c.id)).size !== cards.length) throw Error("identifiants en double : " + cards.map(c => c.id).filter((x, i, a) => a.indexOf(x) !== i));
