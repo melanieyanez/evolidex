@@ -57,7 +57,7 @@ for (const root of ["data", "data-asia"]) {
    if (x) push(`${c.set.id}-${num}`, s.id, num, x, c.name, [...new Set([...Object.keys(c.name), ...s.langs])], info); }
  }
 }
-for (const [id, s] of Object.entries(extra.sets)) { const o = sets.get(id); sets.set(id, { id, tid: id, langs: [], dates: {}, serie: "", asia: id !== "BOXTOP", ...o, name: { ...(o?.name || {}), ...s.name }, date: s.date || o?.date || "" }); }
+for (const [id, s] of Object.entries(extra.sets)) { const o = sets.get(id); sets.set(id, { id, tid: id, langs: [], dates: {}, serie: "", asia: !/^(BOXTOP|MCD)/.test(id), ...o, ...(s.tot ? { tot: s.tot } : {}), name: { ...(o?.name || {}), ...s.name }, date: s.date || o?.date || "" }); }
 
 // 2. Catalogues officiels japonais, coréen et chinois traditionnel (PTCG-database)
 const MAP = { "bw4-b": "BW4", "bw8-brf": "BW8a", "bw8-brn": "BW8b", bw8s: "BW8a", bw8v: "BW8b", bwp: "BW-P", dpp: "DP-P", lp: "L-P", xyp: "XY-P", smp: "SM-P", "dpt2-b": "Pt2", "l2-b": "L2", "xy10-b": "XY10", "xy7-b": "XY7", "xy9-b": "XY9", wcp: "PCG10", bgr: "BKR", bgz: "BKZ", sm1plus: "SM1p", sm4plus: "SM4p", smxy: "XY", as6dout: "AS6D" };
@@ -80,7 +80,7 @@ for (const [dir, l] of [["jp", "ja"], ["ko", "ko"], ["tc", "zh-tw"]]) for (const
 for (const d of fs.readdirSync(`${P}/data_fr`)) for (const f of fs.readdirSync(`${P}/data_fr/${d}`)) { const t = fs.readFileSync(`${P}/data_fr/${d}/${f}`, "utf8"); if (!SP.some(s => s[3].test(t))) continue;
  try { const j = JSON.parse(t), e = idx.get(d + "|" + nn(j.number)); if (e && /^https:\/\/assets\.tcgdex\.net\//.test(j.img || "")) e.im = j.img; } catch {} }
 // 3. Compléments manuels
-for (const [set, num, x, fr, l] of extra.cartes) { if (!sets.has(set)) { failed++; continue; } if (idx.has(set + "|" + nn(num) + (/-P$/.test(set) ? "|" + l : ""))) continue; push(`${set}-${num}${/-P$/.test(set) ? "-" + l : ""}${num === "s.n." ? "-" + x : ""}`.replace(/É/g, "E"), set, num, x, l === "ja" ? { ja: "" } : {}, [l], {}, fr); }
+for (const [set, num, x, fr, ll, v] of extra.cartes) { const la = [].concat(ll), l = la[0]; if (!sets.has(set)) { failed++; continue; } if (idx.has(set + "|" + nn(num) + (/-P$/.test(set) ? "|" + l : ""))) continue; push(`${set}-${num}${/-P$/.test(set) ? "-" + l : ""}${num === "s.n." ? "-" + x : ""}`.replace(/É/g, "E"), set, num, x, l === "ja" ? { ja: "" } : la.length > 1 ? { fr } : {}, la, { v }, fr); }
 for (const c of cards) for (const l in c.names) if (!c.names[l]) delete c.names[l];
 
 if (old) for (const c of cards) { const p = old.get(c.id), a = p ? p.add : TODAY; if (a) c.add = a; }

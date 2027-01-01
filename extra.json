@@ -1,5 +1,5 @@
 {
-"lire": "Compléments relevés à la main sur Bulbapedia, absents des bases ouvertes. cartes : [collection, numéro, n° Pokédex, nom français, langue]. Une entrée déjà connue d'une base est ignorée.",
+"lire": "Compléments relevés à la main sur Bulbapedia, absents des bases ouvertes. cartes : [collection, numéro, n° Pokédex, nom français, langue ou liste de langues, finitions (facultatif)]. Une entrée déjà connue d'une base est ignorée.",
 "sets": {
 "BW-P": {
 "name": {
@@ -212,9 +212,11 @@
 },
 "MCD26": {
 "name": {
-"fr": "McDonald’s 2026 (Japon)"
+"fr": "Collection McDonald’s 2026",
+"en": "McDonald's Collection 2026"
 },
-"date": "2026"
+"date": "2026-11-24",
+"tot": 15
 },
 "BOXTOP": {
 "name": {
@@ -750,13 +752,6 @@
 "ja"
 ],
 [
-"MCD26",
-"013",
-133,
-"Évoli",
-"ja"
-],
-[
 "BOXTOP",
 "6",
 196,
@@ -776,6 +771,78 @@
 700,
 "Nymphali GX",
 "en"
+],
+[
+"MCD26",
+"013",
+133,
+"Évoli",
+[
+"fr",
+"en",
+"es",
+"de",
+"it"
+],
+[
+"normal"
+]
+],
+[
+"S6a",
+"088",
+470,
+"Phyllali VMAX",
+"ja"
+],
+[
+"S6a",
+"089",
+470,
+"Phyllali VMAX",
+"ja"
+],
+[
+"S6a",
+"090",
+471,
+"Givrali VMAX",
+"ja"
+],
+[
+"S6a",
+"091",
+471,
+"Givrali VMAX",
+"ja"
+],
+[
+"S6a",
+"092",
+700,
+"Nymphali VMAX",
+"ja"
+],
+[
+"S6a",
+"093",
+700,
+"Nymphali VMAX",
+"ja"
+],
+[
+"S6a",
+"094",
+197,
+"Noctali VMAX",
+"ja"
+],
+[
+"S6a",
+"095",
+197,
+"Noctali VMAX",
+"ja"
 ]
 ]
 }
