@@ -18,7 +18,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid #2f8fd0;outline-offset:2p
 </style></head><body>
 <style>
 header{background:var(--brown);color:#fff;padding-block:18px 16px}
-h1{font-size:36px;line-height:1.05;font-weight:800;margin:0 0 14px;display:flex;align-items:center;gap:12px}#logo{width:64px;height:64px;flex:none}
+h1{font-size:36px;line-height:1.05;font-weight:800;margin:0 0 14px;display:flex;align-items:center;gap:12px}#gear{margin-inline-start:auto;width:48px;height:48px;padding:0;border:0;background:#ffffff1c;color:#fff;display:grid;place-items:center}#gear svg{width:26px;height:26px}#logo{width:64px;height:64px;flex:none}
 #prog{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
 #prog button{min-height:64px;padding:4px 0;border:0;background:#ffffff1c;color:#fff;border-radius:10px;font-size:13px;display:grid;place-items:center;align-content:center;gap:3px}
 #prog button[aria-pressed=true]{background:#fff;color:#2a1a0f}
@@ -29,7 +29,7 @@ h1{font-size:36px;line-height:1.05;font-weight:800;margin:0 0 14px;display:flex;
 nav{display:flex;gap:8px;padding-block:12px}
 nav button{flex:1;font-weight:600}nav button[aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:#fff}
 </style>
-<header><div class="w"><h1><svg id="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 31C23 24 23 10 32 4c9 6 9 20 0 27z" fill="#1f77b8" transform="rotate(0 32 32)"/><path d="M32 31C23 24 23 10 32 4c9 6 9 20 0 27z" fill="#f5c518" transform="rotate(45 32 32)"/><path d="M32 31C23 24 23 10 32 4c9 6 9 20 0 27z" fill="#c9410f" transform="rotate(90 32 32)"/><path d="M32 31C23 24 23 10 32 4c9 6 9 20 0 27z" fill="#9a4fa3" transform="rotate(135 32 32)"/><path d="M32 31C23 24 23 10 32 4c9 6 9 20 0 27z" fill="#5a5f96" transform="rotate(180 32 32)"/><path d="M32 31C23 24 23 10 32 4c9 6 9 20 0 27z" fill="#3f7f35" transform="rotate(225 32 32)"/><path d="M32 31C23 24 23 10 32 4c9 6 9 20 0 27z" fill="#7fd0e6" transform="rotate(270 32 32)"/><path d="M32 31C23 24 23 10 32 4c9 6 9 20 0 27z" fill="#f29abb" transform="rotate(315 32 32)"/><path d="m32 20 3.500 7.600 8.300 1-6.200 5.600 1.700 8.200-7.300-4.100-7.300 4.100 1.700-8.200-6.200-5.600 8.300-1z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="29" cy="31.500" r="1.500" fill="#5f3717"/><circle cx="35" cy="31.500" r="1.500" fill="#5f3717"/><path d="M29.500 34.800q2.500 2.400 5 0" fill="none" stroke="#5f3717" stroke-width="1.400" stroke-linecap="round"/></svg>Évolidex</h1><div id="prog"></div><p id="tot" aria-live="polite">Chargement des cartes…</p><p id="sync"></p></div></header>
+<header><div class="w"><h1><svg id="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 31C23 24 23 10 32 4c9 6 9 20 0 27z" fill="#1f77b8" transform="rotate(0 32 32)"/><path d="M32 31C23 24 23 10 32 4c9 6 9 20 0 27z" fill="#f5c518" transform="rotate(45 32 32)"/><path d="M32 31C23 24 23 10 32 4c9 6 9 20 0 27z" fill="#c9410f" transform="rotate(90 32 32)"/><path d="M32 31C23 24 23 10 32 4c9 6 9 20 0 27z" fill="#9a4fa3" transform="rotate(135 32 32)"/><path d="M32 31C23 24 23 10 32 4c9 6 9 20 0 27z" fill="#5a5f96" transform="rotate(180 32 32)"/><path d="M32 31C23 24 23 10 32 4c9 6 9 20 0 27z" fill="#3f7f35" transform="rotate(225 32 32)"/><path d="M32 31C23 24 23 10 32 4c9 6 9 20 0 27z" fill="#7fd0e6" transform="rotate(270 32 32)"/><path d="M32 31C23 24 23 10 32 4c9 6 9 20 0 27z" fill="#f29abb" transform="rotate(315 32 32)"/><path d="m32 20 3.500 7.600 8.300 1-6.200 5.600 1.700 8.200-7.300-4.100-7.300 4.100 1.700-8.200-6.200-5.600 8.300-1z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="29" cy="31.500" r="1.500" fill="#5f3717"/><circle cx="35" cy="31.500" r="1.500" fill="#5f3717"/><path d="M29.500 34.800q2.500 2.400 5 0" fill="none" stroke="#5f3717" stroke-width="1.400" stroke-linecap="round"/></svg>Évolidex<button id="gear" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></h1><div id="prog"></div><p id="tot" aria-live="polite">Chargement des cartes…</p><p id="sync"></p></div></header>
 <div class="w"><label id="scanb" class="scan" hidden>Scanner une carte<input id="scan" type="file" accept="image/*"></label></div>
 <nav class="w" aria-label="Affichage"><button id="t-set">Collection</button><button id="t-sp">Espèce</button><button id="t-news">Sorties</button></nav>
 <style>
@@ -59,10 +59,12 @@ h2 small{font-size:14px;font-weight:400;color:var(--mut);flex:none}
 </style>
 <main class="w">
 <div id="tools"><input id="q" type="search" placeholder="Nom, numéro, collection…" aria-label="Rechercher"><select id="lang" aria-label="Langue"></select><select id="st" aria-label="Possession"><option value="">Toutes les cartes</option><option value="1">Je l’ai</option><option value="0">Il me manque</option><option value="f">Finitions à compléter</option></select></div>
-<div id="list"></div><div id="news" hidden></div>
+<div id="due" hidden><p><b>C’est l’heure de ta sauvegarde.</b> Garde une copie hors de l’app.</p><button id="due-s">Enregistrer le fichier</button><button id="due-x">Plus tard</button></div><div id="list"></div><div id="news" hidden></div>
 <div class="end"><button id="add">Ajouter une carte absente</button><button id="copy">Copier la liste affichée</button><button id="bak">Copier ma sauvegarde</button><button id="imp">Importer une sauvegarde</button><p>Catalogue depuis 1996 : bases ouvertes TCGdex et PTCG-database, compléments Bulbapedia, hors cartes numériques Pocket. Le chinois simplifié est incomplet. Images servies par TCGdex. Application personnelle, sans lien avec Nintendo ou The Pokémon Company.</p></div>
 </main>
 <style>
+#due{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft)}#due p{margin:0 0 10px}#due button{margin:0 8px 0 0}
+#cfg h4{font-size:18px;margin:22px 0 6px}#cfg .r{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);padding-block:6px}#cfg .r>span{flex:1}#cfg .r small{display:block;color:var(--mut);font-size:13px}#cfg input[type=checkbox]{width:24px;height:24px;min-height:24px;flex:none;accent-color:#8a4b14}#cfg .r select,#cfg .r input[type=time]{max-width:52%}#cfg .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}#cfg .two .r{cursor:pointer}#cfg .b{margin:10px 8px 0 0}
 dialog{border:0;border-radius:20px 20px 0 0;margin:auto auto 0;width:100%;max-width:560px;max-height:88dvh;overflow:auto;background:var(--bg);color:var(--ink);padding:20px 16px 28px}
 @media(min-width:700px){dialog{margin:auto;border-radius:20px}}
 dialog::backdrop{background:#0009}dialog h3{font-size:24px;line-height:1.1;margin:0 0 4px}dialog p{margin:0 0 12px;color:var(--mut)}
@@ -77,7 +79,21 @@ dialog .go{width:100%;background:var(--brown);border-color:var(--brown);color:#f
 </style>
 <dialog id="d" aria-label="Détail de la carte"></dialog>
 <dialog id="a" aria-label="Ajouter une carte"><form id="fa"><h3>Ajouter une carte</h3><p>Pour une carte que le catalogue ne connaît pas encore.</p><label>Espèce<select id="a-sp"></select></label><label>Collection<input id="a-set" required maxlength="80"></label><label>Numéro<input id="a-num" required maxlength="20"></label><label>Langue<select id="a-lang"></select></label><button class="go">Ajouter à mon classeur</button><button type="button" id="a-x" style="width:100%;margin-top:8px">Annuler</button></form></dialog>
-<dialog id="b" aria-label="Importer une sauvegarde"><form id="fb"><h3>Importer une sauvegarde</h3><p>Colle le texte obtenu avec « Copier ma sauvegarde ». Il remplace ta collection actuelle.</p><textarea id="btxt" aria-label="Sauvegarde" required style="width:100%;height:140px;font-size:16px"></textarea><p id="bmsg" role="status"></p><button class="go">Remplacer ma collection</button><button type="button" id="bx" style="width:100%;margin-top:8px">Annuler</button></form></dialog>
+<dialog id="cfg" aria-label="Réglages"><h3>Réglages</h3>
+<h4>Langues affichées</h4><p>Une carte que tu possèdes reste visible, même dans une langue masquée.</p><div id="c-langs" class="two"></div><button class="b" id="c-all">Tout afficher</button><button class="b" id="c-fr">Français seulement</button>
+<h4>API et sources</h4>
+<div class="r"><span>Catalogue Évolidex<small id="s-cat"></small></span></div>
+<label class="r"><span>API TCGdex<small id="s-api"></small></span><input type="checkbox" id="c-api"></label>
+<label class="r"><span>Images TCGdex<small id="s-img">Gratuites, sans clé</small></span><input type="checkbox" id="c-img"></label>
+<label class="r"><span>Interroger l’API</span><select id="c-int"><option value="0">À chaque ouverture</option><option value="6">Toutes les 6 heures</option><option value="24">Chaque jour</option><option value="168">Chaque semaine</option><option value="-1">À la main</option></select></label>
+<button class="b" id="c-now">Interroger maintenant</button><button class="b" id="c-test">Tester les connexions</button><p id="c-msg" role="status" style="margin-top:10px"></p>
+<h4>Sauvegarde</h4><p>Ta collection n’existe que sur cet appareil. À l’heure choisie, l’app garde une copie interne et te propose un fichier à enregistrer.</p>
+<label class="r"><span>Fréquence</span><select id="c-bk"><option value="1">Chaque jour</option><option value="7">Chaque semaine</option><option value="0">Désactivée</option></select></label>
+<label class="r"><span>Heure</span><input type="time" id="c-bh"></label>
+<button class="b" id="c-save">Enregistrer un fichier maintenant</button><div id="c-snaps"></div><p id="c-bmsg" role="status" style="margin-top:10px"></p>
+<p style="margin-top:18px">Un iPhone ne laisse pas une app web travailler en arrière-plan. L’interrogation et la sauvegarde se font donc à la première ouverture après l’heure prévue.</p>
+<button class="go" id="c-x">Terminé</button></dialog>
+<dialog id="b" aria-label="Importer une sauvegarde"><form id="fb"><h3>Importer une sauvegarde</h3><p>Colle le texte obtenu avec « Copier ma sauvegarde ». Il remplace ta collection actuelle.</p><textarea id="btxt" aria-label="Sauvegarde" style="width:100%;height:140px;font-size:16px"></textarea><label style="display:block;margin-block:8px;font-weight:600">Ou choisis un fichier<input id="bfile" type="file" style="width:100%;padding:8px;margin-top:4px"></label><p id="bmsg" role="status"></p><button class="go">Remplacer ma collection</button><button type="button" id="bx" style="width:100%;margin-top:8px">Annuler</button></form></dialog>
 <dialog id="s" aria-label="Scan d’une carte"></dialog>
 <script>
 {
@@ -99,6 +115,9 @@ const LS={get(k,d){try{return JSON.parse(localStorage.getItem('evoli-'+k))??d}ca
 const today=new Date().toLocaleDateString('sv-SE'),days=d=>Math.round((Date.parse(d)-Date.parse(today))/864e5);
 let cards=[],sets=new Map(),news=[],ui=LS.get('ui',{}),own=LS.get('own',{}),pend=LS.get('pend',{}),col=null,assets=null,sample=null,busy=false,shown=[],ready=false;
 ui={tab:'set',lang:'fr',st:'',sp:0,...ui};
+const cfg={langs:Object.keys(L),api:true,img:true,every:24,bk:7,bh:'20:00',...LS.get('cfg',{})};cfg.langs=Object.keys(L).filter(l=>cfg.langs.includes(l));if(!cfg.langs.length)cfg.langs=['fr'];
+let live={at:0,cards:[],sets:[],skip:[],im:{},done:[],...LS.get('live',{})},base=[],baseSets=[];
+const saveCfg=()=>LS.set('cfg',cfg);if(ui.lang!=='*'&&!cfg.langs.includes(ui.lang))ui.lang=cfg.langs[0];
 const key=id=>id.replace(/\./g,'_');
 const qty=(c,l=ui.lang)=>{const q=own[key(c.id)]?.q||{};return l==='*'?Object.values(q).reduce((a,b)=>a+b,0):q[l]||0};
 // Finitions : own[..].f = {langue:{finition:quantité}} ; le reste de q est « non précisé »
@@ -109,10 +128,10 @@ const fins=(c,l=ui.lang)=>(c.v||[]).filter(v=>!v.includes('@')||v.split('@')[1].
 const fq=(c,l,v)=>{const f=own[key(c.id)]?.f||{};return l==='*'?Object.values(f).reduce((a,x)=>a+(x[v]||0),0):f[l]?.[v]||0};
 const fsum=(c,l)=>Object.values(own[key(c.id)]?.f?.[l]||{}).reduce((a,b)=>a+b,0);
 const all=()=>cards.concat(Object.entries(own).filter(([,v])=>v.c).map(([k,v])=>({id:k,set:'',num:v.c.num,sp:v.c.sp,fr:sp(v.c.sp)[1],names:{},langs:Object.keys(v.q),perso:v.c.set})));
-const bad=new Set(),urls=(c,q)=>{const s=sets.get(c.set);if(!s?.tid||!s.serie)return[];const l0=c.names[ui.lang]?ui.lang:'';return[...new Set([ui.lang==='fr'||ui.lang==='*'?c.im:'',...[...new Set([l0,'fr','en',...Object.keys(c.names)])].filter(l=>l&&c.names[l]).map(l=>`https://assets.tcgdex.net/${[l,s.serie,s.tid,c.num].map(encodeURIComponent).join('/')}/high.webp`),c.im])].filter(Boolean).map(u=>u.replace('/high.',`/${q}.`))};
+const bad=new Set(),urls=(c,q)=>{const s=sets.get(c.set);if(!cfg.img||!s?.tid||!s.serie)return[];const ok=l=>!live.done.includes(l)||live.im[c.id]?.includes(l);const l0=c.names[ui.lang]?ui.lang:'';return[...new Set([ui.lang==='fr'||ui.lang==='*'?c.im:'',...[...new Set([l0,'fr','en',...Object.keys(c.names)])].filter(l=>l&&c.names[l]&&ok(l)).map(l=>`https://assets.tcgdex.net/${[l,s.serie,s.tid,c.num].map(encodeURIComponent).join('/')}/high.webp`),c.im])].filter(Boolean).map(u=>u.replace('/high.',`/${q}.`))};
 const img=()=>'',thumb=c=>urls(c,'low').find(u=>!bad.has(u))||'';
 const setName=(c,l=ui.lang)=>{if(c.perso)return c.perso;const s=sets.get(c.set);return s?(s.name[l]||s.name.fr||s.name.en||Object.values(s.name)[0]):c.set};
-const inLang=c=>ui.lang==='*'||c.langs.includes(ui.lang)||qty(c)>0;
+const inLang=c=>(ui.lang==='*'?c.langs.some(l=>cfg.langs.includes(l)):c.langs.includes(ui.lang))||qty(c)>0;
 const num=(a,b)=>a.num.localeCompare(b.num,'fr',{numeric:true});
 const date=c=>c.perso?'0':sets.get(c.set)?.date||'1';
 
@@ -174,13 +193,13 @@ async function flush(){
  busy=false;
 }
 addEventListener('online',flush);addEventListener('visibilitychange',()=>document.hidden||flush());
-async function connect(){pend={};LS.set('pend',pend);say('Enregistré sur cet appareil. Pense à copier ta sauvegarde de temps en temps.');navigator.storage?.persist?.()}
+async function connect(){pend={};LS.set('pend',pend);say('Enregistré sur cet appareil');navigator.storage?.persist?.()}
 const TY={Colorless:'Incolore',Darkness:'Obscurité',Dragon:'Dragon',Fairy:'Fée',Fighting:'Combat',Fire:'Feu',Grass:'Plante',Lightning:'Électrique',Metal:'Métal',Psychic:'Psy',Water:'Eau'};
 function preview(c){const s=sp(c.sp),im=img(c);
  return`<div class="pv" tabindex="-1" autofocus style="--k:${s[2]};--t:${s[3]}"><header><span>${esc(c.fr)}</span>${c.hp?`<span>${esc(c.hp)} PV</span>`:''}</header><div class="art">${ico(c.sp)}</div>${(c.at||[]).slice(0,3).map(a=>`<div class="a"><span>${esc(a[0])}</span><span>${esc(a[1])}</span></div>`).join('')}<footer>${esc(c.num)}${c.ty&&TY[c.ty]?', '+TY[c.ty]:''}</footer>${im?`<img src="${esc(im)}" alt="Ta photo de la carte">`:'<img class="pic" alt="" hidden>'}</div>`}
 function detail(c){
- const open=new Set([ui.lang==='*'?(c.langs.includes('fr')?'fr':c.langs[0]):ui.lang]);
- const s=sets.get(c.set),langs=Object.keys(L),known=langs.filter(l=>c.langs.includes(l)||qty(c,l)),rest=langs.filter(l=>!known.includes(l));
+ const open=new Set([ui.lang==='*'?(c.langs.find(l=>cfg.langs.includes(l))||c.langs[0]):ui.lang]);
+ const s=sets.get(c.set),langs=Object.keys(L).filter(l=>cfg.langs.includes(l)||qty(c,l)),known=langs.filter(l=>c.langs.includes(l)||qty(c,l)),rest=langs.filter(l=>!known.includes(l));
  const step=(l,v,n,t,sub='')=>`<div class="l ${v==null?'':'fin'}"><div>${t}${sub?`<small>${esc(sub)}</small>`:''}</div><button data-l="${l}"${v==null?'':` data-v="${esc(v)}"`} data-n="-1" aria-label="Moins, ${esc(t)}, ${L[l]}">−</button><output>${n}</output><button data-l="${l}"${v==null?'':` data-v="${esc(v)}"`} data-n="1" aria-label="Plus, ${esc(t)}, ${L[l]}">+</button></div>`;
  const row=l=>{const has=Object.keys(own[key(c.id)]?.f?.[l]||{}),vs=[...new Set([...fins(c,l),...has])],got=vs.filter(v=>fq(c,l,v)).length,no=qty(c,l)-fsum(c,l);
   return step(l,null,qty(c,l),L[l],c.names[l])+`<details class="fd" data-fl="${l}" ${open.has(l)?'open':''}><summary>${vs.length?`Finitions : ${got} sur ${vs.length}`:'Préciser la finition'}</summary>${vs.map(v=>step(l,v,fq(c,l,v),esc(fname(v)))).join('')}${no>0&&(has.length||vs.length)?`<p>${no} exemplaire${no>1?'s':''} sans finition précisée</p>`:''}<select data-more="${l}" aria-label="Ajouter une autre finition, ${L[l]}"><option value="">Ajouter une autre finition</option>${MORE.filter(v=>!vs.includes(v)).map(v=>`<option value="${v}">${esc(fname(v))}</option>`).join('')}</select></details>`};
@@ -249,17 +268,75 @@ $('list').onclick=e=>{const t=e.target.closest('.c');if(!t)return;const c=find(t
  if(!e.target.closest('.k')||ui.lang==='*'||qty(c)>1)return detail(c);setQty(c,ui.lang,qty(c)?0:1)};
 $('prog').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.sp;ui.sp=ui.sp===n?0:n;if(ui.tab==='news')ui.tab='set';render();$('prog').querySelector(`[data-sp="${n}"]`).focus()};
 for(const t of['set','sp','news'])$('t-'+t).onclick=()=>{ui.tab=t;render()};
-$('news').onclick=e=>{const b=e.target.closest('[data-see]');if(!b)return;const s=sets.get(b.dataset.see);ui.tab='set';ui.sp=0;ui.st='';if(ui.lang!=='*'&&!s.langs.includes(ui.lang))ui.lang='*';$('lang').value=ui.lang;$('st').value='';$('q').value=s.name.fr||s.name.en||Object.values(s.name)[0];render();scrollTo(0,0)};
-$('lang').innerHTML=Object.entries(L).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')+'<option value="*">Toutes les langues</option>';
+$('news').onclick=e=>{const b=e.target.closest('[data-see]');if(!b)return;const s=sets.get(b.dataset.see);ui.tab='set';ui.sp=0;ui.st='';if(ui.lang!=='*'&&!s.langs.includes(ui.lang))ui.lang=cfg.langs.length>1&&s.langs.some(l=>cfg.langs.includes(l))?'*':ui.lang;$('lang').value=ui.lang;$('st').value='';$('q').value=s.name.fr||s.name.en||Object.values(s.name)[0];render();scrollTo(0,0)};
+const langOpts=()=>{const o=cfg.langs.map(k=>`<option value="${k}">${L[k]}</option>`).join('');$('lang').innerHTML=o+(cfg.langs.length>1?'<option value="*">Toutes mes langues</option>':'');$('a-lang').innerHTML=o;if(ui.lang!=='*'&&!cfg.langs.includes(ui.lang)||ui.lang==='*'&&cfg.langs.length<2)ui.lang=cfg.langs[0];$('lang').value=ui.lang};
 $('lang').onchange=e=>{ui.lang=e.target.value;render()};$('st').onchange=e=>{ui.st=e.target.value;render()};
 let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(list,150)};
 $('copy').onclick=async e=>{const b=e.currentTarget,t=shown.map(c=>`${c.fr} | ${setName(c)} | ${c.num}${qty(c)?' | x'+qty(c):''}`).join('\n');try{await navigator.clipboard.writeText(t);b.textContent=`${shown.length} cartes copiées`}catch{b.textContent='Copie refusée par le navigateur'}setTimeout(()=>b.textContent='Copier la liste affichée',2500)};
 $('bak').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('EVOLIDEX1'+JSON.stringify(own));b.textContent='Sauvegarde copiée'}catch{b.textContent='Copie refusée par le navigateur'}setTimeout(()=>b.textContent='Copier ma sauvegarde',2500)};
 $('imp').onclick=()=>{$('bmsg').textContent='';$('b').showModal()};$('bx').onclick=()=>$('b').close();
-$('fb').onsubmit=e=>{e.preventDefault();try{const t=$('btxt').value.trim();if(!t.startsWith('EVOLIDEX1'))throw 0;const o=JSON.parse(t.slice(9)),m={};for(const[k,v]of Object.entries(o)){if(!v||typeof v.q!=='object')continue;const{img:_,...x}=v;if(x.c||Object.keys(x.q).length)m[k]=x}own=m;LS.set('own',own);$('fb').reset();$('b').close();render()}catch{$('bmsg').textContent='Ce texte n’est pas une sauvegarde Évolidex complète.'}};
-$('a-sp').innerHTML=SP.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');$('a-lang').innerHTML=Object.entries(L).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-$('add').onclick=()=>{$('a-lang').value=ui.lang==='*'?'fr':ui.lang;if(ui.sp)$('a-sp').value=ui.sp;$('a').showModal()};$('a-x').onclick=()=>$('a').close();
+const restore=t=>{t=t.trim();if(!t.startsWith('EVOLIDEX1'))throw 0;const o=JSON.parse(t.slice(9)),m={};for(const[k,v]of Object.entries(o)){if(!v||typeof v.q!=='object')continue;const{img:_,...x}=v;if(x.c||Object.keys(x.q).length)m[k]=x}if(Object.keys(own).length)snap();own=m;LS.set('own',own);render()};
+$('fb').onsubmit=async e=>{e.preventDefault();try{const f=$('bfile').files[0];restore(f?await f.text():$('btxt').value);$('fb').reset();$('b').close()}catch{$('bmsg').textContent='Ce texte n’est pas une sauvegarde Évolidex complète.'}};
+$('a-sp').innerHTML=SP.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');langOpts();
+$('add').onclick=()=>{$('a-lang').value=ui.lang==='*'?cfg.langs[0]:ui.lang;if(ui.sp)$('a-sp').value=ui.sp;$('a').showModal()};$('a-x').onclick=()=>$('a').close();
 $('fa').onsubmit=e=>{e.preventDefault();const k='perso-'+Math.random().toString(36).slice(2,10),l=$('a-lang').value;own[k]=pend[k]={c:{sp:+$('a-sp').value,set:$('a-set').value.trim(),num:$('a-num').value.trim()},q:{[l]:1}};LS.set('own',own);LS.set('pend',pend);flush();$('fa').reset();$('a').close();if(ui.lang!=='*')ui.lang=l;$('lang').value=ui.lang;ui.tab='set';ui.sp=0;ui.st='';$('st').value='';$('q').value='';render()};
+// API TCGdex : une requête par langue affichée, comparée au catalogue
+const NM={fr:['voli','Aquali','Voltali','Pyroli','Mentali','Noctali','Phyllali','Givrali','Nymphali'],de:['Evoli','Aquana','Blitza','Flamara','Psiana','Nachtara','Folipurba','Glaziola','Feelinara'],ja:['イーブイ','シャワーズ','サンダース','ブースター','エーフィ','ブラッキー','リーフィア','グレイシア','ニンフィア'],ko:['이브이','샤미드','쥬피썬더','부스터','에브이','블래키','리피아','글레이시아','님피아'],'zh-tw':['伊布','水伊布','雷伊布','火伊布','太陽伊布','月亮伊布','葉伊布','冰伊布','仙子伊布'],'zh-cn':['伊布','水伊布','雷伊布','火伊布','太阳伊布','月亮伊布','叶伊布','冰伊布','仙子伊布'],th:['อีวุย','ชาวเวอร์ส','ธันเดอร์ส','บูสเตอร์','เอฟี','แบล็กกี','ลีเฟีย','กราเซีย','นิมเฟีย'],en:['Eevee','Vaporeon','Jolteon','Flareon','Espeon','Umbreon','Leafeon','Glaceon','Sylveon']};
+const names=l=>NM[l]||NM.en,API='https://api.tcgdex.net/v2/',call=async u=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),20000);try{const r=await fetch(API+u,{signal:a.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
+const spOf=(n,l)=>{const a=names(l);for(let i=8;i>=0;i--)if(n.toLowerCase().includes(a[i].toLowerCase()))return SP[i][0];return 0};
+function merge(){const ids=new Set(base.map(c=>c.id)),has=new Set(baseSets.map(s=>s.id));live.cards=live.cards.filter(c=>!ids.has(c.id));live.sets=live.sets.filter(s=>!has.has(s.id));cards=base.concat(live.cards);sets=new Map(baseSets.concat(live.sets).map(s=>[s.id,s]))}
+let asking=false;
+async function ask(){
+ if(asking||!ready)return;asking=true;const msg=t=>$('c-msg').textContent=t,by=new Map(cards.map(c=>[c.id,c])),n0=live.cards.length;let okL=0,fail=0;
+ for(const l of cfg.langs){msg(`Interrogation de TCGdex : ${L[l].toLowerCase()}…`);
+  try{const res=await call(`${l}/cards?name=${encodeURIComponent(names(l).join('|'))}`);if(!Array.isArray(res))throw 0;
+   for(const id in live.im){live.im[id]=live.im[id].filter(x=>x!==l);if(!live.im[id].length)delete live.im[id]}
+   for(const x of res){if(!x?.id||!x.name||x.localId==null)continue;const s=spOf(String(x.name),l);if(!s)continue;const id=String(x.id).replace(/[^\w.-]/g,'_'),set=String(x.id).slice(0,-String(x.localId).length-1);
+    if(/^([A-C]\d+[a-z]?|P-[A-C])$/.test(set)||live.skip.includes(set))continue;
+    let c=by.get(id+'-'+l)||by.get(id);
+    if(!c){ // carte encore inconnue du catalogue ; sans PV, c’est un Dresseur ou une énergie
+     if(live.skip.includes(id))continue;let y;try{y=await call(`${l}/cards/${encodeURIComponent(x.id)}`)}catch{continue}if(!y?.hp){live.skip.push(id);continue}
+     if(!sets.has(set)){let t;try{t=await call(`${l}/sets/${encodeURIComponent(set)}`)}catch{continue}if(t?.serie?.id==='tcgp'){live.skip.push(set);continue}
+      const o={id:set,tid:set,name:{[l]:String(t?.name||set)},langs:[l],date:/^\d{4}-\d\d-\d\d$/.test(t?.releaseDate)?t.releaseDate:'',dates:{},serie:String(t?.serie?.id||''),tot:+t?.cardCount?.official||0,ab:'',asia:!['fr','en','de','es','es-mx','it','pt','nl','pl','ru'].includes(l)};live.sets.push(o);sets.set(set,o)}
+     const suf=(String(x.name).match(/(VMAX|VSTAR|GX|EX|ex|V)\s*$/)||[''])[0].trim();
+     c={id,set,num:String(x.localId),sp:s,fr:l==='fr'?String(x.name).replace(/^Evoli/,'Évoli'):(sp(s)[1]+' '+suf).trim(),names:{},langs:[],add:today,hp:+y.hp||0,ill:String(y.illustrator||'')};live.cards.push(c);by.set(id,c)}
+    if(live.cards.includes(c)){c.names[l]=String(x.name);if(!c.langs.includes(l))c.langs.push(l);if(l==='fr')c.fr=c.names.fr.replace(/^Evoli/,'Évoli')}
+    if(x.image)(live.im[c.id]??=[]).includes(l)||live.im[c.id].push(l)}
+   if(res.length&&!live.done.includes(l))live.done.push(l);okL++}catch{fail++}}
+ const neu=live.cards.length-n0;if(okL){live.at=Date.now();live.err=0}else live.err=1;LS.set('live',live);merge();bad.clear();asking=false;
+ msg(okL?`${neu>0?neu+' nouvelle'+(neu>1?'s cartes trouvées':' carte trouvée'):'Aucune nouvelle carte'}${fail?`, ${fail} langue${fail>1?'s':''} sans réponse`:''}.`:'TCGdex ne répond pas. L’app continue avec le catalogue enregistré.');
+ render();status()}
+const when=t=>t?new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'jamais';
+function status(){const m=news.find(n=>n.maj)?.maj;$('s-cat').textContent=`${base.length} cartes. Mis à jour par GitHub chaque lundi, relu à chaque ouverture`;
+ $('s-api').textContent=`Cherche les nouvelles cartes, sans clé. Dernière réponse : ${when(live.at)}${live.cards.length?`, ${live.cards.length} carte${live.cards.length>1?'s':''} en plus`:''}`}
+// Sauvegarde
+const pack=()=>'EVOLIDEX1'+JSON.stringify(own);
+function snap(){const a=LS.get('snaps',[]),d=pack();if(a[0]?.d!==d)a.unshift({t:Date.now(),d});else a[0].t=Date.now();LS.set('snaps',a.slice(0,7))}
+function dueAt(){const[h,m]=(cfg.bh||'20:00').split(':').map(Number),d=new Date();d.setHours(h,m,0,0);if(d>new Date())d.setDate(d.getDate()-1);return d.getTime()-(cfg.bk>1?(cfg.bk-1)*864e5:0)}
+function tick(){
+ if(!ready)return;
+ if(cfg.bk&&Object.keys(own).length&&(LS.get('bkAt',0)<dueAt())){snap();LS.set('bkAt',Date.now());LS.set('bkDue',1)}
+ $('due').hidden=!LS.get('bkDue',0);
+ if(cfg.api&&cfg.every>=0&&!asking){if(cfg.every===0?!tick.did:Date.now()-live.at>cfg.every*36e5&&Date.now()-(tick.last||0)>6e5){tick.did=1;tick.last=Date.now();ask()}}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)tick.did=0;else tick()});setInterval(tick,60000);
+async function saveFile(m){const f=new File([pack()],`evolidex-${new Date().toLocaleDateString('sv-SE')}.txt`,{type:'text/plain'});
+ try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}snap();LS.set('bkAt',Date.now());LS.set('bkDue',0);$('due').hidden=true;m('Fichier de sauvegarde créé.');snaps()}catch(e){if(e.name!=='AbortError')m('Le fichier n’a pas pu être créé. Utilise « Copier ma sauvegarde ».')}}
+function snaps(){const a=LS.get('snaps',[]);$('c-snaps').innerHTML=a.length?`<h4>Copies internes</h4>${a.map((s,i)=>{let n=0;try{n=Object.keys(JSON.parse(s.d.slice(9))).length}catch{}return`<div class="r"><span>${when(s.t)}<small>${n} carte${n>1?'s':''}</small></span><button data-i="${i}">Restaurer</button></div>`}).join('')}`:''}
+$('c-snaps').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmer';return}try{restore(LS.get('snaps',[])[b.dataset.i].d);$('c-bmsg').textContent='Collection restaurée. L’ancienne est gardée dans les copies internes.'}catch{$('c-bmsg').textContent='Cette copie est illisible.'}snaps()};
+$('due-s').onclick=()=>saveFile(say);$('due-x').onclick=()=>{LS.set('bkDue',0);$('due').hidden=true};
+function openCfg(){$('c-langs').innerHTML=Object.entries(L).map(([k,v])=>`<label class="r"><input type="checkbox" value="${k}" ${cfg.langs.includes(k)?'checked':''}><span>${v}</span></label>`).join('');$('c-api').checked=cfg.api;$('c-img').checked=cfg.img;$('c-int').value=cfg.every;$('c-int').disabled=!cfg.api;$('c-bk').value=cfg.bk;$('c-bh').value=cfg.bh;$('c-bh').disabled=!cfg.bk;if(!asking)$('c-msg').textContent='';$('c-bmsg').textContent='';status();snaps()}
+$('gear').onclick=()=>{openCfg();$('cfg').showModal()};$('c-x').onclick=()=>$('cfg').close();$('cfg').onclick=e=>{if(e.target===$('cfg'))$('cfg').close()};
+const setLangs=a=>{const plus=a.some(l=>!cfg.langs.includes(l));cfg.langs=Object.keys(L).filter(l=>a.includes(l));saveCfg();langOpts();render();openCfg();if(plus&&cfg.every>=0)live.at=0};
+$('c-langs').onchange=()=>{const a=[...$('c-langs').querySelectorAll('input:checked')].map(x=>x.value);if(!a.length){openCfg();return}const v=document.activeElement?.value;setLangs(a);$('c-langs').querySelector(`[value="${v}"]`)?.focus()};
+$('c-all').onclick=()=>setLangs(Object.keys(L));$('c-fr').onclick=()=>setLangs(['fr']);
+$('c-api').onchange=e=>{cfg.api=e.target.checked;$('c-int').disabled=!cfg.api;saveCfg()};$('c-img').onchange=e=>{cfg.img=e.target.checked;saveCfg();render()};
+$('c-int').onchange=e=>{cfg.every=+e.target.value;saveCfg()};$('c-bk').onchange=e=>{cfg.bk=+e.target.value;$('c-bh').disabled=!cfg.bk;saveCfg()};$('c-bh').onchange=e=>{if(e.target.value){cfg.bh=e.target.value;saveCfg()}};
+$('c-now').onclick=ask;$('c-save').onclick=()=>saveFile(t=>$('c-bmsg').textContent=t);
+$('c-test').onclick=async()=>{$('c-msg').textContent='Test en cours…';const t=[];
+ try{const r=await fetch('cards.json',{cache:'no-store'});if(!r.ok)throw 0;t.push('Catalogue : connecté')}catch{t.push('Catalogue : pas de réponse')}
+ try{const r=await call('fr/cards?name=Noctali');t.push(`API TCGdex : connectée, ${r.length} cartes Noctali`)}catch{t.push('API TCGdex : pas de réponse')}
+ t.push(await new Promise(z=>{const i=new Image(),k=setTimeout(()=>z('Images : pas de réponse'),15000);i.onload=()=>{clearTimeout(k);z('Images : connectées')};i.onerror=()=>{clearTimeout(k);z('Images : pas de réponse')};i.src='https://assets.tcgdex.net/fr/sv/sv08.5/074/low.webp?t='+Date.now()}));
+ $('c-msg').innerHTML=t.map(esc).join('<br>')};
 const F=['a-sp','a-set','a-num','a-lang'];
 window.claude?.hot?.snapshot(()=>({q:$('q').value,open:$('a').open,f:F.map(i=>$(i).value)}));
 async function start(h){
@@ -267,7 +344,7 @@ async function start(h){
  render();
  try{const g=async f=>{const r=await fetch(f);if(!r.ok)throw 0;return r.json()};
   const[c,s,n]=await Promise.all([g('cards.json'),g('sets.json'),g('news.json').catch(()=>[])]);
-  cards=c;sets=new Map(s.map(x=>[x.id,x]));news=n;ready=true;render();connect();extras()}
+  base=c;baseSets=s;news=n;merge();ready=true;render();connect();tick();extras()}
  catch{$('tot').textContent='Le catalogue n’a pas pu se charger. Recharge la page.'}
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
