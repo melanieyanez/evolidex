@@ -304,6 +304,9 @@ function parse(txt,ok){const T=txt.toUpperCase().replace(/[‘’`]/g,"'"),out={
  const o=[[f,ui.lang==='de'&&f===0?'de':'fr'],[g,g===0&&ui.lang!=='de'?'fr':'de'],[e,latin]].filter(x=>x[0]>=0).sort((a,b)=>(b[0]>0)-(a[0]>0));
  if(o[0]){i=o[0][0];out.langue=o[0][1];out.dex=SP[i][0];out.nom=sp(out.dex)[1]}
  const pv=T.match(/(?:PV|HP|KP|PS)\s*(\d{2,3})\b/)||T.match(/\b(\d{2,3})\s*(?:PV|HP|KP)\b/);if(pv)out.pv=+pv[1];const an=[...T.matchAll(/(?:©|\(C\)|@)\s*(199\d|20[0-3]\d)/g)].map(x=>+x[1]);if(an.length)out.annee=Math.max(...an);return out}
+// langues où ce numéro existe, d'après le catalogue
+const langsOf=(n,t)=>{const s=new Set();if(n&&t)for(const c of cards)if(c.pn===nz(n)+'/'+nz(t)||nz(c.num)===nz(n)&&sets.get(c.set)?.tot===+t)c.langs.forEach(l=>LP.includes(l)&&s.add(l));return s};
+const fit=(n,t,l)=>{const s=langsOf(n,t);return!s.size||s.has(l)?l:[...s][0]};
 async function readLocal(f,ctl,say2){
  const ok=known(),w=await getReader(),u=URL.createObjectURL(f),im=new Image();im.src=u;try{await im.decode()}catch{throw{code:'image_rejected'}}finally{URL.revokeObjectURL(u)}
  const W=im.naturalWidth,H=im.naturalHeight,best={};let R2=null;
@@ -314,9 +317,12 @@ async function readLocal(f,ctl,say2){
  const plan=[[0,0,1,1,1700],[0,.6,.6,.4,1700],[.4,.6,.6,.4,1700],[0,.72,.5,.28,2000,1],[.5,.72,.5,.28,2000,1],[0,0,1,.4,1500]];
  for(let i=0;i<plan.length;i++){if(ctl.signal.aborted)return best;if(best.numero&&(i>2||best.dex)||i===5&&best.dex)break;say2(i);await pass(...plan[i])}
  // pas de nom latin : on lit le chinois, le japonais et le coréen
- if(!best.dex&&!ctl.signal.aborted){const M={jpn:'ja',kor:'ko',chi_sim:'zh-cn',chi_tra:'zh-tw'},res=[];R2=w;const E=await pass(0,.5,1,.36,1000),words=(E.t.match(/[A-Za-zÀ-ÿ]{4,}/g)||[]).join('').length;
-  for(const k in M){if(ctl.signal.aborted||E.q>72&&words>25)return best;R2=await getReader(k);const x=await pass(0,.5,1,.36,1000);res.push({k,...x})}
-  res.sort((a,b)=>b.q-a.q);let k=res[0].k;if(/^chi/.test(k)){const l=script(res[0].t);if(l==='zh-cn')k='chi_sim';else if(l==='zh-tw')k='chi_tra'}
+ if(!best.dex&&!ctl.signal.aborted){const P=langsOf(best.numero,best.total),M={jpn:'ja',kor:'ko',chi_sim:'zh-cn',chi_tra:'zh-tw'},res=[];R2=w;const E=await pass(0,.5,1,.36,1000),words=(E.t.match(/[A-Za-zÀ-ÿ]{4,}/g)||[]).join('').length;
+  if(ctl.signal.aborted)return best;if(E.q>72&&words>25){best.latin=1;return best}
+  if(P.size===1){best.langue=[...P][0];return best}
+  if(P.size)for(const k in M)if(!P.has(M[k]))delete M[k];
+  for(const k in M){if(ctl.signal.aborted)return best;R2=await getReader(k);const x=await pass(0,.5,1,.36,1000);res.push({k,...x})}
+  res.sort((a,b)=>b.q-a.q);if(!res.length)return best;let k=res[0].k;if(/^chi/.test(k)){const l=script(res[0].t);if(l==='zh-cn'&&M.chi_sim)k='chi_sim';else if(l==='zh-tw'&&M.chi_tra)k='chi_tra'}
   if(res[0].q>35){best.langue=M[k];R2=await getReader(k);const t=(await pass(0,0,1,.3,1300)).t;for(let i=8;i>=0;i--)if(t.includes(NM[best.langue][i])){best.dex=SP[i][0];best.nom=sp(best.dex)[1];break}}}
  return best}
 async function scan(f){
@@ -328,7 +334,7 @@ async function scan(f){
  try{
   const blob=await shrink(f);if(ctl.signal.aborted)return;url=URL.createObjectURL(blob);
   let r;if(sample){view('<p role="status">Lecture…</p>');r=await sample.json(ASK,{images:[blob],signal:ctl.signal})}
-  else{view('<p role="status" id="rd">Lecture…</p>');r={carte:true,...await readLocal(f,ctl,()=>{})};if(!r.langue)r.langue=ui.lang==='*'?cfg.langs[0]:ui.lang}
+  else{view('<p role="status" id="rd">Lecture…</p>');r={carte:true,...await readLocal(f,ctl,()=>{})};if(!r.langue){const l=ui.lang==='*'?cfg.langs[0]:ui.lang;r.flou=!r.latin;r.langue=r.flou?fit(r.numero,r.total,l):l}}
   if(ctl.signal.aborted)return;
   if(!r||!r.carte)return view('<p role="status">Aucune carte Pokémon reconnue. Cadre la carte entière, bien éclairée.</p>');
   if(sample&&!SP.some(s=>s[0]===+r.dex))return view(`<p role="status">C’est ${esc(r.nom||'un autre Pokémon')}, pas Évoli ni une de ses évolutions.</p>`);
@@ -336,13 +342,13 @@ async function scan(f){
   show(r);function show(r){
   const m=r.numero||sample?match(r):[],sure=m.length&&m[0].p>=11&&m[0].p-(m[1]?.p??0)>=2&&(r.annee||!m.slice(1).some(x=>nz(x.c.num)===nz(m[0].c.num)&&x.c.sp===m[0].c.sp&&sets.get(x.c.set)?.tot===sets.get(m[0].c.set)?.tot&&x.c.langs.includes(r.langue))),num=[r.numero,r.total].filter(x=>x!=null).join('/');
   const btn=x=>`<button class="cand" data-c="${esc(x.c.id)}" style="--k:${sp(x.c.sp)[2]}"><span><b>${esc(two(x.c,r.langue))}</b><small>${esc(setCode(x.c,r.langue))}, n° ${esc(x.c.num)}${qty(x.c,r.langue)?`, déjà ${qty(x.c,r.langue)}`:''}</small></span></button>`;
-  view(`<p role="status">${num||r.nom?`${[r.nom,num&&'n° '+num,L[r.langue].toLowerCase()].filter(Boolean).map(esc).join(', ')}.`:'Numéro illisible.'}</p><form id="nf" style="display:flex;gap:8px;margin-bottom:12px"><input id="nn" aria-label="Numéro imprimé en bas de la carte" placeholder="Numéro, par ex. 059/131" value="${esc(num||r.raw||'')}" autocomplete="off" style="flex:1"><button>Chercher</button></form><select id="nl" aria-label="Langue de la carte" style="width:100%;margin-bottom:12px">${LP.map(l=>`<option value="${l}" ${l===r.langue?'selected':''}>${L[l]}</option>`).join('')}</select>${m.length?`<p><b>${sure?'Ajouter':'Choisis la carte'}</b></p>${(sure?m.slice(0,1):m).map(btn).join('')}${sure&&m.length>1?`<details><summary>Ce n’est pas celle-ci</summary>${m.slice(1).map(btn).join('')}</details>`:''}`:(r.numero?'<p>Carte introuvable.</p>':'<p>Tape le numéro.</p>')}${sure?'':'<button id="manual" style="width:100%;margin-top:8px">L’ajouter à la main</button>'}`);
-  $('nl').onchange=e=>{const[a,b]=$('nn').value.split('/').map(x=>x.trim());show({...r,numero:a||null,total:b||null,langue:e.target.value})};
-  $('nf').onsubmit=e=>{e.preventDefault();const[a,b]=$('nn').value.split('/').map(x=>x.trim());show({...r,numero:a||null,total:b||null,raw:''})};
+  view(`<p role="status">${num||r.nom?`${[r.nom,num&&'n° '+num,L[r.langue].toLowerCase()].filter(Boolean).map(esc).join(', ')}.`:'Numéro illisible.'}</p><form id="nf" style="display:flex;gap:8px;margin-bottom:12px"><input id="nn" aria-label="Numéro imprimé en bas de la carte" placeholder="Numéro, par ex. 059/131" value="${esc(num||r.raw||'')}" autocomplete="off" style="flex:1"><button>Chercher</button></form><select id="nl" aria-label="Langue de la carte" style="width:100%;margin-bottom:12px">${LP.map(l=>`<option value="${l}" ${l===r.langue?'selected':''}>${L[l]}</option>`).join('')}</select>${m.length?`<p><b>${sure?'Ajouter':'Choisis la carte'}</b></p>${(sure?m.slice(0,1):m).map(btn).join('')}${sure&&m.length>1?`<details><summary>Ce n’est pas celle-ci</summary>${m.slice(1).map(btn).join('')}</details>`:''}`:(r.numero?'<p>Carte introuvable.</p>':'<p>Tape le numéro.</p>')}`);
+  $('nl').onchange=e=>{const[a,b]=$('nn').value.split('/').map(x=>x.trim());show({...r,numero:a||null,total:b||null,langue:e.target.value,flou:0})};
+  $('nf').onsubmit=e=>{e.preventDefault();const[a,b]=$('nn').value.split('/').map(x=>x.trim());show({...r,numero:a||null,total:b||null,raw:'',langue:r.flou?fit(a,b,r.langue):r.langue})};
   d.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const c=find(b.dataset.c);if(!c.langs.includes(r.langue)){const z=/^zh/.test(r.langue)&&c.langs.find(l=>/^zh/.test(l));r.langue=z||(c.langs.includes(ui.lang)?ui.lang:c.langs[0])||r.langue}if(!cfg.langs.includes(r.langue)){cfg.langs=LP.filter(l=>cfg.langs.includes(l)||l===r.langue);saveCfg();langOpts()}if(ui.lang!=='*'&&ui.lang!==r.langue){ui.lang=r.langue;$('lang').value=ui.lang;render()}
    setQty(c,r.langue,qty(c,r.langue)+1);if(fins(c,r.langue).length===1)setFin(c,r.langue,fins(c,r.langue)[0],fq(c,r.langue,fins(c,r.langue)[0])+1);view(`<p role="status"><b>${esc(c.fr)}</b> ajouté : ${esc(setName(c,r.langue))}, ${L[r.langue].toLowerCase()}, ${qty(c,r.langue)} en tout.</p>${fins(c,r.langue).length>1?`<p><b>Quelle finition ?</b></p>${fins(c,r.langue).map(v=>`<button class="cand" data-f="${esc(v)}" style="--k:${sp(c.sp)[2]}">${esc(fname(v))}</button>`).join('')}`:''}`);
    d.querySelectorAll('[data-f]').forEach(z=>z.onclick=()=>{setFin(c,r.langue,z.dataset.f,fq(c,r.langue,z.dataset.f)+1);view(`<p role="status"><b>${esc(c.fr)}</b>, ${esc(fname(z.dataset.f))}, est dans ton classeur.</p>`)});});
-  if($('manual'))$('manual').onclick=()=>{d.close();if(r.dex)$('a-sp').value=+r.dex;$('a-lang').value=r.langue;$('a-num').value=num;$('a-set').value=r.code||'';$('a').showModal()}}
+}
  }catch(e){if(ctl.signal.aborted||e?.code==='cancelled')return;view(`<p role="status">${ERR[e?.code]||'Le scan n’a pas abouti. Réessaie dans un instant.'}</p>`)}
 }
 $('scan').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)scan(f)};
