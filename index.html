@@ -120,7 +120,7 @@ const today=new Date().toLocaleDateString('sv-SE'),days=d=>Math.round((Date.pars
 let cards=[],sets=new Map(),news=[],ui=LS.get('ui',{}),own=Object.fromEntries(Object.entries(LS.get('own',{})).map(([k,{img,...v}])=>[k,v]).filter(([,v])=>v.c||Object.keys(v.q||{}).length)),pend=LS.get('pend',{}),col=null,sample=null,busy=false,shown=[],ready=false;
 ui={tab:'set',lang:'fr',st:'',sp:0,...ui};if(!['','p','0','2'].includes(ui.st))ui.st='';
 if(ui.tab==='sp')ui.tab='set';
-const cfg={langs:LP,bk:7,bh:'20:00',...LS.get('cfg',{})};cfg.src={kt:true,kp:true,kc:true,bill:true,cm:true,tp:true,tcg:true,ptc:true,off:true,mik:true,...cfg.src};cfg.f={cat:{e:0,h:'04:00'},pic:{e:-1,h:'08:00'},prx:{e:24,h:'08:00'},news:{e:24,h:'08:00'},...cfg.f};delete cfg.f.api;delete cfg.every;delete cfg.api;delete cfg.img;cfg.langs=LP.filter(l=>cfg.langs.includes(l));if(!cfg.langs.length)cfg.langs=['fr'];
+const cfg={langs:LP,bk:7,bh:'20:00',...LS.get('cfg',{})};cfg.src={kt:true,kp:true,kc:true,bill:true,cm:true,tp:true,tcg:true,ptc:true,off:true,mik:true,...cfg.src};cfg.f={cat:{e:0,h:'04:00'},pic:{e:24,h:'08:00'},prx:{e:24,h:'08:00'},news:{e:24,h:'08:00'},...cfg.f};delete cfg.f.api;if(!cfg.v2){cfg.v2=1;if(cfg.f.pic.e<0)cfg.f.pic.e=24}delete cfg.every;delete cfg.api;delete cfg.img;cfg.langs=LP.filter(l=>cfg.langs.includes(l));if(!cfg.langs.length)cfg.langs=['fr'];
 let live={at:0,cards:[],sets:[],skip:[],im:{},done:[],...LS.get('live',{})},base=[],baseSets=[];
 const saveCfg=()=>LS.set('cfg',cfg);if(ui.lang!=='*'&&!cfg.langs.includes(ui.lang))ui.lang=cfg.langs[0];
 const key=id=>id.replace(/\./g,'_');
@@ -400,7 +400,7 @@ async function ask(){
  render();status()}
 const when=t=>t?new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Jamais';
 function status(){$('s-prx').textContent=when(last.prx);$('s-news').textContent=when(last.news);$('s-cat').textContent=`${cards.length} cartes, ${when(last.cat)}`;
- const a=ready?all().filter(inLang):[],k=a.filter(noimg).length;$('s-pic').textContent=`${a.length-k} sur ${a.length}`}
+ const a=ready?all().filter(inLang):[],k=a.filter(noimg).length;$('s-pic').textContent=`${a.length-k} sur ${a.length}, ${when(last.pic)}`}
 // Sauvegarde
 const pack=()=>'EVOLIDEX1'+JSON.stringify(own);
 function snap(){const a=LS.get('snaps',[]),d=pack();if(a[0]?.d!==d)a.unshift({t:Date.now(),d});else a[0].t=Date.now();LS.set('snaps',a.slice(0,7))}
@@ -423,12 +423,12 @@ async function upCards(){if(asking)return;const m=t=>$('m-cat').textContent=t,n=
 let pricing=0;
 async function upPrices(){if(IN)return $('m-prx').textContent=NOAP;if(pricing){pricing=0;return}pricing=1;const m=t=>$('m-prx').textContent=t,b=$('g-prx'),A=cards.filter(c=>qty(c,'*'));b.textContent='Arrêter';let i=0,ok=0,nul=0,ko=0;
  const work=async()=>{while(pricing&&i<A.length){const c=A[i++];try{const before=LS.get('prix',{})[c.id]?.t,x=await price(c,true);if(!x||!x.p&&!Object.keys(x.v||{}).length)nul++;else if(x.t!==before)ok++;else ko++}catch{ko++}m(`${ok+nul+ko} sur ${A.length}`)}};
- await Promise.all([1,2,3].map(work));const end=pricing;pricing=0;b.textContent='Actualiser';if(end&&ok+nul>=ko)mark('prx');m(!A.length?'Aucune carte à actualiser':ko&&!ok&&!nul?'Pas de réponse':[`${ok} prix trouvé${ok>1?'s':''}`,nul&&`${nul} carte${nul>1?'s':''} sans prix connu`,ko&&`${ko} sans réponse`].filter(Boolean).join(', ')+'.');status()}
+ await Promise.all([1,2,3].map(work));const end=pricing;pricing=0;b.textContent='Actualiser';if(end&&ok+nul>=ko)mark('prx');m(!A.length?'Aucune carte à actualiser':ko&&!ok&&!nul?'Pas de réponse':!ok&&!ko?(nul>1?`Aucun prix connu pour tes ${nul} cartes.`:'Aucun prix connu pour ta carte.'):[`${ok} prix trouvé${ok>1?'s':''}`,nul&&`${nul} carte${nul>1?'s':''} sans prix connu`,ko&&`${ko} sans réponse`].filter(Boolean).join(', ')+'.');status()}
 let looking=0;
-async function findPics(){if(IN)return $('m-pic').textContent=NOAP;if(looking){looking=0;return}looking=1;const b=$('g-pic'),m=t=>$('m-pic').textContent=t,L0=all().filter(c=>inLang(c));b.textContent='Arrêter';let i=0,ok=0,ko=0;
+async function findPics(){if(IN)return $('m-pic').textContent=NOAP;if(looking){looking=0;return}looking=1;const b=$('g-pic'),m=t=>$('m-pic').textContent=t,L0=all().filter(c=>inLang(c)&&(noimg(c)||urls(c,'low').some(u=>bad.has(u))));b.textContent='Arrêter';let i=0,ok=0,ko=0;
  const test=u=>new Promise(z=>{const x=new Image();x.referrerPolicy='no-referrer';const t=setTimeout(()=>z(null),15000);x.onload=()=>{clearTimeout(t);z(true)};x.onerror=()=>{clearTimeout(t);z(false)};x.src=u});
- const work=async()=>{while(looking&&i<L0.length){const c=L0[i++];let f=0;for(const u of urls(c,'low')){const v=await test(u);if(v){bad.delete(u);f=1;break}if(v===false)bad.add(u)}f?ok++:ko++;m(`${ok+ko} sur ${L0.length} vérifiées, ${ok} images trouvées`)}};
- await Promise.all([1,2,3,4,5].map(work));const end=looking;looking=0;b.textContent='Actualiser';saveBad();if(end)mark('pic');m(`${ok} images trouvées, ${ko} carte${ko>1?'s':''} sans image${end?'':' (recherche arrêtée)'}.`);render();status()}
+ const work=async()=>{while(looking&&i<L0.length){const c=L0[i++];let f=0;for(const u of urls(c,'low')){const v=await test(u);if(v){bad.delete(u);f=1;break}if(v===false)bad.add(u)}f?ok++:ko++;m(`${ok+ko} sur ${L0.length}`)}};
+ await Promise.all([1,2,3,4,5].map(work));const end=looking;looking=0;b.textContent='Actualiser';saveBad();if(end)mark('pic');m(!L0.length?'À jour.':`${ok} image${ok>1?'s':''} trouvée${ok>1?'s':''}, ${ko} carte${ko>1?'s':''} sans image${end?'':' (recherche arrêtée)'}.`);render();status()}
 function tick(){
  if(!ready)return;
  if(cfg.bk&&Object.keys(own).length&&(LS.get('bkAt',0)<dueAt())){snap();LS.set('bkAt',Date.now());LS.set('bkDue',1)}
