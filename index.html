@@ -113,13 +113,14 @@ const SP=[[133,'Évoli','#b97f4a','#1d1006','<path d="M12 10.500C8.800 8 9 3.500
 [700,'Nymphali','#f29abb','#33101d','<path d="M12 10C8 4 2 4 2 9s6 6 10 3c4 3 10 2 10-3s-6-5-10 1zM11 13l-5 9 5-3 1-5 1 5 5 3-5-9z"/>']];
 const sp=id=>SP.find(s=>s[0]===id)||SP[0],ico=id=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${sp(id)[4]}</svg>`;
 const L={fr:'Français',en:'Anglais',de:'Allemand',es:'Espagnol','es-mx':'Espagnol (Amérique latine)',it:'Italien',pt:'Portugais',nl:'Néerlandais',pl:'Polonais',ru:'Russe',ja:'Japonais',ko:'Coréen','zh-tw':'Chinois traditionnel','zh-cn':'Chinois simplifié',th:'Thaï',id:'Indonésien'};
+const OFF=['es-mx','nl','pl','ru','th','id'],LP=Object.keys(L).filter(l=>!OFF.includes(l));
 const R={Common:'Commune',Uncommon:'Peu commune',Rare:'Rare','Holo Rare':'Rare holo','Rare Holo':'Rare holo','Double rare':'Double rare','Ultra Rare':'Ultra rare','Secret Rare':'Rare secrète','Illustration rare':'Illustration rare','Special illustration rare':'Illustration spéciale rare','Hyper rare':'Hyper rare','Shiny rare':'Rare chromatique'};
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('evoli-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('evoli-'+k,JSON.stringify(v))}catch{}}};
 const today=new Date().toLocaleDateString('sv-SE'),days=d=>Math.round((Date.parse(d)-Date.parse(today))/864e5);
 let cards=[],sets=new Map(),news=[],ui=LS.get('ui',{}),own=LS.get('own',{}),pend=LS.get('pend',{}),col=null,assets=null,sample=null,busy=false,shown=[],ready=false;
 ui={tab:'set',lang:'fr',st:'',sp:0,...ui};
 if(ui.tab==='sp')ui.tab='set';
-const cfg={langs:Object.keys(L),bk:7,bh:'20:00',...LS.get('cfg',{})};cfg.src={tcg:true,ptc:true,off:true,...cfg.src};cfg.f={cat:{e:0,h:'04:00'},api:{e:cfg.api===false?-1:cfg.every??24,h:'08:00'},pic:{e:-1,h:'08:00'},...cfg.f};delete cfg.every;delete cfg.api;delete cfg.img;cfg.langs=Object.keys(L).filter(l=>cfg.langs.includes(l));if(!cfg.langs.length)cfg.langs=['fr'];
+const cfg={langs:LP,bk:7,bh:'20:00',...LS.get('cfg',{})};cfg.src={tcg:true,ptc:true,off:true,...cfg.src};cfg.f={cat:{e:0,h:'04:00'},api:{e:cfg.api===false?-1:cfg.every??24,h:'08:00'},pic:{e:-1,h:'08:00'},...cfg.f};delete cfg.every;delete cfg.api;delete cfg.img;cfg.langs=LP.filter(l=>cfg.langs.includes(l));if(!cfg.langs.length)cfg.langs=['fr'];
 let live={at:0,cards:[],sets:[],skip:[],im:{},done:[],...LS.get('live',{})},base=[],baseSets=[];
 const saveCfg=()=>LS.set('cfg',cfg);if(ui.lang!=='*'&&!cfg.langs.includes(ui.lang))ui.lang=cfg.langs[0];
 const key=id=>id.replace(/\./g,'_');
@@ -132,7 +133,8 @@ const fq=(c,l,v)=>{const f=own[key(c.id)]?.f||{};return l==='*'?Object.values(f)
 const fsum=(c,l)=>Object.values(own[key(c.id)]?.f?.[l]||{}).reduce((a,b)=>a+b,0);
 const all=()=>cards.concat(Object.entries(own).filter(([,v])=>v.c).map(([k,v])=>({id:k,set:'',num:v.c.num,sp:v.c.sp,fr:sp(v.c.sp)[1],names:{},langs:Object.keys(v.q),perso:v.c.set})));
 const bad=new Set(LS.get('bad',[])),saveBad=()=>LS.set('bad',[...bad].slice(-3000));
-const urls=(c,q)=>{const s=sets.get(c.set),S=cfg.src,out=[],tg=l=>{if(!S.tcg||!s?.tid||!s.serie)return;if(l==='fr'&&c.im)return out.push(c.im);if(c.names[l]&&(!live.done.includes(l)||live.im[c.id]?.includes(l)))out.push(`https://assets.tcgdex.net/${[l,s.serie,s.tid,c.num].map(encodeURIComponent).join('/')}/high.webp`)},of=l=>S.off&&c.o?.[l]&&out.push(c.o[l]),en=()=>S.ptc&&c.e&&out.push(`https://images.pokemontcg.io/${c.e}_hires.png`);
+const urls=(c,q)=>{const a=urls1(c,q),y=c.eq&&base.find(x=>x.id===c.eq);return y?[...new Set([...a,...urls1(y,q)])]:a};
+const urls1=(c,q)=>{const s=sets.get(c.set),S=cfg.src,out=[],tg=l=>{if(!S.tcg||!s?.tid||!s.serie)return;if(l==='fr'&&c.im)return out.push(c.im);if(c.names[l]&&(!live.done.includes(l)||live.im[c.id]?.includes(l)))out.push(`https://assets.tcgdex.net/${[l,s.serie,s.tid,c.num].map(encodeURIComponent).join('/')}/high.webp`)},of=l=>S.off&&c.o?.[l]&&out.push(c.o[l]),en=()=>S.ptc&&c.e&&out.push(`https://images.pokemontcg.io/${c.e}_hires.png`);
  const first=ui.lang!=='*'?ui.lang:cfg.langs.find(l=>c.langs.includes(l))||'fr';
  for(const l of[...new Set([first,'fr','en',...Object.keys(c.names)])]){tg(l);of(l);if(l==='en')en()}
  return[...new Set(out)].map(u=>q==='low'?u.replace('/high.webp','/low.webp').replace('_hires.png','.png'):u)};
@@ -259,7 +261,7 @@ function match(r){
   if(/^[A-Z]/.test(n)&&nz(c.num)===n)p+=4;
   if(t){if(/-P$/.test(t)||/-P$/.test(c.set))p+=c.set.toUpperCase()===t?5:-3;else if(/^[A-Z]/.test(t))p+=nz(c.num)===n?4:-2;else if(s.tot)p+=+t===s.tot?4:-2}
   if(code&&[s.tid,s.ab,s.id].some(x=>x&&pl(x)===code))p+=4;
-  p+=c.langs.includes(r.langue)?3:-3;
+  p+=c.langs.includes(r.langue)?4:/^zh/.test(r.langue)&&c.langs.some(l=>/^zh/.test(l))?2:-5;
   const an=+String(s.date||'').slice(0,4);if(+r.annee>1995&&an){const e=Math.abs(an-r.annee);p+=e===0?3:e===1?1:-3}
   if(r.pv&&c.hp)p+=+r.pv===+c.hp?2:-2;
   if(r.illustrateur&&c.ill)p+=pl(c.ill)===pl(r.illustrateur)?3:-1;
@@ -268,9 +270,11 @@ function match(r){
   return{c,p}}).filter(x=>x.p>2).sort((a,b)=>b.p-a.p).slice(0,6)}
 const ERR={reader:'Le lecteur de texte n’a pas pu se charger. Vérifie ta connexion, puis réessaie.',not_granted:'Claude n’est pas autorisé pour cette app. Recharge la page pour réessayer.',rate_limited:'Limite d’utilisation atteinte. Réessaie plus tard.',session_expired:'Reconnecte-toi à Claude, puis réessaie.',image_rejected:'Cette photo n’est pas lisible. Essaies-en une autre.',invalid_json:'La lecture a échoué. Reprends la photo de près, sans reflet.'};
 // Lecture gratuite sur l'appareil : on cherche le numéro « 059/131 », puis le nom, et on vérifie dans le catalogue
-let reader=null;
-function getReader(){return reader??=(async()=>{if(!window.Tesseract)await new Promise((a,z)=>{const s=document.createElement('script');s.src='scan/tesseract.min.js';s.onload=a;s.onerror=()=>z({code:'reader'});document.head.append(s)});
- const at=new URL('scan/',location.href).href,w=await Tesseract.createWorker('eng',1,{workerPath:at+'worker.min.js',corePath:at.replace(/\/$/,''),langPath:at.replace(/\/$/,''),workerBlobURL:false,gzip:true});await w.setParameters({tessedit_pageseg_mode:'11'});return w})().catch(e=>{reader=null;throw e?.code?e:{code:'reader'}})}
+const readers={};
+function getReader(k='eng'){return readers[k]??=(async()=>{if(!window.Tesseract)await new Promise((a,z)=>{const s=document.createElement('script');s.src='scan/tesseract.min.js';s.onload=a;s.onerror=()=>z({code:'reader'});document.head.append(s)});
+ const at=new URL('scan/',location.href).href.replace(/\/$/,''),w=await Tesseract.createWorker(k.split('+'),1,{workerPath:at+'/worker.min.js',corePath:at,langPath:at,workerBlobURL:false,gzip:true});await w.setParameters({tessedit_pageseg_mode:k==='eng'?'11':'6'});return w})().catch(e=>{delete readers[k];throw e?.code?e:{code:'reader'}})}
+// écriture -> langue, d'après les caractères lus
+function script(t){const n=x=>(t.match(x)||[]).length,ka=n(/[\u3040-\u30ff]/g),ha=n(/[\uac00-\ud7af]/g),zh=n(/[\u4e00-\u9fff]/g);if(ha>5&&ha>ka)return'ko';if(ka>5&&ka*3>zh)return'ja';if(zh>5)return n(/[宝梦这个对战从进击场时为与张无备击选择将弃区卡组击给伤]/g)>=n(/[寶夢這個對戰從進擊場時為與張無備選擇將棄區組給傷]/g)?'zh-cn':'zh-tw';return''}
 const known=()=>{const m=new Set(),pre=new Set();m.test=k=>{const x=k.match(/^([A-Z]+)(\d+)\/([A-Z]+)\d+$/);return m.has(k)||!!x&&x[1]===x[3]&&pre.has(x[1]+x[2])};for(const c of cards){if(/^[A-Z]/.test(nz(c.num)))pre.add(nz(c.num));if(c.pn)m.add(c.pn);const t=sets.get(c.set)?.tot;if(t)m.add(nz(c.num)+'/'+t);if(/-P$/.test(c.set))m.add(nz(c.num)+'/'+c.set.toUpperCase())}return m};
 function parse(txt,ok){const T=txt.toUpperCase().replace(/[‘’`]/g,"'"),out={};
  const c=[...T.matchAll(/([A-Z]{0,3}\d{1,3}[A-Z]?)\s*[\/|\\]\s*((?:SV|SM|XY|BW|DP|S|L|M)-P|[A-Z]{0,2}\d{1,3})/g)].map(m=>[m[1],m[2]]).concat([...T.matchAll(/(\d{3})[17IL\/|](\d{3})/g)].map(m=>[m[1],m[2]]));
@@ -285,13 +289,18 @@ function parse(txt,ok){const T=txt.toUpperCase().replace(/[‘’`]/g,"'"),out={
  const pv=T.match(/(?:PV|HP|KP|PS)\s*(\d{2,3})\b/)||T.match(/\b(\d{2,3})\s*(?:PV|HP|KP)\b/);if(pv)out.pv=+pv[1];const an=[...T.matchAll(/(?:©|\(C\)|@)\s*(199\d|20[0-3]\d)/g)].map(x=>+x[1]);if(an.length)out.annee=Math.max(...an);return out}
 async function readLocal(f,ctl,say2){
  const ok=known(),w=await getReader(),u=URL.createObjectURL(f),im=new Image();im.src=u;try{await im.decode()}catch{throw{code:'image_rejected'}}finally{URL.revokeObjectURL(u)}
- const W=im.naturalWidth,H=im.naturalHeight,best={};
+ const W=im.naturalWidth,H=im.naturalHeight,best={};let R2=null;
  const pass=async(x,y,ww,hh,width,inv)=>{const z=width/(ww*W),k=document.createElement('canvas');k.width=width;k.height=Math.round(hh*H*z);const g=k.getContext('2d',{willReadFrequently:true});g.drawImage(im,x*W,y*H,ww*W,hh*H,0,0,k.width,k.height);
   const d=g.getImageData(0,0,k.width,k.height),a=d.data;let lo=255,hi=0;for(let i=0;i<a.length;i+=4){const v=a[i]*.3+a[i+1]*.59+a[i+2]*.11;a[i]=v;if(v<lo)lo=v;if(v>hi)hi=v}const s=255/Math.max(1,hi-lo);for(let i=0;i<a.length;i+=4){let v=(a[i]-lo)*s;if(inv)v=255-v;a[i]=a[i+1]=a[i+2]=v}g.putImageData(d,0,0);
-  const t=(await w.recognize(k)).data.text;const o=parse(t,ok);for(const q in o)if(best[q]==null||q==='dex'&&best.dex===133)best[q]=o[q];if(o.dex&&best.dex===o.dex){best.nom=o.nom;best.langue=o.langue}};
+  const D=(await (R2||w).recognize(k)).data,t=D.text;if(R2)return{t:t.replace(/\s+/g,''),q:D.confidence};const o=parse(t,ok);for(const q in o)if(best[q]==null||q==='dex'&&best.dex===133)best[q]=o[q];if(o.dex&&best.dex===o.dex){best.nom=o.nom;best.langue=o.langue}};
  // photo entière, puis le bas de la carte en gros plan, à gauche et à droite
  const plan=[[0,0,1,1,1700],[0,.6,.6,.4,1700],[.4,.6,.6,.4,1700],[0,.72,.5,.28,2000,1],[.5,.72,.5,.28,2000,1],[0,0,1,.4,1500]];
  for(let i=0;i<plan.length;i++){if(ctl.signal.aborted)return best;if(best.numero&&(i>2||best.dex)||i===5&&best.dex)break;say2(i);await pass(...plan[i])}
+ // pas de nom latin : on lit le chinois, le japonais et le coréen
+ if(!best.dex&&!ctl.signal.aborted){const M={jpn:'ja',kor:'ko',chi_sim:'zh-cn',chi_tra:'zh-tw'},res=[];
+  for(const k in M){if(ctl.signal.aborted)return best;R2=await getReader(k);const x=await pass(0,.5,1,.36,1000);res.push({k,...x})}
+  res.sort((a,b)=>b.q-a.q);let k=res[0].k;if(/^chi/.test(k)){const l=script(res[0].t);if(l==='zh-cn')k='chi_sim';else if(l==='zh-tw')k='chi_tra'}
+  if(res[0].q>35){best.langue=M[k];R2=await getReader(k);const t=(await pass(0,0,1,.3,1300)).t;for(let i=8;i>=0;i--)if(t.includes(NM[best.langue][i])){best.dex=SP[i][0];best.nom=sp(best.dex)[1];break}}}
  return best}
 async function scan(f){
  const d=$('s'),ctl=new AbortController();let url='';
@@ -310,9 +319,10 @@ async function scan(f){
   show(r);function show(r){
   const m=r.numero||sample?match(r):[],sure=m.length&&m[0].p>=11&&m[0].p-(m[1]?.p??0)>=2&&(r.annee||!m.slice(1).some(x=>nz(x.c.num)===nz(m[0].c.num)&&x.c.sp===m[0].c.sp&&sets.get(x.c.set)?.tot===sets.get(m[0].c.set)?.tot&&x.c.langs.includes(r.langue))),num=[r.numero,r.total].filter(x=>x!=null).join('/');
   const btn=x=>`<button class="cand" data-c="${esc(x.c.id)}" style="--k:${sp(x.c.sp)[2]}"><span><b>${esc(x.c.fr)}</b><small>${esc(setName(x.c,r.langue))}, n° ${esc(x.c.num)}${qty(x.c,r.langue)?`, déjà ${qty(x.c,r.langue)}`:''}</small></span></button>`;
-  view(`<p role="status">${num||r.nom?`${[r.nom,num&&'n° '+num,L[r.langue].toLowerCase()].filter(Boolean).map(esc).join(', ')}.`:'Numéro illisible.'}</p><form id="nf" style="display:flex;gap:8px;margin-bottom:12px"><input id="nn" aria-label="Numéro imprimé en bas de la carte" placeholder="Numéro, par ex. 059/131" value="${esc(num||r.raw||'')}" autocomplete="off" style="flex:1"><button>Chercher</button></form>${m.length?`<p><b>${sure?'Ajouter':'Choisis la carte'}</b></p>${(sure?m.slice(0,1):m).map(btn).join('')}${sure&&m.length>1?`<details><summary>Ce n’est pas celle-ci</summary>${m.slice(1).map(btn).join('')}</details>`:''}`:(r.numero?'<p>Carte introuvable.</p>':'<p>Tape le numéro.</p>')}<button id="manual" style="width:100%;margin-top:8px">L’ajouter à la main</button>`);
+  view(`<p role="status">${num||r.nom?`${[r.nom,num&&'n° '+num,L[r.langue].toLowerCase()].filter(Boolean).map(esc).join(', ')}.`:'Numéro illisible.'}</p><form id="nf" style="display:flex;gap:8px;margin-bottom:12px"><input id="nn" aria-label="Numéro imprimé en bas de la carte" placeholder="Numéro, par ex. 059/131" value="${esc(num||r.raw||'')}" autocomplete="off" style="flex:1"><button>Chercher</button></form><select id="nl" aria-label="Langue de la carte" style="width:100%;margin-bottom:12px">${LP.map(l=>`<option value="${l}" ${l===r.langue?'selected':''}>${L[l]}</option>`).join('')}</select>${m.length?`<p><b>${sure?'Ajouter':'Choisis la carte'}</b></p>${(sure?m.slice(0,1):m).map(btn).join('')}${sure&&m.length>1?`<details><summary>Ce n’est pas celle-ci</summary>${m.slice(1).map(btn).join('')}</details>`:''}`:(r.numero?'<p>Carte introuvable.</p>':'<p>Tape le numéro.</p>')}<button id="manual" style="width:100%;margin-top:8px">L’ajouter à la main</button>`);
+  $('nl').onchange=e=>{const[a,b]=$('nn').value.split('/').map(x=>x.trim());show({...r,numero:a||null,total:b||null,langue:e.target.value})};
   $('nf').onsubmit=e=>{e.preventDefault();const[a,b]=$('nn').value.split('/').map(x=>x.trim());show({...r,numero:a||null,total:b||null,raw:''})};
-  d.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const c=find(b.dataset.c);if(ui.lang!=='*'&&ui.lang!==r.langue){ui.lang=r.langue;$('lang').value=ui.lang;render()}
+  d.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const c=find(b.dataset.c);if(!c.langs.includes(r.langue)){const z=/^zh/.test(r.langue)&&c.langs.find(l=>/^zh/.test(l));r.langue=z||(c.langs.includes(ui.lang)?ui.lang:c.langs[0])||r.langue}if(!cfg.langs.includes(r.langue)){cfg.langs=LP.filter(l=>cfg.langs.includes(l)||l===r.langue);saveCfg();langOpts()}if(ui.lang!=='*'&&ui.lang!==r.langue){ui.lang=r.langue;$('lang').value=ui.lang;render()}
    setQty(c,r.langue,qty(c,r.langue)+1);if(fins(c,r.langue).length===1)setFin(c,r.langue,fins(c,r.langue)[0],fq(c,r.langue,fins(c,r.langue)[0])+1);view(`<p role="status"><b>${esc(c.fr)}</b> ajouté : ${esc(setName(c,r.langue))}, ${L[r.langue].toLowerCase()}, ${qty(c,r.langue)} en tout.</p>${fins(c,r.langue).length>1?`<p><b>Quelle finition ?</b></p>${fins(c,r.langue).map(v=>`<button class="cand" data-f="${esc(v)}" style="--k:${sp(c.sp)[2]}">${esc(fname(v))}</button>`).join('')}`:''}`);
    d.querySelectorAll('[data-f]').forEach(z=>z.onclick=()=>{setFin(c,r.langue,z.dataset.f,fq(c,r.langue,z.dataset.f)+1);view(`<p role="status"><b>${esc(c.fr)}</b>, ${esc(fname(z.dataset.f))}, est dans ton classeur.</p>`)});});
   $('manual').onclick=()=>{d.close();if(r.dex)$('a-sp').value=+r.dex;$('a-lang').value=r.langue;$('a-num').value=num;$('a-set').value=r.code||'';$('a').showModal()}}
@@ -398,11 +408,11 @@ async function saveFile(m){const f=new File([pack()],`evolidex-${new Date().toLo
 function snaps(){const a=LS.get('snaps',[]);$('c-snaps').innerHTML=a.length?`<h4>Copies internes</h4>${a.map((s,i)=>{let n=0;try{n=Object.keys(JSON.parse(s.d.slice(9))).length}catch{}return`<div class="r"><span>${when(s.t)}<small>${n} carte${n>1?'s':''}</small></span><button data-i="${i}">Restaurer</button></div>`}).join('')}`:''}
 $('c-snaps').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmer';return}try{restore(LS.get('snaps',[])[b.dataset.i].d);$('c-bmsg').textContent='Collection restaurée. L’ancienne est gardée dans les copies internes.'}catch{$('c-bmsg').textContent='Cette copie est illisible.'}snaps()};
 $('due-s').onclick=()=>saveFile(say);$('due-x').onclick=()=>{LS.set('bkDue',0);$('due').hidden=true};
-function openCfg(){$('c-langs').innerHTML=Object.entries(L).map(([k,v])=>`<label class="r"><input type="checkbox" value="${k}" ${cfg.langs.includes(k)?'checked':''}><span>${v}</span></label>`).join('');for(const k in cfg.f){$('f-'+k).value=cfg.f[k].e;$('h-'+k).value=cfg.f[k].h;$('hr-'+k).hidden=cfg.f[k].e<24}for(const k in cfg.src)$('i-'+k).checked=cfg.src[k];$('c-bk').value=cfg.bk;$('c-bh').value=cfg.bh;$('c-bh').disabled=!cfg.bk;$('c-msg').textContent='';$('c-bmsg').textContent='';status();snaps()}
+function openCfg(){$('c-langs').innerHTML=LP.map(k=>[k,L[k]]).map(([k,v])=>`<label class="r"><input type="checkbox" value="${k}" ${cfg.langs.includes(k)?'checked':''}><span>${v}</span></label>`).join('');for(const k in cfg.f){$('f-'+k).value=cfg.f[k].e;$('h-'+k).value=cfg.f[k].h;$('hr-'+k).hidden=cfg.f[k].e<24}for(const k in cfg.src)$('i-'+k).checked=cfg.src[k];$('c-bk').value=cfg.bk;$('c-bh').value=cfg.bh;$('c-bh').disabled=!cfg.bk;$('c-msg').textContent='';$('c-bmsg').textContent='';status();snaps()}
 $('gear').onclick=()=>{openCfg();$('cfg').showModal()};$('c-x').onclick=()=>$('cfg').close();$('cfg').onclick=e=>{if(e.target===$('cfg'))$('cfg').close()};
-const setLangs=a=>{const plus=a.some(l=>!cfg.langs.includes(l));cfg.langs=Object.keys(L).filter(l=>a.includes(l));saveCfg();langOpts();render();openCfg();if(plus&&cfg.f.api.e>=0){live.at=0;last.api=0}};
+const setLangs=a=>{const plus=a.some(l=>!cfg.langs.includes(l));cfg.langs=LP.filter(l=>a.includes(l));saveCfg();langOpts();render();openCfg();if(plus&&cfg.f.api.e>=0){live.at=0;last.api=0}};
 $('c-langs').onchange=()=>{const a=[...$('c-langs').querySelectorAll('input:checked')].map(x=>x.value);if(!a.length){openCfg();return}const v=document.activeElement?.value;setLangs(a);$('c-langs').querySelector(`[value="${v}"]`)?.focus()};
-$('c-all').onclick=()=>setLangs(Object.keys(L));$('c-fr').onclick=()=>setLangs(['fr']);
+$('c-all').onclick=()=>setLangs(LP);$('c-fr').onclick=()=>setLangs(['fr']);
 for(const k of['cat','api','pic']){$('f-'+k).onchange=e=>{cfg.f[k].e=+e.target.value;$('hr-'+k).hidden=cfg.f[k].e<24;saveCfg()};$('h-'+k).onchange=e=>{if(e.target.value){cfg.f[k].h=e.target.value;saveCfg()}}}
 for(const k of['tcg','ptc','off'])$('i-'+k).onchange=e=>{cfg.src[k]=e.target.checked;saveCfg();render();status()};
 $('g-cat').onclick=upCat;$('g-pic').onclick=findPics;$('c-miss').onclick=()=>{ui.tab='set';ui.sp=0;ui.st='i';$('st').value='i';$('q').value='';$('cfg').close();render();scrollTo(0,0)};

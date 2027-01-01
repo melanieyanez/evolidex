@@ -81,7 +81,7 @@ for (const [dir, l] of [["jp", "ja"], ["ko", "ko"], ["tc", "zh-tw"]]) for (const
 for (const d of fs.readdirSync(`${P}/data_fr`)) for (const f of fs.readdirSync(`${P}/data_fr/${d}`)) { const t = fs.readFileSync(`${P}/data_fr/${d}/${f}`, "utf8"); if (!SP.some(s => s[3].test(t))) continue;
  try { const j = JSON.parse(t), e = idx.get(d + "|" + nn(j.number)); if (e && /^https:\/\/assets\.tcgdex\.net\//.test(j.img || "")) e.im = j.img; } catch {} }
 // 3. Compléments manuels
-for (const [set, num, x, fr, ll, v] of extra.cartes) { const la = [].concat(ll), l = la[0]; if (!sets.has(set)) { failed++; continue; } if (idx.has(set + "|" + nn(num) + (/-P$/.test(set) ? "|" + l : ""))) continue; push(`${set}-${num}${/-P$/.test(set) ? "-" + l : ""}${num === "s.n." ? "-" + x : ""}`.replace(/É/g, "E"), set, num, x, l === "ja" ? { ja: "" } : la.length > 1 ? { fr } : {}, la, { v }, fr); }
+for (const [set, num, x, fr, ll, v] of extra.cartes) { const nm = ll && typeof ll === "object" && !Array.isArray(ll) ? ll : null, la = nm ? Object.keys(nm) : [].concat(ll), l = la[0]; if (!sets.has(set)) { failed++; continue; } if (idx.has(set + "|" + nn(num) + (/-P$/.test(set) ? "|" + l : ""))) continue; push(`${set}-${num}${/-P$/.test(set) ? "-" + l : ""}${num === "s.n." ? "-" + x : ""}`.replace(/É/g, "E"), set, num, x, nm ? nm : l === "ja" ? { ja: "" } : la.length > 1 ? { fr } : {}, la, { v }, fr); }
 const used0 = new Set(cards.map(c => c.set));
 for (const c of cards) for (const l in c.names) if (!c.names[l]) delete c.names[l];
 { const c = cards.find(c => c.id === "cel25cc-CC015"); if (c) c.pn = "17/17"; }   // numéro imprimé différent de celui de la base
@@ -91,6 +91,14 @@ if (E && fs.existsSync(E + "/sets/en.json")) { const nm = s => s.toLowerCase().r
  for (const s of sets.values()) { if (s.asia || !used0.has(s.id)) continue; const id = es.some(x => x.id === FIX[s.id]) ? FIX[s.id] : by.get(nm(s.name.en || "")); if (!id || !fs.existsSync(`${E}/cards/en/${id}.json`)) continue;
   const m = new Map(JSON.parse(fs.readFileSync(`${E}/cards/en/${id}.json`, "utf8")).map(c => [nn(c.number), c])); for (const c of cards) if (c.set === s.id) { const y = m.get(nn((c.pn || c.num).split("/")[0])); if (y && byName(y.name) === c.sp && y.images?.small) c.e = y.images.small.replace("https://images.pokemontcg.io/", "").replace(/\.png$/, ""); } } }
 else if (old) for (const c of cards) { const e = old.get(c.id)?.e; if (e) c.e = e; }
+
+// 5. Même illustration qu'une autre carte : son image sert de secours
+{ const has = c => c.im || c.e || c.o, at = s => { const [a, n] = s.split(/ (?=\S+$)/); return idx.get(a + "|" + nn(n)) || cards.find(c => c.set === a && nn(c.num) === nn(n)); };
+ for (const e of extra.images || []) { const [a, z] = e.split("=").map(at); if (a && z && a !== z && !has(a)) a.eq = z.id; }
+ for (const [a, z] of Object.entries(extra.parEspece || {})) for (const c of cards) if (c.set === a && !has(c)) { const y = cards.find(d => d.set === z && d.sp === c.sp && has(d)); if (y) c.eq = y.id; }
+ const ill = c => (c.ill || "").toLowerCase().replace(/[^a-z]/g, ""), full = c => [c.sp, c.hp, ill(c), (c.at || []).map(a => a[1])].join(), loose = c => [c.sp, c.hp, ill(c)].join();
+ for (const c of cards) if (!has(c) && !c.eq && c.hp && ill(c)) { const y = cards.find(d => d !== c && has(d) && full(d) === full(c)) || (!/ban|cgworks/.test(ill(c)) && cards.find(d => d !== c && has(d) && loose(d) === loose(c))); if (y) c.eq = y.id; }
+ for (const c of cards) { let n = 0, y; while (c.eq && (y = cards.find(d => d.id === c.eq)) && !has(y) && y.eq && n++ < 4) c.eq = y.eq; } }
 
 if (old) for (const c of cards) { const p = old.get(c.id), a = p ? p.add : TODAY; if (a) c.add = a; }
 if (new Set(cards.map(c => c.id)).size !== cards.length) throw Error("identifiants en double : " + cards.map(c => c.id).filter((x, i, a) => a.indexOf(x) !== i));
