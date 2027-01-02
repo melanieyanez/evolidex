@@ -2,10 +2,10 @@
 <html lang="fr"><head><meta charset="utf-8">
 <title>Évolidex</title>
 <meta name="claude:search" content="Évolidex, classeur de cartes à collectionner consacré à Évoli et à ses huit évolutions. On coche les cartes possédées, avec une quantité par langue et par finition, et on trie par collection ou par espèce. Un onglet liste les prochaines sorties. Tuiles colorées par espèce, pensées pour le téléphone. Autres noms : checklist, tracker de collection.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="apple-touch-icon" href="gemme.png"><link rel="icon" href="gemme.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Évolidex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
-<style>
+<style>html,body,dialog{touch-action:pan-x pan-y}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1d130c);--ink:light-dark(#2a1a0f,#f8ece0);--mut:light-dark(#6f5a4a,#c5ae9b);--line:light-dark(#e6dcd3,#46332a);--soft:light-dark(#f5efe9,#2b1e15);--brown:#5f3717;--acc:light-dark(#8a4b14,#f0b46e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -438,6 +438,7 @@ function tick(){
 async function upApp(){const m=t=>$('m-app').textContent=t;if(IN)return m(NOAP);m('Mise à jour…');try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)throw 0;await r.text();await caches.delete('evolidex').catch(()=>{});localStorage.removeItem('evoli-bad');location.reload()}catch{m('Pas de réponse')}}   // la collection (evoli-own) n'est pas touchée
 $('g-app').onclick=upApp;
 async function fresh(){if(IN||!navigator.onLine)return;try{const r=await fetch(location.pathname,{cache:'no-cache'}),t=Date.parse(r.headers.get('last-modified')),d=Date.parse(document.lastModified);if(r.ok&&t-d>2000&&!document.querySelector('dialog[open]')&&sessionStorage.getItem('v')!==String(t)){sessionStorage.setItem('v',t);location.reload()}}catch{}}
+for(const t of['gesturestart','gesturechange'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});   // pas de zoom (iPhone)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh();if(document.hidden){for(const k in did)delete did[k];opened=Infinity}else{opened=Date.now();tick()}});setInterval(tick,60000);
 async function saveFile(m){const f=new File([pack()],`evolidex-${new Date().toLocaleDateString('sv-SE')}.txt`,{type:'text/plain'});
  try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}snap();LS.set('bkAt',Date.now());LS.set('bkDue',0);$('due').hidden=true;m('Fichier de sauvegarde créé.');snaps();status()}catch(e){if(e.name!=='AbortError')m('Le fichier n’a pas pu être créé.')}}
