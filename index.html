@@ -15,7 +15,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid light-dark(#8a4b16,#f5c51
 [hidden]{display:none!important}a{color:var(--acc)}
 .w{max-width:1100px;margin:auto;padding-inline:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#due{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft)}#due p{margin:0 0 10px}#due button{margin:0 8px 0 0}.alt{margin:0 0 12px}.alt summary{display:flex;align-items:center;gap:6px;list-style:none}.alt summary::-webkit-details-marker{display:none}.alt[open] summary svg{transform:rotate(180deg)}.cand>span{flex:1;min-width:0}.vu{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:#fff;color:#2a1a0f;box-shadow:0 0 0 1px #0003;display:grid;place-items:center;font:800 14px/1 Figtree,sans-serif}.vu.half{background:#0006;color:#fff}body>header :focus-visible{outline-color:#f5c518}</style></head><body>
+#due{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft)}#due p{margin:0 0 10px}#due button{margin:0 8px 0 0}.alt{margin:0 0 12px}.alt summary{display:flex;align-items:center;gap:6px;list-style:none}.alt summary::-webkit-details-marker{display:none}.alt[open] summary svg{transform:rotate(180deg)}.cand>span{flex:1;min-width:0}.vu{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:#fff;color:#2a1a0f;box-shadow:0 0 0 1px #0003;display:grid;place-items:center;font:800 14px/1 Figtree,sans-serif}.vu.half{background:#0006;color:#fff}body>header :focus-visible{outline-color:#f5c518}dialog:focus,dialog:focus-visible{outline:none}dialog{overscroll-behavior:contain}.src{position:relative}.spin{position:absolute;top:14px;right:14px;width:20px;height:20px;border-radius:50%;border:2.5px solid var(--line);border-top-color:light-dark(#8a4b16,#f5c518);animation:tour .8s linear infinite}.spin[hidden]{display:none}@keyframes tour{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}</style></head><body>
 <style>
 header{background:var(--brown);color:#fff;padding-block:18px 16px}
 h1{font-size:36px;line-height:1.05;font-weight:800;margin:0 0 14px;display:flex;align-items:center;gap:12px}#gear{margin-inline-start:auto;width:48px;height:48px;padding:0;border:0;background:#ffffff1c;color:#fff;display:grid;place-items:center}#gear svg{width:26px;height:26px}#logo{width:64px;height:64px;flex:none}
@@ -80,13 +80,13 @@ dialog .go{width:100%;background:var(--brown);border-color:var(--brown);color:#f
 <dialog id="d" aria-label="Détail de la carte"></dialog>
 <dialog id="a" aria-label="Ajouter une carte"><form id="fa"><h3>Ajouter une carte</h3><label>Espèce<select id="a-sp"></select></label><label>Collection<input id="a-set" required maxlength="80"></label><label>Numéro<input id="a-num" required maxlength="20"></label><label>Langue<select id="a-lang"></select></label><button class="go">Ajouter à mon classeur</button><button type="button" id="a-x" style="width:100%;margin-top:8px">Annuler</button></form></dialog>
 <dialog id="cfg" aria-label="Réglages"><h3>Réglages</h3>
-<section class="src"><b>Langues</b><small id="s-lg"></small><div id="c-langs" class="two"></div><button class="b" id="c-all">Tout afficher</button><button class="b" id="c-fr">Français seulement</button></section><section class="src"><b>Cartes</b><small id="s-cat"></small>
+<section class="src"><b>Langues</b><small id="s-lg"></small><div id="c-langs" class="two"></div><button class="b" id="c-all">Tout afficher</button><button class="b" id="c-fr">Français seulement</button></section><section class="src"><i class="spin" id="w-cat" role="img" aria-label="Synchro en cours" hidden></i><b>Cartes</b><small id="s-cat"></small>
 <label class="r"><span>Fréquence</span><select id="f-cat"><option value="0">À chaque ouverture</option><option value="6">Toutes les 6 heures</option><option value="24">Chaque jour</option><option value="168">Chaque semaine</option><option value="720">Chaque mois</option><option value="-1">À la main</option></select></label><label class="r" id="hr-cat"><span>À partir de</span><input type="time" id="h-cat"></label>
-<label class="r"><span>TCGdex</span><input type="checkbox" id="i-kt"></label><label class="r"><span>PTCG-database (Asie)</span><input type="checkbox" id="i-kp"></label><label class="r"><span>PTCG-card-data (Chine)</span><input type="checkbox" id="i-kc"></label><button class="b" id="g-cat">Actualiser</button><p id="m-cat" role="status"></p></section><section class="src"><b>Sorties</b><small id="s-news"></small>
+<label class="r"><span>TCGdex</span><input type="checkbox" id="i-kt"></label><label class="r"><span>PTCG-database (Asie)</span><input type="checkbox" id="i-kp"></label><label class="r"><span>PTCG-card-data (Chine)</span><input type="checkbox" id="i-kc"></label><button class="b" id="g-cat">Actualiser</button><p id="m-cat" role="status"></p></section><section class="src"><i class="spin" id="w-news" role="img" aria-label="Synchro en cours" hidden></i><b>Sorties</b><small id="s-news"></small>
 <label class="r"><span>Fréquence</span><select id="f-news"><option value="0">À chaque ouverture</option><option value="6">Toutes les 6 heures</option><option value="24">Chaque jour</option><option value="168">Chaque semaine</option><option value="720">Chaque mois</option><option value="-1">À la main</option></select></label><label class="r" id="hr-news"><span>À partir de</span><input type="time" id="h-news"></label>
-<label class="r"><span>Bill’s Archive</span><input type="checkbox" id="i-bill"></label><button class="b" id="g-news">Actualiser</button><p id="m-news" role="status"></p></section><section class="src"><b>Prix</b><small id="s-prx"></small>
+<label class="r"><span>Bill’s Archive</span><input type="checkbox" id="i-bill"></label><button class="b" id="g-news">Actualiser</button><p id="m-news" role="status"></p></section><section class="src"><i class="spin" id="w-prx" role="img" aria-label="Synchro en cours" hidden></i><b>Prix</b><small id="s-prx"></small>
 <label class="r"><span>Fréquence</span><select id="f-prx"><option value="0">À chaque ouverture</option><option value="6">Toutes les 6 heures</option><option value="24">Chaque jour</option><option value="168">Chaque semaine</option><option value="720">Chaque mois</option><option value="-1">À la main</option></select></label><label class="r" id="hr-prx"><span>À partir de</span><input type="time" id="h-prx"></label>
-<label class="r"><span>Cardmarket (€)</span><input type="checkbox" id="i-cm"></label><label class="r"><span>TCGplayer ($)</span><input type="checkbox" id="i-tp"></label><button class="b" id="g-prx">Actualiser</button><p id="m-prx" role="status"></p></section><section class="src"><b>Images</b><small id="s-pic"></small>
+<label class="r"><span>Cardmarket (€)</span><input type="checkbox" id="i-cm"></label><label class="r"><span>TCGplayer ($)</span><input type="checkbox" id="i-tp"></label><button class="b" id="g-prx">Actualiser</button><p id="m-prx" role="status"></p></section><section class="src"><i class="spin" id="w-pic" role="img" aria-label="Synchro en cours" hidden></i><b>Images</b><small id="s-pic"></small>
 <label class="r"><span>Fréquence</span><select id="f-pic"><option value="0">À chaque ouverture</option><option value="6">Toutes les 6 heures</option><option value="24">Chaque jour</option><option value="168">Chaque semaine</option><option value="720">Chaque mois</option><option value="-1">À la main</option></select></label><label class="r" id="hr-pic"><span>À partir de</span><input type="time" id="h-pic"></label>
 <label class="r"><span>TCGdex</span><input type="checkbox" id="i-tcg"></label><label class="r"><span>Pokémon TCG API</span><input type="checkbox" id="i-ptc"></label><label class="r"><span>Sites officiels</span><input type="checkbox" id="i-off"></label><label class="r"><span>mik.moe (Chine)</span><input type="checkbox" id="i-mik"></label><button class="b" id="g-pic">Actualiser</button><p id="m-pic" role="status"></p></section>
 <section class="src"><b>Sauvegarde</b><small id="s-bk"></small>
@@ -402,12 +402,19 @@ async function ask(){
  msg(okL?`${neu>0?neu+' nouvelle'+(neu>1?'s cartes trouvées':' carte trouvée'):'Aucune nouvelle carte'}${fail?`, ${fail} langue${fail>1?'s':''} sans réponse`:''}.`:'Pas de réponse');
  render();status()}
 const when=t=>t?new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Jamais';
-function status(){$('s-lg').textContent=`${cfg.langs.length} sur ${LP.length}`;$('s-bk').textContent=when(LS.get('bkAt',0));$('hr-bk').hidden=!cfg.bk;$('s-app').textContent=when(Date.parse(document.lastModified));$('s-prx').textContent=when(last.prx);$('s-news').textContent=when(last.news);$('s-cat').textContent=`${cards.length} cartes, ${when(last.cat)}`;
- const a=ready?all().filter(inLang):[],k=a.filter(noimg).length;$('s-pic').textContent=`${a.length-k} sur ${a.length}, ${when(last.pic)}`}
+function status(){const date=(k,t='')=>(t&&t+', ')+when(k in cours?cours[k]:last[k]);$('s-lg').textContent=`${cfg.langs.length} sur ${LP.length}`;$('s-bk').textContent=when(LS.get('bkAt',0));$('hr-bk').hidden=!cfg.bk;$('s-app').textContent=when(Date.parse(document.lastModified));$('s-prx').textContent=date('prx');$('s-news').textContent=date('news');$('s-cat').textContent=date('cat',`${cards.length} cartes`);
+ const a=ready?all().filter(inLang):[],k=a.filter(noimg).length;$('s-pic').textContent=date('pic',`${a.length-k} sur ${a.length}`)}
 // Sauvegarde
 const pack=()=>'EVOLIDEX1'+JSON.stringify(own);
 function snap(){const a=LS.get('snaps',[]),d=pack();if(a[0]?.d!==d)a.unshift({t:Date.now(),d});else a[0].t=Date.now();LS.set('snaps',a.slice(0,7))}
 function dueAt(){const[h,m]=(cfg.bh||'20:00').split(':').map(Number),d=new Date();d.setHours(h,m,0,0);if(d>new Date())d.setDate(d.getDate()-1);return d.getTime()-(cfg.bk>1?(cfg.bk-1)*864e5:0)}
+// à l'ouverture d'un panneau, aucun élément n'est entouré d'office
+const ouvre=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){bloque();this.tabIndex=-1;ouvre.call(this);this.focus({preventScroll:true})};
+// volet ouvert : la liste derrière ne défile plus, et reprend sa place à la fermeture
+let posY=null;
+function bloque(){if(posY!==null)return;posY=scrollY;Object.assign(document.body.style,{position:'fixed',top:-posY+'px',left:0,right:0})}
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{if(posY===null||document.querySelector('dialog[open]'))return;const y=posY;posY=null;Object.assign(document.body.style,{position:'',top:'',left:'',right:''});scrollTo(0,y)}));
+const cours={};   // synchro en cours : on garde la date de la précédente
 const last=LS.get('last',{}),did={},mark=k=>{last[k]=Date.now();did[k]=1;LS.set('last',last)};
 function due(k){const{e,h:t}=cfg.f[k],l=last[k]||0;if(e<0)return false;if(e===0)return!did[k];if(e<24)return Date.now()-l>e*36e5;const[a,m]=(t||'08:00').split(':').map(Number),d=new Date();d.setHours(a,m,0,0);if(d>new Date())d.setDate(d.getDate()-1);return l<d.getTime()-(e/24-1)*864e5}
 const next=k=>{const{e,h:t}=cfg.f[k];return e<0?'À la main':e===0?'À chaque ouverture':e<24?`Toutes les ${e} heures`:`${{24:'Chaque jour',168:'Chaque semaine',720:'Chaque mois'}[e]} après ${t}`};
@@ -418,20 +425,26 @@ async function getCat(force){const fs=['cards.json','sets.json'],c=await caches.
 async function getNews(force){const c=await caches.open('evolidex').catch(()=>null),old=async()=>(await c?.match('news.json'))?.json();
  if(!force&&!due('news')){const o=await old().catch(()=>null);if(o)return o}
  try{const r=await fetch('news.json',{cache:'no-cache'});if(!r.ok)throw 0;await c?.put('news.json',r.clone()).catch(()=>{});const j=await r.json();mark('news');return j}catch(e){if(force)throw e;return await old().catch(()=>null)||[]}}
-async function upNews(){const m=t=>$('m-news').textContent=t;m('Mise à jour…');try{news=await getNews(true);render();status();m('')}catch{m('Pas de réponse')}}
+// petite roue en haut à droite du cadre pendant une synchro
+const avecRoue=(k,f)=>async(...a)=>{const w=$('w-'+k);w.n=(w.n||0)+1;w.hidden=false;try{return await f(...a)}finally{w.hidden=!--w.n}};
+const upNews=avecRoue('news',upNews_);
+async function upNews_(){const m=t=>$('m-news').textContent=t;m('Mise à jour…');try{news=await getNews(true);render();status();m('')}catch{m('Pas de réponse')}}
 // cartes : la liste préparée chaque jour, puis TCGdex en direct pour les toutes dernières
 const NOAP='Impossible dans l’aperçu : à tester dans l’app de ton iPhone.';
-async function upCards(){if(asking)return;const m=t=>$('m-cat').textContent=t;m('Mise à jour…');let ok=0;try{[base,baseSets]=await getCat(true);merge();render();ok=1}catch{}
- await ask();if(!live.err)ok=1;if(ok)mark('cat');status();m(ok?'':IN?NOAP:'Pas de réponse')}
+const upCards=avecRoue('cat',upCards_);
+async function upCards_(){if(asking||'cat' in cours)return;cours.cat=last.cat||0;const m=t=>$('m-cat').textContent=t;m('Mise à jour…');let ok=0;try{[base,baseSets]=await getCat(true);merge();render();ok=1;mark('cat');status()}catch{}
+ await ask();if(!live.err)ok=1;if(ok)mark('cat');delete cours.cat;status();m(ok?'':IN?NOAP:'Pas de réponse')}
 let pricing=0;
-async function upPrices(){if(IN)return $('m-prx').textContent=NOAP;if(pricing){pricing=0;return}pricing=1;const m=t=>$('m-prx').textContent=t,b=$('g-prx'),A=cards.filter(c=>qty(c,'*'));b.textContent='Arrêter';let i=0,ok=0,nul=0,ko=0;
+const upPrices=avecRoue('prx',upPrices_);
+async function upPrices_(){if(IN)return $('m-prx').textContent=NOAP;if(pricing){pricing=0;return}pricing=1;const m=t=>$('m-prx').textContent=t,b=$('g-prx'),A=cards.filter(c=>qty(c,'*'));b.textContent='Arrêter';let i=0,ok=0,nul=0,ko=0;
  const work=async()=>{while(pricing&&i<A.length){const c=A[i++];try{const before=LS.get('prix',{})[c.id]?.t,x=await price(c,true);if(x&&x.t===before)ko++;else if(!x||!x.p&&!Object.keys(x.v||{}).length)nul++;else ok++}catch{ko++}m(`${ok+nul+ko} sur ${A.length}`)}};
  await Promise.all([1,2,3].map(work));const end=pricing;pricing=0;b.textContent='Actualiser';if(end&&ok+nul>=ko)mark('prx');m(ko&&!ok&&!nul?'Pas de réponse':'');status()}
 let looking=0;
-async function findPics(){if(IN)return $('m-pic').textContent=NOAP;if(looking){looking=0;return}looking=1;const b=$('g-pic'),m=t=>$('m-pic').textContent=t,L0=all().filter(c=>inLang(c)&&(noimg(c)||urls(c,'low').some(u=>bad.has(u))));b.textContent='Arrêter';mark('pic');status();let i=0,ok=0,ko=0;
+const findPics=avecRoue('pic',findPics_);
+async function findPics_(){if(IN)return $('m-pic').textContent=NOAP;if(looking){looking=0;return}looking=1;const b=$('g-pic'),m=t=>$('m-pic').textContent=t,L0=all().filter(c=>inLang(c)&&(noimg(c)||urls(c,'low').some(u=>bad.has(u))));b.textContent='Arrêter';cours.pic=last.pic||0;mark('pic');status();let i=0,ok=0,ko=0;
  const test=u=>new Promise(z=>{const x=new Image();x.referrerPolicy='no-referrer';const t=setTimeout(()=>z(null),6000);x.onload=()=>{clearTimeout(t);z(true)};x.onerror=()=>{clearTimeout(t);z(false)};x.src=u});
  const work=async()=>{while(looking&&i<L0.length){const c=L0[i++];let f=0;for(const u of urls(c,'low')){const v=await test(u);if(v){bad.delete(u);f=1;break}if(v===false)bad.add(u)}f?ok++:ko++;m(`${ok+ko} sur ${L0.length}`)}};
- await Promise.all([1,2,3,4,5].map(work));const end=looking;looking=0;b.textContent='Actualiser';saveBad();m('');render();status()}
+ await Promise.all([1,2,3,4,5].map(work));const end=looking;looking=0;b.textContent='Actualiser';saveBad();m('');delete cours.pic;render();status()}
 function tick(){
  if(!ready)return;
  $('due').hidden=!(cfg.bk&&Object.keys(own).length&&LS.get('bkAt',0)<dueAt()&&Date.now()>LS.get('bkPlus',0));
@@ -451,7 +464,7 @@ $('c-snaps').onclick=e=>{if(e.target.closest('#c-plus')){plus=!plus;snaps();$('c
 
 function openCfg(){plus=false;$('c-langs').innerHTML=LP.map(k=>[k,L[k]]).map(([k,v])=>`<label class="r"><input type="checkbox" value="${k}" ${cfg.langs.includes(k)?'checked':''}><span>${v}</span></label>`).join('');for(const k in cfg.f){$('f-'+k).value=cfg.f[k].e;$('h-'+k).value=cfg.f[k].h;$('hr-'+k).hidden=cfg.f[k].e<24}for(const k in cfg.src)$('i-'+k).checked=cfg.src[k];$('c-bk').value=cfg.bk;$('c-bh').value=cfg.bh;$('c-bmsg').textContent='';status();snaps()}
 $('gear').onclick=()=>{openCfg();$('cfg').showModal()};$('c-x').onclick=()=>$('cfg').close();$('cfg').onclick=e=>{if(e.target===$('cfg'))$('cfg').close()};
-const setLangs=a=>{const plus=a.some(l=>!cfg.langs.includes(l));cfg.langs=LP.filter(l=>a.includes(l));saveCfg();langOpts();render();openCfg();if(plus&&cfg.f.cat.e>=0){live.at=0;last.cat=0}};
+const setLangs=a=>{const plus=a.some(l=>!cfg.langs.includes(l));cfg.langs=LP.filter(l=>a.includes(l));saveCfg();langOpts();render();openCfg();if(plus&&cfg.f.cat.e>=0)upCards()};
 $('c-langs').onchange=()=>{const a=[...$('c-langs').querySelectorAll('input:checked')].map(x=>x.value);if(!a.length){openCfg();return}const v=document.activeElement?.value;setLangs(a);$('c-langs').querySelector(`[value="${v}"]`)?.focus()};
 $('c-all').onclick=()=>setLangs(LP);$('c-fr').onclick=()=>setLangs(['fr']);
 for(const k of['cat','pic','prx','news']){$('f-'+k).onchange=e=>{cfg.f[k].e=+e.target.value;$('hr-'+k).hidden=cfg.f[k].e<24;saveCfg()};$('h-'+k).onchange=e=>{if(e.target.value){cfg.f[k].h=e.target.value;saveCfg()}}}
