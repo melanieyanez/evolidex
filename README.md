@@ -12,3 +12,5 @@ Données : [TCGdex](https://github.com/tcgdex/cards-database) et [PTCG-database]
 Sans lien avec Nintendo ou The Pokémon Company.
 
 Prochaines sorties : [Pokémon TCG release dates from Bill's Archive](https://billsarchive.com/calendar.html) (CC BY 4.0), récupérées chaque jour par `sorties.js`.
+
+Scan : trois lecteurs au choix. [PP-OCRv5](https://github.com/PaddlePaddle/PaddleOCR) (Apache 2.0) dans `scan/pp/`, emballé par [browser-ocr](https://github.com/maclejean/browser-ocr) (MIT) ; [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0) ; Claude par l’API, avec une clé gardée sur le téléphone.
