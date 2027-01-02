@@ -254,11 +254,14 @@ function detail(c,lg=ui.lang){D=c;let pr=null;
  const showP=()=>{if($('prix')){$('prix').textContent=pr?.p?eur(...pr.p):'Inconnu'}};price(c).catch(()=>null).then(x=>{if(!$('d').open||D!==c)return;pr=x;showP();redo()});
  const pic=()=>{$('dn').textContent=two(c,cur);$('ds').textContent=`${setCode(c,cur)}, ${c.num}`;$('pvb').innerHTML=preview(c);const im=$('pvb').querySelector('.pic'),srcs=urls(c,'high',cur);if(!im)return;let i=0;im.onload=()=>{im.alt=c.fr+', '+setName(c)+' '+c.num;im.hidden=false};im.onerror=()=>{if(++i<srcs.length)im.src=srcs[i];else im.remove()};if(srcs[0])im.src=srcs[0];else im.remove()};pic();
  $('d').onclick=e=>{if(e.target===$('d')||e.target.closest('[data-x]'))return $('d').close();const g=e.target.closest('[data-lg]');if(g){cur=g.dataset.lg;pic();redo();$('rows').querySelector('[aria-selected=true]').focus();return}const b=e.target.closest('[data-n]');if(!b)return;const{v,n}=b.dataset;v==null?setQty(c,cur,Math.max(0,qty(c,cur)+ +n)):setFin(c,cur,v,fq(c,cur,v)+ +n);redo();[...$('rows').querySelectorAll('[data-n]')].find(x=>x.dataset.v===v&&x.dataset.n===n&&!x.disabled)?.focus()};
- const redo=()=>{const x=$('rows').querySelector('.lg')?.scrollLeft||0;$('rows').innerHTML=body();$('rows').querySelector('.lg').scrollLeft=x};
+ const redo=()=>{const x=$('rows').querySelector('.lg')?.scrollLeft||0;$('rows').innerHTML=body();$('rows').querySelector('.lg').scrollLeft=x;voir()};
+ // langue choisie toujours entièrement visible
+ const voir=()=>{const l=$('rows').querySelector('.lg'),s=l?.querySelector('[aria-selected=true]');if(!s)return;const a=l.getBoundingClientRect(),b=s.getBoundingClientRect();if(b.left<a.left||b.right>a.right)l.scrollLeft+=b.left-a.left-(a.width-b.width)/2};
 
 
 
- if(!$('d').open)$('d').showModal();
+ if(!$('d').open)$('d').showModal();$('d').scrollTop=0;
+ voir()
 }
 const loadImg=u=>new Promise((a,z)=>{const i=new Image(),t=setTimeout(()=>z({code:'image_rejected'}),12000);i.onload=()=>{clearTimeout(t);a(i)};i.onerror=()=>{clearTimeout(t);z({code:'image_rejected'})};i.src=u});
 async function shrink(f){const u=URL.createObjectURL(f);try{const i=await loadImg(u).catch(()=>loadImg(u));const z=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),k=document.createElement('canvas');k.width=i.naturalWidth*z;k.height=i.naturalHeight*z;k.getContext('2d').drawImage(i,0,0,k.width,k.height);return await new Promise((a,b)=>k.toBlob(x=>{k.width=k.height=0;x?a(x):b({code:'image_rejected'})},'image/jpeg',.85))}finally{URL.revokeObjectURL(u)}}
