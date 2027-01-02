@@ -259,7 +259,7 @@ function detail(c,lg=ui.lang){D=c;let pr=null;
  // image de TCGdex si elle se charge, sinon l’aperçu dessiné reste
  const showP=()=>{if($('prix')){$('prix').textContent=pr?.p?eur(...pr.p):'Inconnu'}};price(c).catch(()=>null).then(x=>{if(!$('d').open||D!==c)return;pr=x;showP();redo()});
  const pic=()=>{$('dn').textContent=two(c,cur);$('ds').textContent=`${setCode(c,cur)}, ${c.num}`;$('pvb').innerHTML=preview(c);const im=$('pvb').querySelector('.pic'),srcs=urls(c,'high',cur);if(!im)return;let i=0;im.onload=()=>{im.alt=c.fr+', '+setName(c)+' '+c.num;im.hidden=false};im.onerror=()=>{if(++i<srcs.length)im.src=srcs[i];else im.remove()};if(srcs[0])im.src=srcs[0];else im.remove()};pic();
- $('d').onclick=e=>{if(e.target===$('d')||e.target.closest('[data-x]'))return $('d').close();const g=e.target.closest('[data-lg]');if(g){cur=g.dataset.lg;pic();redo();$('rows').querySelector('[aria-selected=true]').focus();return}const b=e.target.closest('[data-n]');if(!b)return;const{v,n}=b.dataset;v==null?setQty(c,cur,Math.max(0,qty(c,cur)+ +n)):setFin(c,cur,v,fq(c,cur,v)+ +n);redo();[...$('rows').querySelectorAll('[data-n]')].find(x=>x.dataset.v===v&&x.dataset.n===n&&!x.disabled)?.focus()};
+ $('d').onclick=e=>{if(e.target.closest('[data-x]'))return $('d').close();const g=e.target.closest('[data-lg]');if(g){cur=g.dataset.lg;pic();redo();$('rows').querySelector('[aria-selected=true]').focus();return}const b=e.target.closest('[data-n]');if(!b)return;const{v,n}=b.dataset;v==null?setQty(c,cur,Math.max(0,qty(c,cur)+ +n)):setFin(c,cur,v,fq(c,cur,v)+ +n);redo();[...$('rows').querySelectorAll('[data-n]')].find(x=>x.dataset.v===v&&x.dataset.n===n&&!x.disabled)?.focus()};
  const redo=()=>{const x=$('rows').querySelector('.lg')?.scrollLeft||0;$('rows').innerHTML=body();$('rows').querySelector('.lg').scrollLeft=x;voir()};
  // langue choisie toujours entièrement visible
  const voir=()=>{const l=$('rows').querySelector('.lg'),s=l?.querySelector('[aria-selected=true]');if(!s)return;const a=l.getBoundingClientRect(),b=s.getBoundingClientRect();if(b.left<a.left||b.right>a.right)l.scrollLeft+=b.left-a.left-(a.width-b.width)/2};
@@ -458,6 +458,8 @@ function dueAt(){const[h,m]=(cfg.bh||'20:00').split(':').map(Number),d=new Date(
 const ouvre=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){bloque();this.tabIndex=-1;ouvre.call(this);this.focus({preventScroll:true})};
 // volet ouvert : la liste derrière ne défile plus, et reprend sa place à la fermeture
 let posY=null;
+// toucher à côté d'un volet le ferme (le doigt doit s'être posé dehors aussi)
+document.querySelectorAll('dialog').forEach(d=>{let dehors=false;const hors=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};d.addEventListener('pointerdown',e=>{dehors=hors(e)});d.addEventListener('click',e=>{if(dehors&&hors(e))d.close();dehors=false})});
 function bloque(){if(posY!==null)return;posY=scrollY;Object.assign(document.body.style,{position:'fixed',top:-posY+'px',left:0,right:0})}
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{if(posY===null||document.querySelector('dialog[open]'))return;const y=posY;posY=null;Object.assign(document.body.style,{position:'',top:'',left:'',right:''});scrollTo(0,y)}));
 const cours={};   // synchro en cours : on garde la date de la précédente
@@ -512,7 +514,7 @@ function snaps(){const a=LS.get('snaps',[]);$('c-snaps').innerHTML=a.length?`<di
 $('c-snaps').onclick=e=>{if(e.target.closest('#c-plus')){plus=!plus;snaps();$('c-plus').focus();return}const b=e.target.closest('[data-i]');if(!b)return;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmer';return}try{restore(LS.get('snaps',[])[b.dataset.i].d);$('c-bmsg').textContent='Collection restaurée. L’ancienne est gardée dans les copies de l’app.'}catch{$('c-bmsg').textContent='Cette copie est illisible.'}snaps()};
 
 function openCfg(){plus=false;$('c-langs').innerHTML=LP.map(k=>[k,L[k]]).map(([k,v])=>`<label class="r"><input type="checkbox" value="${k}" ${cfg.langs.includes(k)?'checked':''}><span>${v}</span></label>`).join('');for(const k in cfg.f){$('f-'+k).value=cfg.f[k].e;$('h-'+k).value=cfg.f[k].h;$('hr-'+k).hidden=cfg.f[k].e<24}for(const k in cfg.src)$('i-'+k).checked=cfg.src[k];$('cle').value=LS.get('ckey','');$('c-bk').value=cfg.bk;$('c-bh').value=cfg.bh;$('c-bmsg').textContent='';status();snaps()}
-$('gear').onclick=()=>{openCfg();$('cfg').showModal()};$('c-x').onclick=()=>$('cfg').close();$('cfg').onclick=e=>{if(e.target===$('cfg'))$('cfg').close()};
+$('gear').onclick=()=>{openCfg();$('cfg').showModal()};$('c-x').onclick=()=>$('cfg').close();
 const setLangs=a=>{const plus=a.some(l=>!cfg.langs.includes(l));cfg.langs=LP.filter(l=>a.includes(l));saveCfg();langOpts();render();openCfg();if(plus&&cfg.f.cat.e>=0)upCards()};
 $('c-langs').onchange=()=>{const a=[...$('c-langs').querySelectorAll('input:checked')].map(x=>x.value);if(!a.length){openCfg();return}const v=document.activeElement?.value;setLangs(a);$('c-langs').querySelector(`[value="${v}"]`)?.focus()};
 $('c-all').onclick=()=>setLangs(LP);$('c-fr').onclick=()=>setLangs(['fr']);
