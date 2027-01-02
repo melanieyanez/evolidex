@@ -445,17 +445,19 @@ async function findPics_(){if(IN)return $('m-pic').textContent=NOAP;if(looking){
  const test=u=>new Promise(z=>{const x=new Image();x.referrerPolicy='no-referrer';const t=setTimeout(()=>z(null),6000);x.onload=()=>{clearTimeout(t);z(true)};x.onerror=()=>{clearTimeout(t);z(false)};x.src=u});
  const work=async()=>{while(looking&&i<L0.length){const c=L0[i++];let f=0;for(const u of urls(c,'low')){const v=await test(u);if(v){bad.delete(u);f=1;break}if(v===false)bad.add(u)}f?ok++:ko++;m(`${ok+ko} sur ${L0.length}`)}};
  await Promise.all([1,2,3,4,5].map(work));const end=looking;looking=0;b.textContent='Actualiser';saveBad();m('');delete cours.pic;render();status()}
+// dernier passage de l'heure réglée : une nouvelle heure atteinte lance la synchro tout de suite ; l'attente de 10 min ne vaut qu'après un échec
+const heure=k=>{const[a,m]=(cfg.f[k].h||'08:00').split(':').map(Number),d=new Date();d.setHours(a,m,0,0);if(d>new Date())d.setDate(d.getDate()-1);return d.getTime()};
 function tick(){
  if(!ready)return;
  $('due').hidden=!(cfg.bk&&Object.keys(own).length&&LS.get('bkAt',0)<dueAt()&&Date.now()>LS.get('bkPlus',0));
- const now=Date.now(),go=(k,f)=>{if(due(k)&&now-(go[k]||0)>6e5&&now-(tick[k]||0)>6e5){tick[k]=now;did[k]=1;f()}};
+ const now=Date.now(),go=(k,f)=>{if(due(k)&&(now-(tick[k]||0)>6e5||cfg.f[k].e>=24&&(tick[k]||0)<heure(k))){tick[k]=now;did[k]=1;f()}};
  if(!asking)go('cat',upCards);go('news',upNews);if(!looking&&navigator.onLine)go('pic',findPics);if(!pricing&&navigator.onLine&&Object.keys(own).length)go('prx',upPrices)}
 // nouvelle version en ligne : on recharge tout seul, sauf si une fiche est ouverte
 async function upApp(){const m=t=>$('m-app').textContent=t;if(IN)return m(NOAP);m('Mise à jour…');try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)throw 0;await r.text();await caches.delete('evolidex').catch(()=>{});localStorage.removeItem('evoli-bad');location.reload()}catch{m('Pas de réponse')}}   // la collection (evoli-own) n'est pas touchée
 $('g-app').onclick=upApp;
 async function fresh(){if(IN||!navigator.onLine)return;try{const r=await fetch(location.pathname,{cache:'no-cache'}),t=Date.parse(r.headers.get('last-modified')),d=Date.parse(document.lastModified);if(r.ok&&t-d>2000&&!document.querySelector('dialog[open]')&&sessionStorage.getItem('v')!==String(t)){sessionStorage.setItem('v',t);location.reload()}}catch{}}
 for(const t of['gesturestart','gesturechange'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});   // pas de zoom (iPhone)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh();if(document.hidden){for(const k in did)delete did[k];opened=Infinity}else{opened=Date.now();tick()}});setInterval(tick,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh();if(document.hidden){for(const k in did)delete did[k];opened=Infinity}else{opened=Date.now();tick()}});setInterval(tick,10000);
 async function saveFile(m){const f=new File([pack()],`evolidex-${new Date().toLocaleDateString('sv-SE')}.txt`,{type:'text/plain'});
  try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}snap();LS.set('bkAt',Date.now());$('due').hidden=true;m('Fichier de sauvegarde créé.');snaps();status()}catch(e){if(e.name!=='AbortError')m('Le fichier n’a pas pu être créé.')}}
 let plus=false;
